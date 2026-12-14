@@ -1,6 +1,6 @@
 /* Ghawy Games service worker — offline app shell.
    Bump CACHE when the file list changes; the list is generated at build time. */
-const CACHE = 'ghawy-8d60b0d6';
+const CACHE = 'ghawy-20261214-polish-v2';
 const ASSETS = [
   "./2048.html",
   "./404.html",
@@ -44,14 +44,14 @@ const ASSETS = [
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE).then((cache) => cache.addAll(ASSETS)).then(() => self.skipWaiting())
+    caches.open(CACHE).then((cache) => cache.addAll(ASSETS.map((path) => new Request(new URL(path, self.registration.scope), { cache: 'reload' })))).then(() => self.skipWaiting())
   );
 });
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k.startsWith('ghawy-') && k !== CACHE).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
@@ -59,6 +59,11 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
+  const url = new URL(req.url);
+  if (req.mode === 'navigate' && url.pathname === new URL(self.registration.scope).pathname) {
+    event.respondWith(fetch(req).catch(() => caches.match('./index.html')));
+    return;
+  }
   event.respondWith(
     caches.match(req, { ignoreSearch: true }).then((hit) => {
       if (hit) return hit;
@@ -68,7 +73,9 @@ self.addEventListener('fetch', (event) => {
           caches.open(CACHE).then((cache) => cache.put(req, copy));
         }
         return res;
-      }).catch(() => caches.match('./index.html'));
+      }).catch(() => req.mode === 'navigate'
+        ? caches.match('./index.html')
+        : Response.error());
     })
   );
 });
