@@ -67,7 +67,7 @@
 <script>
 (function () {
 
-  var ID = '{slug}';
+  var ID = 'balloons';
   var cv = document.getElementById('cv');
   var ov = document.getElementById('overlay');
   var scoreEl = document.getElementById('score');
@@ -80,7 +80,7 @@
     if (saved !== null && saved !== best) { best = saved; paint(); }
   });
 
-  if (window.SITE) document.title = '{title} — ' + SITE.name;
+  if (window.SITE) document.title = 'البالونات — ' + SITE.name;
   var seoBest = document.getElementById('seoBest');
   function paint() {
     scoreEl.textContent = GG.ar(score);
