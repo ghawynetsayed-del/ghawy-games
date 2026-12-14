@@ -67,7 +67,7 @@
 <script>
 (function () {
 
-  var ID = '{slug}';
+  var ID = 'runner';
   var cv = document.getElementById('cv');
   var ov = document.getElementById('overlay');
   var scoreEl = document.getElementById('score');
@@ -80,7 +80,7 @@
     if (saved !== null && saved !== best) { best = saved; paint(); }
   });
 
-  if (window.SITE) document.title = '{title} — ' + SITE.name;
+  if (window.SITE) document.title = 'العدّاء — ' + SITE.name;
   var seoBest = document.getElementById('seoBest');
   function paint() {
     scoreEl.textContent = GG.ar(score);
@@ -97,7 +97,7 @@
   var obs = [], speed = 300, gap = 0, state = 'intro', last = 0, raf = null;
 
   function reset() {
-    score = 0; obs = []; speed = 240; gap = 1.5; vy = 0; py = 0; onGround = true; paint();
+    score = 0; obs = []; speed = 210; gap = 2.2; vy = 0; py = 0; onGround = true; paint();
   }
 
   function spawn() {
@@ -133,9 +133,9 @@
     vy += 1900 * dt;
     py += vy * dt;
     if (py > 0) { py = 0; vy = 0; onGround = true; }
-    speed = 240 + Math.min(320, score * 1.4);
+    speed = 210 + Math.min(340, score * 1.4);
     gap -= dt;
-    if (gap <= 0) { spawn(); gap = Math.max(0.62, 1.3 - score / 700); }
+    if (gap <= 0) { spawn(); gap = Math.max(0.62, 1.35 - score / 700); }
     var pxr = px + 30;
     for (var i = obs.length - 1; i >= 0; i--) {
       var o = obs[i];
@@ -143,7 +143,7 @@
       if (o.x + o.w < -20) { obs.splice(i, 1); continue; }
       var top = ground - o.h;
       var playerTop = ground - 34 + py;
-      if (pxr - 6 > o.x + 2 && px + 6 < o.x + o.w - 2 && playerTop + 30 > top + 5) { die(); return; }
+      if (pxr > o.x + 3 && px < o.x + o.w - 3 && playerTop + 34 > top + 3) { die(); return; }
     }
     score = Math.floor((score * 1) + dt * speed * 0.02);
     paint();
