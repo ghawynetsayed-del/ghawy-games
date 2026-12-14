@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>المتاهة · Ghawy Games</title>
+<meta name="description" content="المتاهة: اسحب بإصبعك ووصّل للنهاية، وكل متاهة بتكبر عن اللي قبلها.">
+<meta property="og:title" content="المتاهة">
+<meta property="og:site_name" content="Ghawy Games">
+<meta property="og:description" content="المتاهة: اسحب بإصبعك ووصّل للنهاية، وكل متاهة بتكبر عن اللي قبلها.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#FAF4EA">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="shell.css">
+<link rel="manifest" href="manifest.webmanifest">
+</head>
+<body>
+
+<div class="shell" data-shell-legacy data-shell-game="maze">
+  <header class="shell__bar">
+    <a class="shell__back" href="index.html" aria-label="رجوع إلى كل الألعاب">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+    </a>
+    <div class="shell__id">
+      <h1 class="shell__title">المتاهة</h1>
+      <div class="shell__sub"><span class="chip" data-cat-label>مسارات</span></div>
+    </div>
+    <div class="shell__acts">
+      <button class="iconbtn2" type="button" data-share aria-label="شارك نتيجتك"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="M8 8l4-4 4 4"/><path d="M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg></button>
+      <button class="iconbtn2" type="button" data-theme-toggle aria-label="الوضع الليلي"><svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg><svg class="ico-sun" hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg></button>
+    </div>
+  </header>
+  <div class="shell__stats">
+    <div class="statcard statcard--live"><span class="statcard__k">متاهة</span><span class="statcard__v" id="score">٠</span></div>
+    <div class="statcard"><span class="statcard__k">الأفضل</span><span class="statcard__v" id="best">—</span></div>
+  </div>
+  <div class="table">
+  <main class="stage">
+    <div class="canvas-wrap"><canvas class="cv" id="cv"></canvas></div>
+  </main>
+  </div>
+  <div class="result" id="overlay" hidden></div>
+</div>
+
+<section class="doc gameinfo" id="gameinfo">
+  <h2>عن لعبة المتاهة</h2>
+  <p>المتاهة لعبة مسارات: طريق متعرّج بيتولّد جديد كل جولة، وانت بتحرّك نقطة بإصبعك لحد آخر المتاهة. كل متاهة بتخلص بتفتح واحدة أكبر، فالطريق بيطول كل مرة. مش محتاج سرعة، محتاج تاخد بالك من الفتحات.</p>
+  <h2>طريقة اللعب</h2>
+  <ol class="steps"><li>اسحب في اتجاه الطريق.</li><li>الحوائط بتوقفك.</li><li>المربع الأخضر هو النهاية.</li><li>كل متاهة بتكبر عن اللي قبلها.</li></ol>
+  <h2>أفضل النتائج</h2>
+  <p class="bestline">أفضل نتيجة لك على هذا الجهاز: <b id="seoBest">—</b></p>
+  <div class="lb" id="lb" hidden><h3 class="lb__h">المتصدرون</h3><ol class="lb__list" id="lbList"></ol></div>
+  <p class="bestnote">المتصدرون يظهرون للاعبين المسجّلين. <a href="index.html">كل الألعاب</a></p>
+  <h2>ألعاب مشابهة</h2>
+  <ul class="sim"><li><a href="sudoku.html">سودوكو مصغّر</a></li><li><a href="digits.html">الذاكرة الرقمية</a></li><li><a href="tower.html">برج</a></li></ul>
+  <nav class="sitenav" aria-label="روابط الموقع"><a href="index.html">كل الألعاب</a><a href="about.html">عن الموقع</a><a href="privacy.html">الخصوصية</a><a href="terms.html">الشروط</a><a href="contact.html">تواصل</a></nav>
+</section>
+
+<script src="common.js"></script>
+<script src="store.js"></script>
+<script src="site.js"></script>
+<script src="manifest.js"></script>
+<script src="account.js"></script>
+<script src="shell.js"></script>
+<script>
+(function () {
+
+  var ID = 'maze';
+  var cv = document.getElementById('cv');
+  var ov = document.getElementById('overlay');
+  var scoreEl = document.getElementById('score');
+  var bestEl = document.getElementById('best');
+  var best = Store.best.get(ID) || 0;
+  var fit = null, W = 0, H = 0, ctx = null;
+
+  Store.ready(function () {
+    var saved = Store.best.get(ID);
+    if (saved !== null && saved !== best) { best = saved; paint(); }
+  });
+
+  if (window.SITE) document.title = 'المتاهة — ' + SITE.name;
+  var seoBest = document.getElementById('seoBest');
+  function paint() {
+    scoreEl.textContent = GG.ar(score);
+    bestEl.textContent = best ? GG.ar(best) : '—';
+    if (seoBest) seoBest.textContent = best ? GG.ar(best) : '—';
+  }
+  function save() {
+    if (score > best) { best = score; Store.best.set(ID, best); }
+    paint();
+  }
+  function size() { fit = GG.fitCanvas(cv, 900, 540); W = fit.w; H = fit.h; ctx = fit.ctx; }
+
+  var score = 0, cols = 9, rows = 9, cell = 20, grid = [], px = 0, py = 0, state = 'intro';
+
+  function gen() {
+    var n = 9 + Math.min(6, score * 2);
+    cols = n; rows = n;
+    cell = Math.floor(Math.min((W - 8) / cols, (H - 8) / rows));
+    grid = [];
+    var y, x;
+    for (y = 0; y < rows; y++) {
+      var row = [];
+      for (x = 0; x < cols; x++) row.push({ t: 1, r: 1, b: 1, l: 1, v: 0 });
+      grid.push(row);
+    }
+    var stack = [[0, 0]];
+    grid[0][0].v = 1;
+    while (stack.length) {
+      var cur = stack[stack.length - 1];
+      var cx = cur[0], cy = cur[1];
+      var opts = [];
+      if (cy > 0 && !grid[cy - 1][cx].v) opts.push([cx, cy - 1, 't', 'b']);
+      if (cx < cols - 1 && !grid[cy][cx + 1].v) opts.push([cx + 1, cy, 'r', 'l']);
+      if (cy < rows - 1 && !grid[cy + 1][cx].v) opts.push([cx, cy + 1, 'b', 't']);
+      if (cx > 0 && !grid[cy][cx - 1].v) opts.push([cx - 1, cy, 'l', 'r']);
+      if (!opts.length) { stack.pop(); continue; }
+      var o = opts[Math.floor(Math.random() * opts.length)];
+      grid[cy][cx][o[2]] = 0;
+      grid[o[1]][o[0]][o[3]] = 0;
+      grid[o[1]][o[0]].v = 1;
+      stack.push([o[0], o[1]]);
+    }
+    px = 0; py = 0;
+    paint();
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = '#FAF4EA';
+    ctx.fillRect(0, 0, W, H);
+    var ox = (W - cols * cell) / 2, oy = (H - rows * cell) / 2;
+    ctx.fillStyle = '#DCEBE3';
+    ctx.fillRect(ox + (cols - 1) * cell + 3, oy + (rows - 1) * cell + 3, cell - 6, cell - 6);
+    ctx.strokeStyle = '#1E2A32';
+    ctx.lineWidth = 2;
+    for (var y = 0; y < rows; y++) {
+      for (var x = 0; x < cols; x++) {
+        var c = grid[y][x];
+        var X = ox + x * cell, Y = oy + y * cell;
+        ctx.beginPath();
+        if (c.t) { ctx.moveTo(X, Y); ctx.lineTo(X + cell, Y); }
+        if (c.r) { ctx.moveTo(X + cell, Y); ctx.lineTo(X + cell, Y + cell); }
+        if (c.b) { ctx.moveTo(X, Y + cell); ctx.lineTo(X + cell, Y + cell); }
+        if (c.l) { ctx.moveTo(X, Y); ctx.lineTo(X, Y + cell); }
+        ctx.stroke();
+      }
+    }
+    ctx.fillStyle = '#C2543B';
+    ctx.beginPath();
+    ctx.arc(ox + px * cell + cell / 2, oy + py * cell + cell / 2, Math.max(4, cell * 0.28), 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  function move(dir) {
+    if (state !== 'playing') return;
+    var c = grid[py][px], nx = px, ny = py;
+    if (dir === 'up' && !c.t) ny -= 1;
+    else if (dir === 'down' && !c.b) ny += 1;
+    else if (dir === 'left' && !c.l) nx -= 1;
+    else if (dir === 'right' && !c.r) nx += 1;
+    if (nx === px && ny === py) return;
+    px = nx; py = ny;
+    if (px === cols - 1 && py === rows - 1) {
+      score += 1;
+      if (score > best) { best = score; Store.best.set(ID, best); }
+      paint();
+      gen();
+      draw();
+      return;
+    }
+    draw();
+  }
+
+  GG.onSwipe(cv, move);
+  document.addEventListener('keydown', function (e) {
+    var k = e.key;
+    if (k === 'ArrowUp') { e.preventDefault(); move('up'); }
+    else if (k === 'ArrowDown') { e.preventDefault(); move('down'); }
+    else if (k === 'ArrowLeft') { e.preventDefault(); move('left'); }
+    else if (k === 'ArrowRight') { e.preventDefault(); move('right'); }
+  });
+
+  function play() { score = 0; state = 'playing'; gen(); draw(); ov.hidden = true; }
+
+  function intro() {
+    state = 'intro';
+    ov.hidden = false;
+    ov.innerHTML = '<div class="panel"><p class="panel__eyebrow">لعبة مسارات</p><h2>المتاهة</h2>' +
+      '<p class="panel__text">اسحب بإصبعك في اتجاه الطريق لحد المربع الأخضر. كل متاهة بتخلص بتفتح أكبر منها.</p>' +
+      '<p class="panel__score">أفضل نتيجة <b>' + (best ? GG.ar(best) : '—') + '</b></p>' +
+      '<div class="panel__actions"><button class="btn" id="ovBtn">ابدأ</button></div></div>';
+    document.getElementById('ovBtn').onclick = play;
+  }
+
+  GG.onResize(function () { size(); cell = Math.floor(Math.min((W - 8) / cols, (H - 8) / rows)); draw(); });
+  size(); gen(); draw(); intro();
+
+})();
+</script>
+<script src="extras.js"></script>
+<script src="pwa.js"></script>
+</body>
+</html>
