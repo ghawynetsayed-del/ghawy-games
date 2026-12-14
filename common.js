@@ -97,5 +97,22 @@
     }
   };
 
+  /* عدادات النتيجة بأرقام لاتينية: أوضح على الشاشات الصغيرة من الأرقام العربية
+     اللي بتتلخبط في القراءة. النصوص العربية التانية تفضل بأرقامها العربية. */
+  function latinCounters() {
+    var map = {};
+    '٠١٢٣٤٥٦٧٨٩'.split('').forEach(function (c, i) { map[c] = String(i); });
+    function fix(el) {
+      if (!el || !/[٠-٩]/.test(el.textContent)) return;
+      el.textContent = el.textContent.replace(/[٠-٩]/g, function (c) { return map[c]; });
+    }
+    function sweep() {
+      Array.prototype.forEach.call(document.querySelectorAll('.statcard__v, .panel__score, .panel__score b, #seoBest, .clock'), fix);
+    }
+    if (document.readyState !== 'loading') sweep();
+    document.addEventListener('DOMContentLoaded', sweep);
+    try { new MutationObserver(sweep).observe(document.body, { childList: true, subtree: true, characterData: true }); } catch (e) {}
+  }
+  latinCounters();
   window.GG = GG;
 })();
