@@ -1,4 +1,4 @@
-/* Games manifest (batch 1: 12 games) */
+/* Games manifest — 20 games (batches 1-3) */
 window.CATEGORIES = [
   {
     "id": "thinking",
@@ -229,5 +229,62 @@ window.GAMES = [
     "unit": 'بالون',
     "bestLabel": 'أكثر بالونات',
     "icon": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9.5" r="5.2"/><path d="M12 14.7v3.1"/><path d="M10.6 20.4h2.8"/></svg>'
+  }
+,
+  {
+    "id": 'sudoku',
+    "category": 'thinking',
+    "title": 'سودوكو مصغّر',
+    "desc": 'املأ شبكة ٤×٤ بأرقام ١ إلى ٤ بدون تكرار.',
+    "path": 'sudoku.html',
+    "cat": 'mind',
+    "endCondition": 'board',
+    "resultSentence": 'تفكير حلو',
+    "recordSentence": 'كسرت رقمك!',
+    "unit": 'أحجية',
+    "bestLabel": 'أكثر أحجيات',
+    "icon": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M12 3.5v17M3.5 12h17"/></svg>'
+  },
+  {
+    "id": 'quickmath',
+    "category": 'thinking',
+    "title": 'الأرقام السريعة',
+    "desc": '٦٠ ثانية من الجمع والطرح والضرب بأسرع ما يمكن.',
+    "path": 'quickmath.html',
+    "cat": 'numbers',
+    "endCondition": 'time',
+    "resultSentence": 'حساب سريع',
+    "recordSentence": 'كسرت رقمك!',
+    "unit": 'إجابة',
+    "bestLabel": 'أكثر إجابات',
+    "icon": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h6M8 5v6"/><path d="M14 7l4 4M18 7l-4 4"/><path d="M5 17h6"/><path d="M14 17h4"/></svg>'
+  },
+  {
+    "id": 'tower',
+    "category": 'action',
+    "title": 'برج',
+    "desc": 'نزّل البلوكات فوق بعض وابني أعلى برج.',
+    "path": 'tower.html',
+    "cat": 'timing',
+    "endCondition": 'time',
+    "resultSentence": 'برج عالي',
+    "recordSentence": 'كسرت رقمك!',
+    "unit": 'بلوك',
+    "bestLabel": 'أطول برج',
+    "icon": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="15" width="12" height="4" rx="1.4"/><rect x="8" y="10.5" width="8" height="4" rx="1.4"/><rect x="10" y="6" width="4" height="4" rx="1.4" fill="currentColor" stroke="none"/></svg>'
+  },
+  {
+    "id": 'frogs',
+    "category": 'action',
+    "title": 'الضفادع',
+    "desc": 'انطّ بين الأوراق بسرعة قبل ما الورقة تغرق.',
+    "path": 'frogs.html',
+    "cat": 'speed',
+    "endCondition": 'time',
+    "resultSentence": 'نطّات سريعة',
+    "recordSentence": 'كسرت رقمك!',
+    "unit": 'نطة',
+    "bestLabel": 'أكثر نطّات',
+    "icon": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="18" rx="7" ry="2.4"/><circle cx="12" cy="11" r="4"/><circle cx="10.4" cy="10" r=".9" fill="currentColor" stroke="none"/><circle cx="13.6" cy="10" r=".9" fill="currentColor" stroke="none"/></svg>'
   }
 ];
