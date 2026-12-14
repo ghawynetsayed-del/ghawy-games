@@ -501,6 +501,12 @@
       });
       var acts = bar.querySelector('.shell__acts');
       if (acts) acts.insertBefore(b, acts.firstChild); else bar.appendChild(b);
+
+      var chip = document.createElement('button');
+      chip.type = 'button';
+      chip.id = 'acctBtn';
+      chip.setAttribute('aria-label', 'تسجيل الدخول أو حساب جديد');
+      if (acts) acts.insertBefore(chip, b); else bar.appendChild(chip);
     }
 
     function load(src, type, next) {
