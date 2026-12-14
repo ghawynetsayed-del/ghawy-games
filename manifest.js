@@ -1,4 +1,4 @@
-/* Games manifest — 20 games (batches 1-3) */
+/* Games manifest — 24 games (batches 1-4) */
 window.CATEGORIES = [
   {
     "id": "thinking",
@@ -286,5 +286,62 @@ window.GAMES = [
     "unit": 'نطة',
     "bestLabel": 'أكثر نطّات',
     "icon": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="18" rx="7" ry="2.4"/><circle cx="12" cy="11" r="4"/><circle cx="10.4" cy="10" r=".9" fill="currentColor" stroke="none"/><circle cx="13.6" cy="10" r=".9" fill="currentColor" stroke="none"/></svg>'
+  }
+,
+  {
+    "id": 'rps',
+    "category": 'thinking',
+    "title": 'حجر ورقة مقص',
+    "desc": 'العب ضد الكمبيوتر واجمع أطول سلسلة فوز.',
+    "path": 'rps.html',
+    "cat": 'luck',
+    "endCondition": 'streak',
+    "resultSentence": 'سلسلة حلوة',
+    "recordSentence": 'كسرت رقمك!',
+    "unit": 'فوز',
+    "bestLabel": 'أطول سلسلة',
+    "icon": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="14" r="4"/><path d="M13 5l6 6-3.5 3.5L9.5 8.5z"/></svg>'
+  },
+  {
+    "id": 'reaction',
+    "category": 'action',
+    "title": 'رد فعلك',
+    "desc": 'المس أول ما اللون يبقى أخضر بأسرع ما يمكن.',
+    "path": 'reaction.html',
+    "cat": 'speed',
+    "endCondition": 'time',
+    "resultSentence": 'رد سريع',
+    "recordSentence": 'كسرت رقمك!',
+    "unit": 'نقطة',
+    "bestLabel": 'أسرع رد',
+    "icon": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/></svg>'
+  },
+  {
+    "id": 'digits',
+    "category": 'thinking',
+    "title": 'الذاكرة الرقمية',
+    "desc": 'شوف الأرقام لحظة واكتبها بالترتيب.',
+    "path": 'digits.html',
+    "cat": 'memory',
+    "endCondition": 'board',
+    "resultSentence": 'ذاكرة حديد',
+    "recordSentence": 'كسرت رقمك!',
+    "unit": 'جولة',
+    "bestLabel": 'أطول سلسلة',
+    "icon": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="6.5" width="17" height="11" rx="2.5"/><path d="M7.5 10.5v3M11 10.5v3M14.5 10.5v3"/></svg>'
+  },
+  {
+    "id": 'stroop',
+    "category": 'thinking',
+    "title": 'الألوان',
+    "desc": 'اختار لون الكلمة مش معناها في ثلاثين ثانية.',
+    "path": 'stroop.html',
+    "cat": 'focus',
+    "endCondition": 'time',
+    "resultSentence": 'تركيز عالي',
+    "recordSentence": 'كسرت رقمك!',
+    "unit": 'إجابة',
+    "bestLabel": 'أكثر إجابات',
+    "icon": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="3.2" fill="currentColor" stroke="none"/><circle cx="15" cy="9" r="3.2"/><circle cx="12" cy="15" r="3.2" fill="currentColor" stroke="none"/></svg>'
   }
 ];
