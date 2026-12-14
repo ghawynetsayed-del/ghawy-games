@@ -92,6 +92,7 @@
     paint();
   }
   function size() { fit = GG.fitCanvas(cv, 900, 540); W = fit.w; H = fit.h; ctx = fit.ctx; }
+  var score = 0, life = 1, lifeMax = 1, pads = [], state = 'intro', last = 0;
 
   function makePads() {
     pads = [];
