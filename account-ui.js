@@ -273,7 +273,10 @@
   function openBoard(gid) {
     mount();
     root.setAttribute('data-open', '');
-    loadBoard(gid);
+    /* the profile loads asynchronously: wait for it before deciding whether
+       the player is signed in, otherwise a signed-in player sees the guest view */
+    if (window.Store && Store.ready) Store.ready(function () { loadBoard(gid); });
+    else loadBoard(gid);
   }
 
   function drawBoard(gid, rows, error) {
