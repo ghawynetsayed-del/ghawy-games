@@ -165,10 +165,10 @@
   function draw() {
     if (!ctx) return;
     var w = COLS * cell, h = ROWS * cell;
-    ctx.fillStyle = '#FFFDF8';
+    ctx.fillStyle = '#FAF7FF';
     ctx.fillRect(0, 0, w, h);
 
-    ctx.strokeStyle = 'rgba(232,219,201,.65)';
+    ctx.strokeStyle = 'rgba(207,188,235,.7)';
     ctx.lineWidth = 1;
     for (var i = 1; i < COLS; i++) {
       ctx.beginPath();
@@ -187,12 +187,12 @@
     var rad = cell * 0.26;
 
     snake.forEach(function (s, i) {
-      ctx.fillStyle = i === 0 ? '#3C5745' : '#47664F';
+      ctx.fillStyle = i === 0 ? '#57269C' : '#7B47C0';
       roundRect(s.x * cell + pad, s.y * cell + pad, cell - pad * 2, cell - pad * 2, rad);
     });
 
     var fx = food.x * cell + cell / 2, fy = food.y * cell + cell / 2;
-    ctx.fillStyle = '#B1462A';
+    ctx.fillStyle = '#D34B82';
     ctx.beginPath();
     ctx.arc(fx, fy, cell * 0.33, 0, Math.PI * 2);
     ctx.fill();
