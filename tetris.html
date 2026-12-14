@@ -83,7 +83,7 @@
     J: [[1, 0, 0], [1, 1, 1]],
     L: [[0, 0, 1], [1, 1, 1]]
   };
-  var COLORS = { I: '#3D6B78', O: '#C9902F', T: '#5B5478', S: '#47664F', Z: '#B1462A', J: '#8A3620', L: '#C97A3F' };
+  var COLORS = { I: '#257EAA', O: '#F0BA43', T: '#7848C7', S: '#35966D', Z: '#C4427C', J: '#6355BB', L: '#D37448' };
   var KEYS = Object.keys(SHAPES);
 
   var grid = empty(), piece = null, px = 0, py = 0, lines = 0, score = 0, level = 1, running = false, timer = null;
@@ -250,7 +250,7 @@
   function draw() {
     if (!ctx || !grid) return;
     ctx.clearRect(0, 0, W, H);
-    ctx.fillStyle = '#F2E7D7';
+    ctx.fillStyle = '#EBE1F8';
     ctx.fillRect(0, 0, W, H);
     for (var y = 0; y < ROWS; y++) {
       for (var x = 0; x < COLS; x++) {
