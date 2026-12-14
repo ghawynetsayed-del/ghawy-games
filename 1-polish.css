@@ -1,0 +1,102 @@
+/* ==========================================================================
+   Ghawy Games — polish layer
+   Loaded last, after styles.css / tokens.css / shell.css.
+   Only refinements: contrast, type rhythm, spacing, desktop use of space,
+   hover / focus / active feedback, motion. No structural change, so every
+   game page and board keeps working exactly as it did.
+   ========================================================================== */
+
+/* ---------------------------------------------------------------- contrast
+   The muted brown used for descriptions, category labels and footer links
+   sat around 3.3:1 on the cream paper. Darkening it clears 4.5:1 without
+   touching the warm palette. Night theme keeps its own values. */
+:root:not([data-theme="night"]) {
+  --ink-3: #7A6757;
+  --line: #E3D3BE;
+}
+
+/* ------------------------------------------------------------------- type */
+.gcard__title { font-size: 18.5px; letter-spacing: -.1px; }
+.gcard__desc { font-size: 13.5px; line-height: 1.7; }
+.gcard__cat { font-size: 12px; letter-spacing: .1px; }
+.proto__lede { font-size: 15px; line-height: 1.8; }
+.section-label { letter-spacing: .2px; }
+
+/* ---------------------------------------------------------------- spacing */
+.shell { padding-bottom: calc(var(--sp-7) + env(safe-area-inset-bottom, 0px)); }
+.gallery { gap: 16px; }
+.gcard { padding: 18px; }
+
+/* --------------------------------------------------------------- touch UI */
+.iconbtn2, .shell__back { min-width: 44px; min-height: 44px; }
+.gcard__go { min-width: 40px; min-height: 40px; }
+.gcard__go svg { width: 20px; height: 20px; }
+
+/* ------------------------------------------------------- feedback & motion */
+.gcard {
+  transition: transform var(--t-base) var(--ease),
+              box-shadow var(--t-base) var(--ease),
+              border-color var(--t-base) var(--ease);
+}
+.gcard:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--sh-card-hover, 0 10px 26px rgba(58, 40, 24, .13), 0 2px 6px rgba(58, 40, 24, .07));
+  border-color: color-mix(in srgb, var(--cat, var(--primary)) 34%, var(--line));
+}
+.gcard:active { transform: translateY(-1px) scale(.995); }
+
+.gcard:focus-visible,
+.iconbtn2:focus-visible,
+.shell__back:focus-visible,
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--primary) 70%, transparent);
+  outline-offset: 3px;
+  border-radius: var(--r-md);
+}
+
+.gcard__go { transition: transform var(--t-base) var(--ease), color var(--t-base) var(--ease), background var(--t-base) var(--ease); }
+
+html { scroll-behavior: smooth; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .gcard, .gcard__go, .iconbtn2, .shell__back { transition: none !important; }
+  .gcard:hover { transform: none; }
+}
+
+/* ------------------------------------------------- desktop: use the space
+   On a wide screen the home column stayed at 640px with two narrow cards.
+   Home gets a wider container and a third column; game pages keep their
+   reading width so boards do not stretch. */
+@media (min-width: 1024px) {
+  .shell--home { max-width: 1000px; }
+  .shell--home .gallery { grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 20px; }
+  .shell--home .proto__h1 { font-size: 36px; }
+  .shell--home .proto__lede { max-width: 60ch; }
+}
+
+@media (min-width: 1400px) {
+  .shell--home { max-width: 1120px; }
+}
+
+/* ------------------------------------------------------------ small phones */
+@media (max-width: 400px) {
+  .shell { padding-left: 14px; padding-right: 14px; }
+  .gcard { padding: 16px; }
+  .gcard__title { font-size: 18px; }
+  .gcard__desc { font-size: 13.5px; }
+  .proto__h1 { font-size: 27px; }
+}
+
+/* ------------------------------------------------- desktop header balance
+   With the wider home column the title sat alone in the top corner. Centre
+   the title block on wide screens so it reads as the head of the grid. */
+@media (min-width: 1024px) {
+  .shell--home .proto__head { justify-content: space-between; }
+  .shell--home .proto__h1,
+  .shell--home .proto__lede { text-align: center; }
+  .shell--home .proto__lede { margin-inline: auto; }
+  .shell--home .section-label { justify-content: center; }
+  .shell--home .section-label::after { display: none; }
+}
