@@ -68,24 +68,30 @@
 (function () {
 
   var ID = 'frogs';
+  var cv = document.getElementById('cv');
   var ov = document.getElementById('overlay');
   var scoreEl = document.getElementById('score');
   var bestEl = document.getElementById('best');
   var best = Store.best.get(ID) || 0;
-  var score = 0, life = 1, lifeMax = 1, pads = [], state = 'intro', last = 0;
+  var fit = null, W = 0, H = 0, ctx = null;
 
   Store.ready(function () {
     var saved = Store.best.get(ID);
     if (saved !== null && saved !== best) { best = saved; paint(); }
   });
-  if (window.SITE) document.title = 'الضفادع — ' + SITE.name;
 
+  if (window.SITE) document.title = 'الضفادع — ' + SITE.name;
+  var seoBest = document.getElementById('seoBest');
   function paint() {
     scoreEl.textContent = GG.ar(score);
     bestEl.textContent = best ? GG.ar(best) : '—';
-    var sb = document.getElementById('seoBest');
-    if (sb) sb.textContent = best ? GG.ar(best) : '—';
+    if (seoBest) seoBest.textContent = best ? GG.ar(best) : '—';
   }
+  function save() {
+    if (score > best) { best = score; Store.best.set(ID, best); }
+    paint();
+  }
+  function size() { fit = GG.fitCanvas(cv, 900, 540); W = fit.w; H = fit.h; ctx = fit.ctx; }
 
   function makePads() {
     pads = [];
