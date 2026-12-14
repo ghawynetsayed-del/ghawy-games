@@ -1,0 +1,888 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>قعدة الدومينو · Ghawy Games</title>
+<meta name="theme-color" content="#FAF4EA">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "الدومينو", "url": "https://ghawy-games.pages.dev/domino.html", "inLanguage": "ar", "applicationCategory": "Game", "operatingSystem": "Android, iOS, Web", "description": "قعدة الدومينو: العب الدومينو المصري ضد الكمبيوتر، فردي أو شراكة ٢ ضد ٢، مع أوضاع القفلة والأهداف.", "isAccessibleForFree": true, "publisher": {"@type": "Organization", "name": "Ghawy Games"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "كل الألعاب", "item": "https://ghawy-games.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "الدومينو", "item": "https://ghawy-games.pages.dev/domino.html"}]}</script>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="shell.css">
+<style>
+/* قعدة الدومينو — the café table. Page-scoped so the shared sheet stays put. */
+.dt-strip {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 7px;
+  width: min(100%, 420px);
+  padding: 12px 14px;
+  border-radius: 999px;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line);
+  font-size: var(--fs-1);
+  font-weight: 600;
+  color: var(--ink-3);
+}
+.dt-strip b { color: var(--ink); font-variant-numeric: tabular-nums; }
+.dt-pill {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: rgba(177, 70, 42, .1);
+  color: var(--primary);
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.35;
+  white-space: normal;
+}
+.dt-pill__k { font-size: var(--fs-1); font-weight: 600; opacity: .85; }
+.dt-strip__words { font-size: var(--fs-1); font-weight: 600; color: var(--ink-3); }
+.dt-strip__top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 6px; min-width: 0; }
+.dt-strip__mode { color: var(--primary); white-space: nowrap; }
+.dt-pill { flex: 0 1 auto; min-width: 0; }
+.dt-strip__score { justify-content: flex-end; }
+.dt-strip__score { display: flex; gap: 10px; }
+.dt-strip__us { color: var(--primary); }
+
+.play--domino { width: 100%; height: auto; gap: 8px; justify-content: flex-start; align-items: center; }
+.stage { align-items: flex-start; justify-content: flex-start; overflow-y: auto; }
+.app { height: auto; min-height: 100%; }
+
+.dt-table {
+  position: relative;
+  width: min(100%, 420px);
+  flex: 0 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: auto auto auto auto;
+  gap: 6px;
+  padding: 8px;
+  border-radius: var(--r-3);
+  background:
+    radial-gradient(120% 80% at 50% 40%, rgba(255, 253, 248, .55) 0%, rgba(255, 253, 248, 0) 70%),
+    linear-gradient(180deg, #F3EADB 0%, #E9DFCC 100%);
+  box-shadow: inset 0 0 0 1px rgba(120, 96, 70, .18), var(--el-2);
+}
+
+.dt-seats { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
+
+.dt-badge {
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--primary);
+  color: #FFF9F0;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.dt-seat {
+  display: flex; align-items: center; gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 253, 248, .78);
+  box-shadow: inset 0 0 0 1px var(--line);
+  font-size: var(--fs-1);
+  font-weight: 600;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.dt-seat__n { color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.dt-seat.is-turn { background: var(--primary); color: #FFF9F0; box-shadow: 0 4px 12px rgba(177, 70, 42, .28); }
+.dt-seat.is-turn .dt-seat__n { color: #FFE9DC; }
+.dt-seat.is-partner { box-shadow: inset 0 0 0 1.5px rgba(71, 102, 79, .5); }
+
+.dt-mid { display: grid; place-items: center; overflow: hidden; min-height: 0; }
+.dt-chain { display: flex; direction: ltr; align-items: flex-start; justify-content: center; gap: 0; }
+
+.dt-arm {
+  --dt-h: 26px;
+  direction: ltr;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 2px;
+  min-width: 0;
+  max-width: 46%;
+}
+.dt-arm--l { align-items: flex-start; }
+.dt-arm--r { align-items: flex-start; }
+.dt-row { display: flex; gap: 0; align-items: flex-start; }
+.dt-row--rev { flex-direction: row-reverse; }
+
+.dt-tile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-around;
+  height: var(--dt-h, 26px);
+  min-width: calc(var(--dt-h, 26px) * 1.9);
+  padding: 0 2px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #FFFDF8 0%, #F1E7D6 100%);
+  box-shadow: inset 0 0 0 1px rgba(120, 96, 70, .34);
+  font-size: calc(var(--dt-h, 26px) * .5);
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1;
+}
+.dt-tile span { display: block; }
+.dt-tile--double { box-shadow: inset 0 0 0 1px rgba(177, 70, 42, .55); }
+.dt-seq {
+  position: absolute; top: -1px; inset-inline-start: 1px;
+  font-size: 8px; font-weight: 700; font-style: normal;
+  color: var(--primary); opacity: .95; line-height: 1;
+}
+/* a double lies across the line, the way it does on a café table */
+.dt-tile--turn,
+.dt-tile--cross {
+  flex-direction: column;
+  width: var(--dt-h, 26px);
+  min-width: var(--dt-h, 26px);
+  height: calc(var(--dt-h, 26px) * 1.85);
+}
+.dt-tile--open { box-shadow: inset 0 0 0 2px var(--primary); }
+.dt-tile--opening { box-shadow: inset 0 0 0 2px rgba(201, 144, 47, .7), 0 2px 6px rgba(201, 144, 47, .2); }
+
+.dt-ends { display: flex; direction: ltr; align-items: center; justify-content: center; gap: 10px; }
+.dt-end {
+  width: 46px; height: 34px;
+  border: 0; border-radius: 9px;
+  background: var(--paper-2);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--ink-3);
+  font-size: 1rem; font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.dt-end.is-live { background: var(--primary); color: #FFF9F0; box-shadow: 0 4px 10px rgba(177, 70, 42, .28); }
+.dt-end__k { font-size: var(--fs-1); font-weight: 600; color: var(--ink-3); }
+
+.dt-hand {
+  display: flex; gap: 4px; justify-content: center; flex-wrap: wrap;
+  width: 100%;
+  padding: 2px 0;
+}
+.dt-ht {
+  --dt-h: 34px;
+  display: inline-flex; align-items: center; justify-content: space-around;
+  height: var(--dt-h); min-width: calc(var(--dt-h) * 1.85);
+  padding: 0 4px;
+  border: 0; border-radius: 6px;
+  background: linear-gradient(180deg, #FFFDF8 0%, #F1E7D6 100%);
+  box-shadow: inset 0 0 0 1px rgba(120, 96, 70, .3), 0 2px 4px rgba(36, 27, 20, .14);
+  font-size: calc(var(--dt-h) * .46); font-weight: 700; color: var(--ink);
+  line-height: 1;
+  cursor: pointer;
+}
+.dt-ht.is-sel { box-shadow: inset 0 0 0 2px var(--primary), 0 6px 14px rgba(177, 70, 42, .26); transform: translateY(-4px); }
+.dt-ht.is-playable { box-shadow: inset 0 0 0 2px rgba(177, 70, 42, .45), 0 2px 4px rgba(36, 27, 20, .14); }
+.dt-ht.is-dead { opacity: .55; }
+
+.dt-feed__row { line-height: 1.45; }
+.dt-note {
+  font-size: 11px; font-weight: 600; color: var(--ink-3); text-align: center;
+  padding: 1px 0 2px;
+}
+.dt-feed {
+  width: min(100%, 420px);
+  display: block;
+  font-size: 11px; font-weight: 600; color: var(--ink-3);
+  text-align: center;
+}
+.dt-feed b { color: var(--primary); }
+
+.dt-say {
+  width: 100%; min-height: 18px;
+  text-align: center;
+  font-size: var(--fs-1);
+  font-weight: 600;
+  color: var(--ink-3);
+}
+.dt-say b { color: var(--primary); }
+
+.dt-acts { display: flex; gap: 8px; justify-content: center; }
+
+/* the café scoreboard at round end */
+.dt-sheet { width: 100%; border-collapse: collapse; margin: 2px 0 8px; font-size: var(--fs-2); }
+.dt-sheet th, .dt-sheet td { padding: 5px 6px; text-align: right; }
+.dt-sheet th { font-size: var(--fs-1); font-weight: 600; color: var(--ink-3); }
+.dt-sheet tr + tr td { border-top: 1px solid var(--line); }
+.dt-sheet .is-us td { color: var(--primary); font-weight: 700; }
+.dt-sheet .num { font-variant-numeric: tabular-nums; text-align: left; }
+.dt-sheet .tiles { display: flex; gap: 2px; flex-wrap: wrap; }
+.dt-sheet .dt-tile { --dt-h: 18px; font-size: 9px; min-width: 20px; }
+</style>
+</head>
+<body>
+
+<div class="shell" data-shell-legacy data-shell-game="domino">
+  <header class="shell__bar">
+    <a class="shell__back" href="index.html" aria-label="رجوع إلى كل الألعاب">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+    </a>
+    <div class="shell__id">
+      <h1 class="shell__title">قعدة الدومينو</h1>
+      <div class="shell__sub"><span class="chip" data-cat-label>ذكاء</span></div>
+    </div>
+    <div class="shell__acts">
+      <button class="iconbtn2" type="button" data-share aria-label="شارك نتيجتك"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="M8 8l4-4 4 4"/><path d="M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg></button>
+      <button class="iconbtn2" type="button" data-theme-toggle aria-label="الوضع الليلي"><svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg><svg class="ico-sun" hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg></button>
+    </div>
+  </header>
+  <div class="shell__stats">
+    <div class="statcard statcard--live"><span class="statcard__k">جولات</span><span class="statcard__v" id="round">١</span></div>
+  </div>
+  <div class="table">
+  <main class="stage">
+    <div class="play play--domino">
+      <div class="dt-strip" id="strip">
+        <div class="dt-strip__top">
+          <span class="dt-strip__mode" id="mode">—</span>
+          <span class="dt-pill" id="targetPill">الهدف: —</span>
+        </div>
+        <div class="dt-strip__score">
+          <span class="dt-strip__us">إحنا <b id="us">٠</b></span>
+          <span><span id="themLabel">هم</span> <b id="them">٠</b></span>
+        </div>
+      </div>
+
+      <div class="dt-table">
+        <div class="dt-seats">
+          <div class="dt-seat" id="seatW"><span>خصم غرب</span><span class="dt-seat__n" id="seatWCount">٧</span><span class="dt-badge" id="seatWBadge" hidden>حجر واحد</span></div>
+          <div class="dt-seat is-partner" id="seatN"><span>شريكك</span><span class="dt-seat__n" id="seatNCount">٧</span><span class="dt-badge" id="seatNBadge" hidden>حجر واحد</span></div>
+          <div class="dt-seat" id="seatE"><span>خصم شرق</span><span class="dt-seat__n" id="seatECount">٧</span><span class="dt-badge" id="seatEBadge" hidden>حجر واحد</span></div>
+        </div>
+        <div class="dt-mid">
+          <div class="dt-chain">
+            <div class="dt-arm dt-arm--l" id="armL"></div>
+            <div class="dt-tile dt-tile--opening" id="opening" hidden><span>٦</span><span>٦</span></div>
+            <div class="dt-arm dt-arm--r" id="armR"></div>
+          </div>
+        </div>
+        <div class="dt-ends" id="ends" hidden>
+          <span class="dt-end__k">الشمال</span>
+          <button class="dt-end" id="endL" type="button">٦</button>
+          <button class="dt-end" id="endR" type="button">٦</button>
+          <span class="dt-end__k">اليمين</span>
+        </div>
+        <div class="dt-hand" id="hand"></div>
+      </div>
+
+      <div class="dt-note" id="note"></div>
+      <div class="dt-feed" id="feed" hidden></div>
+      <div class="dt-say" id="say"></div>
+      <div class="dt-acts" id="acts"></div>
+    </div>
+    
+  </main>
+
+  <p class="hint" id="hint">اضغط حجراً من يدك ثم اضغط الطرف الذي تريده. لو كان له طرف واحد فقط ينزل وحده.</p>
+  </div>
+  <div class="result" id="overlay" hidden></div>
+</div>
+
+<section class="doc gameinfo" id="gameinfo">
+  <h2>عن لعبة الدومينو</h2>
+  <p>قعدة الدومينو نسخة كاملة من الدومينو كما يُلعب في المقاهي: طاولة، وقطع، وجولات، وحساب نقاط. تختار بين الفردي والشراكة ٢ ضد ٢، وتختار طريقة الحساب بين الهدف المفتوح والقفلة، ثم تلعب ضد خصوم بمستويات مختلفة. الجولة تفتح بالدوش ٦-٦، ومن يفوز بالجولة يفتح التي بعدها، والفريق الذي يصل إلى الهدف أولاً يفوز. اللعبة تحتفظ بروح الدومينو الحقيقية: المخزون، والتمرير عندما لا تجد قطعة، وحساب ما تبقّى في يد الخصم. المهارة هنا في متابعة الأرقام التي نزلت، وفي معرفة متى تُغلق اللعبة ومتى تمدّ السلسلة. كل شيء بلمسة واحدة على الجوال، والقواعد مشروحة داخل الصفحة، وأفضل سلسلة فوز تُحفظ على جهازك.</p>
+  <h2>طريقة اللعب</h2>
+  <ol class="steps"><li>اختر طريقة اللعب: فردي أو شراكة ٢ ضد ٢، ثم اختر الحساب بالهدف أو بالقفلة.</li><li>الجولة الأولى تفتح بالدوش ٦-٦، وبعدها يفتح كل جولة الفائز بالتي قبلها.</li><li>اضغط القطعة التي تريد لعبها عند أحد طرفي السلسلة؛ إذا لم تجد قطعة مناسبة تمرّر دورك.</li><li>الفريق الذي يصل إلى الهدف المتفق عليه أولاً يفوز بالمباراة.</li><li>أفضل سلسلة فوز تُحفظ على جهازك بعد كل مباراة.</li></ol>
+  <h2>أفضل النتائج</h2>
+  <p class="bestline">أفضل نتيجة لك على هذا الجهاز: <b id="seoBest">—</b></p>
+  <div class="lb" id="lb" hidden><h3 class="lb__h">المتصدرون</h3><ol class="lb__list" id="lbList"></ol></div>
+  <p class="bestnote">المتصدرون يظهرون للاعبين المسجّلين. <a href="index.html">كل الألعاب</a> · <a href="index.html">تحدي اليوم</a></p>
+  <h2>ألعاب مشابهة</h2>
+  <ul class="sim"><li><a href="xo.html">إكس أو</a></li><li><a href="connect4.html">أربعة في صف</a></li><li><a href="hanoi.html">برج هانوي</a></li></ul>
+  <nav class="sitenav" aria-label="روابط الموقع"><a href="index.html">كل الألعاب</a><a href="index.html">تحدي اليوم</a><a href="about.html">عن الموقع</a><a href="privacy.html">الخصوصية</a><a href="terms.html">الشروط</a><a href="contact.html">تواصل</a></nav>
+</section>
+
+
+<script src="common.js"></script>
+<script src="store.js"></script>
+<script src="site.js"></script>
+<script src="manifest.js"></script>
+<script src="account.js"></script>
+<script src="engine.js"></script>
+<script src="shell.js"></script>
+<script>
+(function () {
+  var E = window.DominoEngine;
+  var ID = 'domino';
+  var HUMAN = 0, PARTNER = 2, WEST = 1, EAST = 3;
+  var SEED = 20261207;
+
+  var DEBUG = /(?:^|[?&])debug=1(?:&|$)/.test(location.search);
+  var S = null;         /* the engine state */
+  var sel = null;       /* the tile the player picked */
+  var busy = false;
+  var level = 2;
+
+  var strip = document.getElementById('strip');
+  var TARGET_WORDS = { 100: 'مئة', 101: 'مئة وواحد', 151: 'مئة وواحد وخمسين' };
+  /* each mode says its own name on the felt, whatever the table looks like */
+  var MODE_LABEL = {
+    sharaka: 'شراكة · ٢ ضد ٢',
+    masri: 'فردي',
+    khaleeji: 'قفلة',
+    khaleeji4: 'قفلة · ٤',
+    thalatha: '٣ لاعبين'
+  };
+  /* a bot's move waits a beat, so a person can follow the table */
+  var BOT_BEAT = 700;
+  var targetPill = document.getElementById('targetPill');
+  var modeEl = document.getElementById('mode');
+  var usEl = document.getElementById('us');
+  var themEl = document.getElementById('them');
+  var roundEl = document.getElementById('round');
+  var seatWLabel = document.querySelector('#seatW span');
+  var seatN = document.getElementById('seatN');
+  var seatNCount = document.getElementById('seatNCount');
+  var seatW = document.getElementById('seatW');
+  var seatWCount = document.getElementById('seatWCount');
+  var seatWBadge = document.getElementById('seatWBadge');
+  var seatNBadge = document.getElementById('seatNBadge');
+  var seatE = document.getElementById('seatE');
+  var seatECount = document.getElementById('seatECount');
+  var seatEBadge = document.getElementById('seatEBadge');
+  var armL = document.getElementById('armL');
+  var armR = document.getElementById('armR');
+  var openingEl = document.getElementById('opening');
+  var endsEl = document.getElementById('ends');
+  var endL = document.getElementById('endL');
+  var endR = document.getElementById('endR');
+  var handEl = document.getElementById('hand');
+  var sayEl = document.getElementById('say');
+  var feedEl = document.getElementById('feed');
+  var noteEl = document.getElementById('note');
+  var themLabel = document.getElementById('themLabel');
+  var EVENTS = [];
+  var PASSED = {};
+  var actsEl = document.getElementById('acts');
+  var ov = document.getElementById('overlay');
+
+  /* ---------------------------------------------------------------- helpers */
+
+  function tileEl(t, cls) {
+    var el = document.createElement('span');
+    el.className = 'dt-tile' + (t[0] === t[1] ? ' dt-tile--double' : '') + (cls ? ' ' + cls : '');
+    var a = document.createElement('span');
+    a.textContent = GG.ar(t[0]);
+    var b = document.createElement('span');
+    b.textContent = GG.ar(t[1]);
+    el.appendChild(a);
+    el.appendChild(b);
+    return el;
+  }
+
+  function seatName(seat) {
+    if (seat === HUMAN) return 'أنت';
+    /* a two-seat table has one opponent, and he is called the same thing everywhere */
+    if (S && S.seats === 2) return 'الخصم';
+    if (seat === PARTNER) return 'شريكك';
+    return seat === WEST ? 'خصم غرب' : 'خصم شرق';
+  }
+
+  function tileWord(t) { return GG.ar(t[0]) + '-' + GG.ar(t[1]); }
+
+  /* the chain, split into the two arms that grow out of the opening tile */
+  function arms() {
+    var left = [], right = [], i;
+    for (i = 1; i < S.chain.length; i++) {
+      var p = S.chain[i];
+      p.seq = i;
+      if (p.side === 'L') left.push(p); else right.push(p);
+    }
+    return { left: left, right: right };
+  }
+
+  /* the number on each tile that touches the chain, and the number facing out */
+  function armTiles(list, side) {
+    var out = [], i;
+    for (i = 0; i < list.length; i++) {
+      var t = list[i].tile;
+      var near = side === 'L' ? list[i].near : list[i].near;
+      out.push({ tile: t, near: list[i].near, far: list[i].far });
+    }
+    return out;
+  }
+
+  /* ---------------------------------------------------------------- painting */
+
+  /* one arm of the table: tiles run outward from the opening, then turn at the
+     edge and come back, so a long arm bends instead of dropping a tile */
+  function renderArm(arm, list, side) {
+    arm.innerHTML = '';
+    arm._list = list;
+    var n = list.length;
+    if (!n) { arm.style.removeProperty('--dt-h'); return; }
+    var mid = document.querySelector('.dt-mid');
+    var room = (((mid && mid.clientWidth) || 350) - 44) / 2;
+    var perRowFit = Math.max(2, Math.floor(room / (20 * 1.95)));
+    /* a lane holds as many tiles as fit across the half, so every full lane is
+       the same width and every bend lands on the same edge */
+    var perRow = perRowFit;
+    var rows = Math.ceil(n / perRow);
+    var h = Math.max(12, Math.min(46, Math.floor(room / (perRow * 1.95))));
+    arm.style.setProperty('--dt-h', h + 'px');
+
+    var prevFar = null, prevEdge = null;
+    for (var r = 0; r < rows; r++) {
+      var chunk = list.slice(r * perRow, r * perRow + perRow);
+      if (!chunk.length) break;
+      /* even rows travel away from the opening, odd rows travel back */
+      var away = r % 2 === 0;
+      var rightToLeft = side === 'L' ? away : !away;
+      var rowEl = document.createElement('div');
+      rowEl.className = 'dt-row' + (rightToLeft ? ' dt-row--rev' : '');
+      /* a gap between rows, so a tile in one row never reads as joined to a tile
+         in the row above it; the corner tile alone is made tall enough to reach
+         across the gap, because that join is real */
+      /* lanes are fixed: every row sits on its own lane at a constant gap, and a
+         row is always as tall as a tile standing across the line, so nothing
+         steps inward from one lane to the next */
+      rowEl.style.height = (h * 1.85) + 'px';
+      rowEl.style.alignItems = 'flex-start';
+      if (r < rows - 1) rowEl.style.marginBottom = '6px';
+      var made = [], i, cornerH = 0;
+      /* first the whole row goes on the table, empty, so every tile has its
+         final place before any number is put on it */
+      for (i = 0; i < chunk.length; i++) {
+        var p = chunk[i];
+        var t = p.tile;
+        var last = (r === rows - 1 && i === chunk.length - 1);
+        var turn = (i === chunk.length - 1 && r < rows - 1);
+        var el = document.createElement('span');
+        el.className = 'dt-tile' + (t[0] === t[1] ? ' dt-tile--double dt-tile--cross' : '') +
+          (turn ? ' dt-tile--turn' : '') + (last ? ' dt-tile--open' : '');
+        if (turn) {
+          /* the corner hangs past the row's line by the same amount whatever stands
+             beside it: a crosswise double next to the corner reaches almost as far
+             down, and the bend stopped reading at the second corner because of it.
+             the row's gap grows by whatever the corner needs, so the longer corner
+             still ends above the row below instead of lying on top of it */
+          var tallest = h;
+          for (var q = 0; q < chunk.length - 1; q++) {
+            if (chunk[q].tile[0] === chunk[q].tile[1]) tallest = h * 1.85;
+          }
+          cornerH = Math.max(h * 1.85 + 6, tallest + 14);
+          el.style.height = cornerH + 'px';
+        }
+        rowEl.appendChild(el);
+        made.push({ el: el, p: p, rotated: (t[0] === t[1] || turn) });
+      }
+      if (r < rows - 1 && cornerH > h * 1.85 + 6) rowEl.style.marginBottom = (6 + cornerH - (h * 1.85 + 6)) + 'px';
+      arm.appendChild(rowEl);
+      /* the corner stands across the line at the end of the row above, so this
+         row hangs from that corner: its first tile is slid until the corner sits
+         over the end it came from. Otherwise the chain doubles back under itself
+         and both neighbours of the tile leaving the corner are on one side of it,
+         which is what made the picture unreadable. */
+      /* the corner is centred on the lane's outer edge, so it straddles the edge
+         the way a tile does at the end of a real table, and every lane below
+         starts from that same line instead of stepping in from it */
+      var cornerEl = made[made.length - 1].el;
+      if (r < rows - 1) {
+        cornerEl.style.position = 'relative';
+        cornerEl.style.left = ((rightToLeft ? -1 : 1) * (h * 1.85 - h * 1.85) / 2) + 'px';
+      }
+      if (prevEdge !== null) {
+        var fb = made[0].el.getBoundingClientRect();
+        var wantX = rightToLeft ? (prevEdge - fb.width) : prevEdge;
+        var dx = wantX - fb.left;
+        if (Math.abs(dx) > 0.5) { rowEl.style.position = 'relative'; rowEl.style.left = dx + 'px'; }
+      }
+      /* then each tile is filled: the half nearest the tile it has to meet takes
+         the matching number, whichever way the tile is turned */
+      for (i = 0; i < made.length; i++) {
+        var m = made[i], el2 = m.el, pp = m.p;
+        var box = el2.getBoundingClientRect();
+        var h1, h2;
+        if (m.rotated) {
+          h1 = { x: box.left + box.width / 2, y: box.top + box.height * 0.25 };
+          h2 = { x: box.left + box.width / 2, y: box.top + box.height * 0.75 };
+        } else {
+          h1 = { x: box.left + box.width * 0.25, y: box.top + box.height / 2 };
+          h2 = { x: box.left + box.width * 0.75, y: box.top + box.height / 2 };
+        }
+        /* an arm starts at the opening: the left arm's first tile has the
+           opening on its right, the right arm's first tile on its left */
+        var nearAtFirst = side === 'R';
+        if (prevFar) {
+          var d1 = Math.abs(h1.x - prevFar.x) + Math.abs(h1.y - prevFar.y);
+          var d2 = Math.abs(h2.x - prevFar.x) + Math.abs(h2.y - prevFar.y);
+          nearAtFirst = d1 <= d2;
+        }
+        var nearEl = document.createElement('span'); nearEl.textContent = GG.ar(pp.near);
+        var farEl = document.createElement('span'); farEl.textContent = GG.ar(pp.far);
+        /* the first half a tile holds sits on its left, and a tile standing
+           across the line stacks its halves top down */
+        if (nearAtFirst) { el2.appendChild(nearEl); el2.appendChild(farEl); }
+        else { el2.appendChild(farEl); el2.appendChild(nearEl); }
+        /* what the next tile has to face: the free half of a tile lying along the
+           line, or the middle of a tile standing across it, whose two halves sit
+           side by side with nothing between them for a neighbour to meet */
+        prevFar = m.rotated
+          ? { x: box.left + box.width / 2, y: box.top + box.height / 2 }
+          : (nearAtFirst ? h2 : h1);
+        if (DEBUG) {
+          el2.style.position = 'relative';
+          var sq = document.createElement('i');
+          sq.className = 'dt-seq';
+          sq.textContent = GG.ar((pp.seq || 0) + 1);
+          el2.appendChild(sq);
+        }
+      }
+      var cb2 = made[made.length - 1].el.getBoundingClientRect();
+      prevEdge = cb2.left + cb2.width / 2;
+    }
+  }
+
+  function paintChain() {
+    var a = arms();
+    armL.innerHTML = '';
+    armR.innerHTML = '';
+
+    if (!S.chain.length) {
+      openingEl.hidden = true;
+      endsEl.hidden = true;
+      return;
+    }
+    var first = S.chain[0].tile;
+    openingEl.hidden = false;
+    openingEl.className = 'dt-tile dt-tile--opening' + (first[0] === first[1] ? ' dt-tile--double dt-tile--cross' : '');
+    openingEl.innerHTML = '';
+    var s1 = document.createElement('span'); s1.textContent = GG.ar(first[0]);
+    var s2 = document.createElement('span'); s2.textContent = GG.ar(first[1]);
+    openingEl.appendChild(s1); openingEl.appendChild(s2);
+
+    renderArm(armL, a.left, 'L');
+    renderArm(armR, a.right, 'R');
+
+    endsEl.hidden = false;
+    endL.textContent = GG.ar(S.openL);
+    endR.textContent = GG.ar(S.openR);
+  }
+
+  function paintSeats() {
+    if (!S) return;
+    /* the mode line, the target and the scores come from the mode itself, so they
+       are right in every mode and before any deal exists */
+    modeEl.textContent = MODE_LABEL[S.preset] || (S.partner ? 'شراكة · ٢ ضد ٢' : (S.seats === 2 ? 'فردي' : GG.ar(S.seats) + ' لاعبين'));
+    targetPill.textContent = 'الهدف: ' + (TARGET_WORDS[S.target] || '') + ' نقطة';
+    var myTeam = E.teamOf(S, HUMAN);
+    usEl.textContent = GG.ar(S.scores[myTeam]);
+    themEl.textContent = GG.ar(S.scores[1 - myTeam]);
+    roundEl.textContent = GG.ar(S.round);
+    themLabel.textContent = S.seats === 2 ? 'الخصم' : 'هم';
+    if (!S.hands || !S.hands.length) return;
+    /* one card per opponent that is actually at the table: a singles table has no
+       partner card and no east card, and nothing stale is left on the felt */
+    seatWLabel.textContent = S.seats === 2 ? 'الخصم' : 'خصم غرب';
+    [[seatW, seatWCount, seatWBadge, WEST],
+     [seatN, seatNCount, seatNBadge, PARTNER],
+     [seatE, seatECount, seatEBadge, EAST]].forEach(function (row) {
+      var card = row[0], count = row[1], badge = row[2], seat = row[3];
+      var playing = S.hands[seat] !== undefined;
+      card.style.display = playing ? '' : 'none';
+      if (!playing) { badge.hidden = true; return; }
+      count.textContent = String(S.hands[seat].length);
+      card.classList.toggle('is-turn', S.turn === seat && !S.over);
+      /* a seat card says what that seat is doing: out of the round, or down to
+         its last tile */
+      if (PASSED[seat]) { badge.hidden = false; badge.textContent = 'جلى'; }
+      else if (S.hands[seat].length === 1) { badge.hidden = false; badge.textContent = 'حجر واحد'; }
+      else { badge.hidden = true; }
+    });
+  }
+
+  function myMoves() {
+    return S.turn === HUMAN && !S.over ? E.legalMoves(S, HUMAN) : [];
+  }
+
+  function paintHand() {
+    handEl.innerHTML = '';
+    var moves = myMoves();
+    var live = {};
+    moves.forEach(function (m) { live[m.tile.join('-')] = true; });
+    S.hands[HUMAN].forEach(function (t) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'dt-ht' + (live[t.join('-')] ? ' is-playable' : ' is-dead') + (sel && sel[0] === t[0] && sel[1] === t[1] ? ' is-sel' : '');
+      var x = document.createElement('span'); x.textContent = GG.ar(t[0]);
+      var y = document.createElement('span'); y.textContent = GG.ar(t[1]);
+      b.appendChild(x); b.appendChild(y);
+      b.addEventListener('click', function () { pick(t); });
+      handEl.appendChild(b);
+    });
+  }
+
+  function paintEnds() {
+    var moves = sel ? myMoves().filter(function (m) { return m.tile[0] === sel[0] && m.tile[1] === sel[1]; }) : [];
+    var hasL = moves.some(function (m) { return m.side === 'L'; });
+    var hasR = moves.some(function (m) { return m.side === 'R'; });
+    endL.classList.toggle('is-live', hasL);
+    endR.classList.toggle('is-live', hasR);
+  }
+
+  function paintNote() {
+    if (!S || !S.hands || !S.hands.length) { noteEl.textContent = ''; return; }
+    /* the stock line says what this mode does with the stock, and why */
+    var line;
+    if (!S.boneyard.length) line = ' · خلص المخزون: لو ما عندك حجر، جلى';
+    else if (S.draw) line = ' · اسحب منه لو ما عندك حجر';
+    else line = ' · ما فيش سحب في القفلة: لو ما عندك حجر، جلى';
+    noteEl.textContent = 'المخزون ' + S.boneyard.length + line;
+  }
+
+  function paintSay() {
+    if (S.over) { sayEl.innerHTML = ''; return; }
+    if (S.turn === HUMAN) {
+      var mv = myMoves();
+      /* the line always names an action that is actually on screen */
+      if (mv.length) sayEl.innerHTML = 'دورك: <b>اختر حجراً</b>';
+      else if (S.draw && S.boneyard && S.boneyard.length) sayEl.innerHTML = 'دورك: ما عندك حجر، <b>اسحب من المخزون</b> أو <b>جلى</b>';
+      else sayEl.innerHTML = 'دورك: ما عندك حجر، <b>جلى</b>';
+      return;
+    }
+    sayEl.innerHTML = S.turn === PARTNER ? '<b>شريكك</b> يلعب…' : '<b>' + seatName(S.turn) + '</b> يلعب…';
+  }
+
+  function paintActs() {
+    actsEl.innerHTML = '';
+    if (S.over || S.turn !== HUMAN) return;
+    if (myMoves().length) return;
+    /* with no legal tile there is always a way out: جلى is offered in every mode,
+       and drawing is the extra option a draw game adds while the stock lasts */
+    if (S.draw && S.boneyard.length) {
+      var d = document.createElement('button');
+      d.className = 'btn btn--sm';
+      d.type = 'button';
+      d.textContent = 'اسحب من المخزون';
+      d.onclick = function () { E.drawFor(S, HUMAN); if (!E.canPlay(S, HUMAN) && !S.boneyard.length) { E.pass(S, HUMAN); } paintAll(); if (S.turn !== HUMAN) botTurn(); };
+      actsEl.appendChild(d);
+    }
+    var p = document.createElement('button');
+    p.className = 'btn btn--sm btn--ghost';
+    p.type = 'button';
+    p.textContent = 'جلى (باص)';
+    p.onclick = function () { log('<b>جلى</b> · أنت'); PASSED[HUMAN] = true; E.pass(S, HUMAN); paintAll(); if (S.over) return finishRound(); botTurn(); };
+    actsEl.appendChild(p);
+  }
+
+  function log(html) {
+    EVENTS.push(html);
+    while (EVENTS.length > 6) EVENTS.shift();
+    feedEl.hidden = false;
+    /* one row per event, so a name and its move stay on the same line */
+    feedEl.innerHTML = EVENTS.map(function (e) { return '<div class="dt-feed__row">' + e + '</div>'; }).join('');
+  }
+
+  function noteHands() {
+    for (var i = 0; i < S.seats; i++) {
+      if (S.hands[i].length === 1 && !S['one' + i]) { S['one' + i] = true; log('<b>حجر واحد</b> · ' + seatName(i)); }
+    }
+  }
+
+  function paintAll() {
+    if (!S) return;
+    paintSeats(); paintChain(); paintHand(); paintEnds(); paintNote(); paintSay(); paintActs();
+  }
+
+  /* ---------------------------------------------------------------- playing */
+
+  function pick(t) {
+    if (S.turn !== HUMAN || S.over) return;
+    var moves = myMoves().filter(function (m) { return m.tile[0] === t[0] && m.tile[1] === t[1]; });
+    if (!moves.length) { sel = null; paintHand(); paintEnds(); return; }
+    var sides = {};
+    moves.forEach(function (m) { sides[m.side] = true; });
+    if (S.openL === null || (sides.L && sides.R && S.openL === S.openR)) {
+      /* one end, or the same number on both: no choice to make */
+      play(t, 'L');
+      return;
+    }
+    if (sides.L && !sides.R) { play(t, 'L'); return; }
+    if (sides.R && !sides.L) { play(t, 'R'); return; }
+    sel = t;
+    paintHand(); paintEnds();
+    sayEl.innerHTML = 'على أي طرف؟ <b>اضغط الشمال أو اليمين</b>';
+  }
+
+  function play(t, side) {
+    var moves = myMoves().filter(function (m) { return m.tile[0] === t[0] && m.tile[1] === t[1] && m.side === side; });
+    if (!moves.length) return;
+    /* remember which number faced out, for the arm drawing */
+    var n = side === 'L' ? S.openL : S.openR;
+    var far = t[0] === n ? t[1] : t[0];
+    E.place(S, HUMAN, t, side);
+    log('<b>أنت</b> لعبت ' + tileWord(t));
+    noteHands();
+    var last = S.chain[S.chain.length - 1];
+    last.near = n;
+    last.far = far;
+    sel = null;
+    if (S.over) { paintAll(); return finishRound(); }
+    paintAll();
+    botTurn();
+  }
+
+  function botTurn() {
+    if (S.over || busy) return;
+    busy = true;
+    setTimeout(function () {
+      busy = false;
+      if (S.over || S.turn === HUMAN) { paintAll(); return; }
+      var seat = S.turn;
+      var mv = E.chooseMove(E.aiView(S, seat), level);
+      if (mv) {
+        var n = mv.side === 'L' ? S.openL : S.openR;
+        var far = mv.tile[0] === n ? mv.tile[1] : mv.tile[0];
+        E.place(S, seat, mv.tile, mv.side);
+        noteHands();
+        var last = S.chain[S.chain.length - 1];
+        last.near = n;
+        last.far = far;
+        log('<b>' + seatName(seat) + '</b> لعب ' + tileWord(mv.tile));
+      } else if (S.draw) {
+        E.drawFor(S, seat);
+        log('<b>' + seatName(seat) + '</b> سحب من المخزون');
+        if (!E.canPlay(S, seat)) {
+          log('<b>جلى</b> · ' + seatName(seat));
+          PASSED[seat] = true;
+          E.pass(S, seat);
+        }
+      } else {
+        log('<b>جلى</b> · ' + seatName(seat));
+        PASSED[seat] = true;
+        E.pass(S, seat);
+      }
+      paintAll();
+      if (S.over) { finishRound(); return; }
+      if (S.turn !== HUMAN) botTurn();
+    }, BOT_BEAT);
+  }
+
+  /* ---------------------------------------------------------------- rounds */
+
+  function finishRound() {
+    var rows = S.hands.map(function (h, i) {
+      return { seat: i, pips: E.handPips(h), tiles: h };
+    });
+    var winTeam = S.roundWinner === null ? null : E.teamOf(S, S.roundWinner);
+    var myTeam = E.teamOf(S, HUMAN);
+    log('<b>' + (S.event === 'rosha' ? 'الروشة' : S.event === 'lakhma' ? 'اللخمة' : 'البرطمة') + '</b> · ' + (S.roundWinner === null ? 'جولة بلا نتيجة' : seatName(S.roundWinner)));
+    var head, why;
+    if (S.event === 'barmatma') { head = 'البرطمة'; why = 'وصلت ' + (winTeam === myTeam ? 'إحنا' : (S.seats === 2 ? 'الخصم' : 'هم')) + ' إلى الهدف.'; }
+    else if (S.event === 'lakhma') {
+      head = 'اللخمة';
+      if (S.roundWinner === null) {
+        why = 'تعادل في النقط، جولة بلا نتيجة.';
+      } else {
+        /* the fewest points win, and when two players hold the same fewest it is
+           not one player's result: name every seat that ties, and in a
+           partnership name the team the round belongs to */
+        var lows = [], lowest = Infinity, q;
+        for (q = 0; q < S.seats; q++) {
+          var hp = E.handPips(S.hands[q]);
+          if (hp < lowest) { lowest = hp; lows = [q]; } else if (hp === lowest) { lows.push(q); }
+        }
+        if (S.seats === 4) {
+          why = 'الفريق الفائز: ' + (winTeam === myTeam ? 'أنت وشريكك' : 'خصم غرب وخصم شرق') +
+                '، ' + GG.ar(S.roundPoints) + ' ' + GG.plural(S.roundPoints, 'نقطة') + '.';
+        } else if (lows.length > 1) {
+          why = 'أقل نقط: ' + lows.map(seatName).join(' و') + '، والفرق ' + GG.ar(S.roundPoints) + ' ' + GG.plural(S.roundPoints, 'نقطة') + '.';
+        } else {
+          why = 'أقل نقط: ' + seatName(S.roundWinner) + '، والفرق ' + GG.ar(S.roundPoints) + ' ' + GG.plural(S.roundPoints, 'نقطة') + '.';
+        }
+      }
+    }
+    else { head = 'الروشة'; why = seatName(S.roundWinner) + ' خلّص أحجاره، والفرق ' + GG.ar(S.roundPoints) + ' ' + GG.plural(S.roundPoints, 'نقطة') + '.'; }
+
+    var t = '<table class="dt-sheet"><thead><tr><th>اللاعب</th><th>أحجاره</th><th class="num">النقط</th></tr></thead><tbody>';
+    rows.forEach(function (r) {
+      var mine = E.teamOf(S, r.seat) === myTeam;
+      t += '<tr class="' + (mine ? 'is-us' : '') + '"><td>' + seatName(r.seat) + '</td><td><span class="tiles">' +
+        r.tiles.map(function (x) { return '<span class="dt-tile' + (x[0] === x[1] ? ' dt-tile--double' : '') + '"><span>' + GG.ar(x[0]) + '</span><span>' + GG.ar(x[1]) + '</span></span>'; }).join('') +
+        '</span></td><td class="num">' + r.pips + '</td></tr>';
+    });
+    t += '</tbody></table>';
+
+    ov.hidden = false;
+    ov.innerHTML =
+      '<div class="panel">' +
+        '<p class="panel__eyebrow">' + head + '</p>' +
+        '<h2>' + GG.ar(S.scores[myTeam]) + ' — ' + GG.ar(S.scores[1 - myTeam]) + '</h2>' +
+        t +
+        '<p class="panel__text">' + why + '</p>' +
+        '<div class="panel__actions">' +
+          (S.matchOver
+            ? '<a class="btn" href="index.html">كل الألعاب</a>'
+            : '<button class="btn" id="ovNext">الجولة التالية</button>') +
+        '</div>' +
+      '</div>';
+    var nx = document.getElementById('ovNext');
+    if (nx) nx.onclick = nextRound;
+  }
+
+  function nextRound() {
+    S = E.advanceRound(S);
+    sel = null;
+    for (var q = 0; q < 4; q++) S['one' + q] = false;
+    PASSED = {};
+    ov.hidden = true;
+    ov.innerHTML = '';
+    paintAll();
+    if (S.turn !== HUMAN) botTurn();
+  }
+
+  /* ---------------------------------------------------------------- start */
+
+  function begin(preset) {
+    S = E.startMatch(preset || 'sharaka', SEED);
+    /* the opening tile has both numbers facing out */
+    if (S.chain.length) { S.chain[0].near = S.chain[0].tile[0]; S.chain[0].far = S.chain[0].tile[1]; }
+    EVENTS.length = 0; feedEl.hidden = true; feedEl.innerHTML = '';
+    if (S.chain.length) log('<b>الدوش</b> ٦-٦ فتح الجولة الأولى');
+    sel = null;
+    ov.hidden = true;
+    ov.innerHTML = '';
+    paintAll();
+    if (S.turn !== HUMAN) botTurn();
+  }
+
+  function intro() {
+    var presets = [
+      { id: 'sharaka', name: 'شراكة · ٢ ضد ٢', note: '١٥١ نقطة، شريكك مقابل اثنين' },
+      { id: 'masri', name: 'فردي مصري', note: '١٠١ نقطة، مع السحب من المخزون' },
+      { id: 'khaleeji', name: 'قفلة خليجي', note: '١٠٠ نقطة، بلا سحب' }
+    ];
+    ov.hidden = false;
+    ov.innerHTML =
+      '<div class="panel">' +
+        '<p class="panel__eyebrow">قعدة الدومينو</p>' +
+        '<h2>اقعد على الطاولة</h2>' +
+        '<p class="panel__text">الجولة الأولى تفتح بالدوش ٦-٦، ومن يفوز بالجولة يفتح التي بعدها. الفريق الذي يصل إلى الهدف أولاً يفوز.</p>' +
+        '<div class="panel__actions" style="flex-direction:column">' +
+          presets.map(function (p) {
+            return '<button class="btn" type="button" data-preset="' + p.id + '">' + p.name + '<span style="display:block;font-size:.72em;font-weight:600;opacity:.8">' + p.note + '</span></button>';
+          }).join('') +
+        '</div>' +
+      '</div>';
+    Array.prototype.forEach.call(ov.querySelectorAll('[data-preset]'), function (b) {
+      b.onclick = function () { begin(b.getAttribute('data-preset')); };
+    });
+  }
+
+  endL.addEventListener('click', function () { if (sel) play(sel, 'L'); });
+  endR.addEventListener('click', function () { if (sel) play(sel, 'R'); });
+  GG.onResize(paintAll);
+
+  intro();
+  window.__domino = { state: function () { return S; }, engine: E, paint: function () { paintAll(); } };
+})();
+</script>
+<script src="extras.js"></script>
+</body>
+</html>
