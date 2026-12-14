@@ -45,6 +45,14 @@
     + '.acct__badge[data-no]{background:#FDF0EC;color:#A8452C}'
     + '#acctBtn{display:inline-flex;align-items:center;gap:6px;border:0;background:#F1ECFA;color:#24145D;'
     + 'border-radius:999px;padding:8px 12px;font:inherit;font-size:13px;font-weight:800;cursor:pointer}'
+    + '.lb__list{list-style:none;margin:8px 0 0;padding:0}'
+    + '.lb__row{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:#FDFBF7;margin-bottom:6px}'
+    + '.lb__row[data-mine]{background:#EAF3EE;box-shadow:inset 0 0 0 1.5px #2F7D6B}'
+    + '.lb__rank{width:26px;font-weight:800;color:#6B5B4B;font-size:13px;text-align:center}'
+    + '.lb__name{flex:1;font-weight:700;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}'
+    + '.lb__val{font-weight:800;font-size:15px;color:#24145D}'
+    + '.lb__empty{font-size:13px;color:#6B5B4B;margin:12px 0 0;line-height:1.6}'
+    + '.acct__sub{margin:0 0 10px;font-size:13px;color:#6B5B4B}'
     + '#acctBtn svg{width:18px;height:18px}';
 
   var root, panel, tab = 'register', busy = false;
@@ -252,7 +260,84 @@
     });
   }
 
-  window.AccountUI = { open: open, close: close, paint: paintChip };
+  /* ------------------------------------------------------------- leaderboard */
+
+  function ar(n) { return (window.GG && GG.ar) ? GG.ar(n) : String(n); }
+
+  function gameInfo(id) {
+    var list = window.GAMES || [];
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+    return { id: id, title: id, unit: '' };
+  }
+
+  function openBoard(gid) {
+    mount();
+    root.setAttribute('data-open', '');
+    loadBoard(gid);
+  }
+
+  function drawBoard(gid, rows, error) {
+    var g = gameInfo(gid);
+    var u = window.Store && Store.auth.user();
+    var panel = el('div', 'acct__panel');
+    var head = el('div', 'acct__head');
+    head.appendChild(el('h2', 'acct__title', 'المتصدرون'));
+    var x = el('button', 'acct__x', '✕');
+    x.type = 'button';
+    x.setAttribute('aria-label', 'إغلاق');
+    x.onclick = close;
+    head.appendChild(x);
+    panel.appendChild(head);
+    panel.appendChild(el('p', 'acct__sub', g.title + (g.unit ? ' · ' + g.unit : '')));
+
+    if (!u) {
+      panel.appendChild(el('p', 'lb__empty', 'المتصدرين بيظهروا للاعبين المسجّلين. سجّل دخولك عشان تشوف ترتيبك وتنافس.'));
+      var go = el('button', 'acct__go', 'تسجيل الدخول أو حساب جديد');
+      go.type = 'button';
+      go.onclick = function () { tab = 'register'; render(); };
+      panel.appendChild(go);
+      root.innerHTML = '';
+      root.appendChild(panel);
+      return;
+    }
+
+    if (error) {
+      panel.appendChild(el('p', 'lb__empty', 'تعذّر تحميل الترتيب. جرّب تاني.'));
+    } else if (!rows) {
+      panel.appendChild(el('p', 'lb__empty', 'بنجيب الترتيب…'));
+    } else if (!rows.top || !rows.top.length) {
+      panel.appendChild(el('p', 'lb__empty', 'لسه مفيش حد على المتصدرين في اللعبة دي. العب جولة وسجّل نتيجتك.'));
+    } else {
+      var ul = el('ul', 'lb__list', '');
+      rows.top.forEach(function (r) {
+        var li = el('li', 'lb__row', '');
+        if (r.mine) li.setAttribute('data-mine', '');
+        li.appendChild(el('span', 'lb__rank', String(r.rank)));
+        li.appendChild(el('span', 'lb__name', r.name || 'لاعب'));
+        li.appendChild(el('span', 'lb__val', ar(r.value)));
+        ul.appendChild(li);
+      });
+      panel.appendChild(ul);
+      if (rows.me) {
+        panel.appendChild(el('p', 'lb__empty', 'ترتيبك: ' + ar(rows.me.rank) + ' من ' + ar(rows.total) + '.'));
+      } else {
+        panel.appendChild(el('p', 'lb__empty', 'نتيجتك مش ظاهرة في الترتيب لأنك مقفّل «اظهر في المتصدرين». تقدر تفتحه من حسابك.'));
+      }
+    }
+    root.innerHTML = '';
+    root.appendChild(panel);
+  }
+
+  function loadBoard(gid) {
+    drawBoard(gid, null, null);
+    Store.board(gid).then(function (rows) {
+      if (root && root.hasAttribute('data-open')) drawBoard(gid, rows, null);
+    }).catch(function (e) {
+      if (root && root.hasAttribute('data-open')) drawBoard(gid, null, e);
+    });
+  }
+
+  window.AccountUI = { open: open, openBoard: openBoard, close: close, paint: paintChip };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();
 })();
