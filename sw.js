@@ -1,6 +1,6 @@
 /* Ghawy Games service worker — offline app shell.
    Bump CACHE when the file list changes; the list is generated at build time. */
-const CACHE = 'ghawy-colors-v4';
+const CACHE = 'ghawy-colors-v5';
 const ASSETS = [
   "./2048.html",
   "./404.html",
@@ -17,6 +17,7 @@ const ASSETS = [
   "./extras.js",
   "./firebase-boot.js",
   "./firebase-config.js",
+  "./digits.html",
   "./frogs.html",
   "./icon-192.png",
   "./icon-512.png",
@@ -33,12 +34,15 @@ const ASSETS = [
   "./balloons.html",
   "./dodge.html",
   "./pong.html",
+  "./reaction.html",
   "./robots.txt",
   "./runner.html",
   "./shell.css",
   "./shell.js",
   "./simon.html",
+  "./rps.html",
   "./site.js",
+  "./stroop.html",
   "./snake.html",
   "./sudoku.html",
   "./store.js",
