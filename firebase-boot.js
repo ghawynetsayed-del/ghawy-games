@@ -95,8 +95,20 @@ async function register(d) {
   return readProfile();
 }
 
-async function saveScore(d) {
+
+// The email_verified claim only reaches a fresh ID token: after the player
+// confirms their address the cached token still says unverified, and the rules
+// reject the first write. Reload the user and force a token refresh first.
+async function freshUser() {
   var u = auth.currentUser;
+  if (!u) return null;
+  try { await u.reload(); } catch (e) { /* offline: keep what we have */ }
+  try { await u.getIdToken(true); } catch (e) { /* same */ }
+  return auth.currentUser || u;
+}
+
+async function saveScore(d) {
+  var u = await freshUser();
   if (!u) throw fail('unauthorized');
   if (!u.emailVerified) throw fail('unverified');
   var lower = lowerGame(d.game);
@@ -122,7 +134,7 @@ async function saveScore(d) {
 }
 
 async function patchProfile(d) {
-  var u = auth.currentUser;
+  var u = await freshUser();
   if (!u) throw fail('unauthorized');
   var ref = doc(db, 'users', u.uid);
   var snap = await getDoc(ref);
@@ -221,3 +233,4 @@ async function request(method, path, data) {
 
 window.GGFb.request = request;
 if (window.__ggfbResolve) window.__ggfbResolve();
+
