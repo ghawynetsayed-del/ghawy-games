@@ -93,11 +93,11 @@
   }
   function size() { fit = GG.fitCanvas(cv, 900, 540); W = fit.w; H = fit.h; ctx = fit.ctx; }
 
-  var ground = 0, px = 60, py = 0, vy = 0, onGround = true;
+  var ground = 0, px = 60, py = 0, vy = 0, onGround = true, dist = 0;
   var obs = [], speed = 300, gap = 0, state = 'intro', last = 0, raf = null;
 
   function reset() {
-    score = 0; obs = []; speed = 210; gap = 2.2; vy = 0; py = 0; onGround = true; paint();
+    score = 0; dist = 0; obs = []; speed = 210; gap = 3.0; vy = 0; py = 0; onGround = true; paint();
   }
 
   function spawn() {
@@ -145,7 +145,8 @@
       var playerTop = ground - 34 + py;
       if (pxr > o.x + 3 && px < o.x + o.w - 3 && playerTop + 34 > top + 3) { die(); return; }
     }
-    score = Math.floor((score * 1) + dt * speed * 0.02);
+    dist += dt * speed * 0.02;
+    score = Math.floor(dist);
     paint();
   }
 
