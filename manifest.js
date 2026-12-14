@@ -173,4 +173,61 @@ window.GAMES = [
     "unit": "كلمة",
     "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3.25\" y=\"4.25\" width=\"5\" height=\"5\" rx=\"1.4\"/><rect x=\"9.5\" y=\"4.25\" width=\"5\" height=\"5\" rx=\"1.4\" fill=\"currentColor\" stroke=\"none\"/><rect x=\"15.75\" y=\"4.25\" width=\"5\" height=\"5\" rx=\"1.4\"/><path d=\"M3.25 15.5h17.5 M3.25 19.5h11\"/></svg>"
   }
+,
+  {
+    "id": 'runner',
+    "category": 'action',
+    "title": 'العدّاء',
+    "desc": 'انطّ فوق العوائق واجري أبعد مسافة قبل ما تخبط.',
+    "path": 'runner.html',
+    "cat": 'speed',
+    "endCondition": 'time',
+    "resultSentence": 'جريت كويس',
+    "recordSentence": 'كسرت رقمك!',
+    "unit": 'متر',
+    "bestLabel": 'أبعد مسافة',
+    "icon": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M13 4.5l-3.2 4.6 3.1 2.3-2.6 4.1"/><circle cx="15.2" cy="4.4" r="1.5"/><path d="M4 20h16"/></svg>'
+  },
+  {
+    "id": 'dodge',
+    "category": 'action',
+    "title": 'تفادَ العوائق',
+    "desc": 'حرّك مركبتك بين الحجارة المتساقطة واصمد أطول وقت.',
+    "path": 'dodge.html',
+    "cat": 'speed',
+    "endCondition": 'time',
+    "resultSentence": 'صمدت',
+    "recordSentence": 'كسرت رقمك!',
+    "unit": 'نقطة',
+    "bestLabel": 'أطول صمود',
+    "icon": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l4.5 7.5-4.5 3-4.5-3z"/><path d="M8.5 16.5h7"/><circle cx="6" cy="20" r="1.4"/><circle cx="18" cy="19" r="1.2"/></svg>'
+  },
+  {
+    "id": 'pong',
+    "category": 'action',
+    "title": 'المضرب',
+    "desc": 'حرّك المضرب بإصبعك ورد الكرة أطول عدد من المرات.',
+    "path": 'pong.html',
+    "cat": 'speed',
+    "endCondition": 'time',
+    "resultSentence": 'ردود حلوة',
+    "recordSentence": 'كسرت رقمك!',
+    "unit": 'رد',
+    "bestLabel": 'أطول تبادل',
+    "icon": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9.5" y="19" width="9" height="2.4" rx="1.2" fill="currentColor" stroke="none"/><rect x="5.5" y="2.6" width="7" height="2.4" rx="1.2"/><circle cx="13" cy="11" r="2.6"/></svg>'
+  },
+  {
+    "id": 'balloons',
+    "category": 'action',
+    "title": 'البالونات',
+    "desc": 'المس البالونات وفرقعها قبل ما تهرب من فوق الشاشة.',
+    "path": 'balloons.html',
+    "cat": 'focus',
+    "endCondition": 'lives',
+    "resultSentence": 'تركيز عالي',
+    "recordSentence": 'كسرت رقمك!',
+    "unit": 'بالون',
+    "bestLabel": 'أكثر بالونات',
+    "icon": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9.5" r="5.2"/><path d="M12 14.7v3.1"/><path d="M10.6 20.4h2.8"/></svg>'
+  }
 ];
