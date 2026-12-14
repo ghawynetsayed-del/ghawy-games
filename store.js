@@ -222,7 +222,13 @@
           /* the server keeps the best of what it has seen; a slow network never
              blocks the game, and the next load reconciles the two */
           api('POST', '/scores', { game: id, value: value }).then(function (out) {
-            if (typeof out.best === 'number' && cache.best[id] !== out.best) {
+            /* a slower reply can arrive after a newer one: only adopt the
+               server's number when it is actually better than what we show */
+            var cur2 = cache.best[id];
+            var lower2 = lowerGame(id);
+            var better = typeof out.best === 'number' &&
+              (cur2 === undefined || (lower2 ? out.best < cur2 : out.best > cur2));
+            if (better) {
               cache.best[id] = out.best;
               flush();
             }
@@ -304,3 +310,4 @@
     }
   };
 })();
+
