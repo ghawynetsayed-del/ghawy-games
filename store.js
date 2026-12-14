@@ -11,6 +11,26 @@
    five games did not have to change. Anything that shows a best score and
    wants the server value should refresh inside Store.ready(fn).
    ========================================================================== */
+/* --------------------------------------------------------------------------
+   Membership. The Firebase layer is an ES module, and this file is a classic
+   script, so the module is pulled in with a dynamic import here instead of a
+   script tag on every game page. The stub resolves when the module is ready,
+   or after a short grace period, so a blocked CDN leaves a normal guest site.
+   -------------------------------------------------------------------------- */
+(function () {
+  if (window.GGFb) return;
+  if (typeof location === 'undefined' || location.protocol === 'file:') return;
+  var settle = null;
+  window.GGFb = {
+    ready: new Promise(function (res) { settle = res; }),
+    request: null
+  };
+  setTimeout(function () { if (settle) settle(); }, 6000);
+  import('./firebase-config.js')
+    .then(function () { return import('./firebase-boot.js'); })
+    .catch(function () { if (settle) settle(); });
+})();
+
 (function () {
   var NS = 'gg.';
   var cache = { best: {}, player: { name: '', avatar: '' } };
@@ -68,25 +88,22 @@
 
   /* ------------------------------------------------------------ the server */
 
+  /* The membership backend (firebase-boot.js) answers the same requests this
+     file always made. No backend, or a blocked one, simply means guest play. */
   function api(method, path, data) {
-    if (location.protocol === 'file:') return Promise.reject(new Error('offline'));
-    return fetch('/api' + path, {
-      method: method,
-      credentials: 'same-origin',
-      headers: data ? { 'content-type': 'application/json' } : undefined,
-      body: data ? JSON.stringify(data) : undefined
-    }).then(function (res) {
-      return res.json().catch(function () { return {}; }).then(function (out) {
-        if (!res.ok) {
-          var err = new Error(out.error || 'http_' + res.status);
-          err.code = out.error || 'http_' + res.status;
-          err.status = res.status;
-          err.retry = out.retry;
-          throw err;
-        }
-        return out;
-      });
+    if (location.protocol === 'file:') return Promise.reject(fail('offline'));
+    var fb = window.GGFb;
+    if (!fb) return Promise.reject(fail('no_db'));
+    return fb.ready.then(function () {
+      if (!fb.request) throw fail('no_db');
+      return fb.request(method, path, data);
     });
+  }
+
+  function fail(code) {
+    var e = new Error(code);
+    e.code = code;
+    return e;
   }
 
   function adoptUser(u) {
@@ -243,8 +260,11 @@
       user: function () { load(); return user; },
       isGuest: function () { load(); return !user; },
 
-      register: function (email, password, name, avatar) {
-        return api('POST', '/register', { email: email, password: password, name: name, avatar: avatar }).then(afterAuth);
+      register: function (email, password, name, avatar, leaderboardOptIn) {
+        return api('POST', '/register', {
+          email: email, password: password, name: name, avatar: avatar,
+          leaderboardOptIn: !!leaderboardOptIn
+        }).then(afterAuth);
       },
       login: function (email, password) {
         return api('POST', '/login', { email: email, password: password }).then(afterAuth);
@@ -262,6 +282,14 @@
           announce();
           return out.user;
         });
+      },
+
+      reset: function (email) {
+        return api('POST', '/reset', { email: email });
+      },
+
+      verify: function () {
+        return api('POST', '/verify', {});
       },
 
       /* fn(user) runs on every sign in, sign out and profile change. */
