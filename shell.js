@@ -16,7 +16,7 @@
   link.rel = 'stylesheet';
   link.href = 'polish.css';
   link.setAttribute('data-polish', '1');
-  (document.head || document.documentElement).appendChild(link);
+  if (!document.querySelector('link[data-polish]')) document.head.appendChild(link);
   if (document.querySelector('.gallery')) document.documentElement.classList.add('is-home');
   document.addEventListener('DOMContentLoaded', function () {
     var main = document.querySelector('main.shell');
@@ -39,7 +39,7 @@
     var night = theme === 'night';
     document.documentElement.setAttribute('data-theme', night ? 'night' : 'light');
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', night ? '#17120E' : '#FAF4EA');
+    if (meta) meta.setAttribute('content', night ? '#180e2e' : '#f6f2ff');
     var buttons = document.querySelectorAll('[data-theme-toggle]');
     for (var i = 0; i < buttons.length; i++) {
       buttons[i].setAttribute('aria-pressed', night ? 'true' : 'false');
@@ -253,7 +253,7 @@
     c.width = W; c.height = H;
     var ctx = c.getContext('2d');
     var night = currentTheme() === 'night';
-    var paper = night ? '#17120E' : '#FAF4EA';
+    var paper = night ? '#180e2e' : '#f6f2ff';
     var surface = night ? '#241D16' : '#FFFDF8';
     var ink = night ? '#F6EADA' : '#241B14';
     var ink2 = night ? '#C7B4A0' : '#6E5C4C';
