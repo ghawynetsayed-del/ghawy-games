@@ -32,6 +32,7 @@
     no_db: 'الحسابات غير مفعّلة على هذا الإصدار بعد.',
     offline: 'لا يوجد اتصال. جرّب مرة أخرى.',
     network: 'تعذّر الاتصال بالخادم. جرّب مرة أخرى.',
+    unverified: 'أكّد بريدك الأول من الرسالة اللي بعتناها، وبعدها تتحفظ نتايجك وتظهر في المتصدرين.',
     server_error: 'صار خطأ عندنا. جرّب مرة أخرى.',
     nothing_to_update: 'لا يوجد تغيير.'
   };
@@ -154,14 +155,16 @@
             '<input name="name" type="text" dir="auto" maxlength="20" value="' + esc(draft.name) +
             '" placeholder="الاسم الذي يظهر في المتصدرين"></label>' +
             '<div class="field"><span class="field__k">الصورة</span>' +
-            '<div class="avatars" role="radiogroup" aria-label="اختر صورة">' + options + '</div></div>'
+            '<div class="avatars" role="radiogroup" aria-label="اختر صورة">' + options + '</div></div>' +
+            '<label class="field field--check"><input name="lb" type="checkbox" checked> ' +
+            '<span class="field__k">أظهر اسمي في المتصدرين (الاسم الظاهر فقط، بدون بريد)</span></label>'
           : '') +
         '<p class="form__err" hidden></p>' +
         '<button class="btn" type="submit">' + (register ? 'إنشاء الحساب' : 'دخول') + '</button>' +
         '<p class="form__note">' +
           (register
-            ? 'لا يوجد تأكيد للبريد في هذه المرحلة. الاسم الظاهر والصورة تقدر تغيّرهم في أي وقت.'
-            : 'ما في استرجاع لكلمة المرور في هذه المرحلة. إذا نسيتها، أنشئ حساباً جديداً.') +
+            ? 'هنبعتلك رسالة تأكيد على بريدك. بعد ما تأكده بتتحفظ نتايجك في حسابك وتظهر في المتصدرين.'
+            : '<button type="button" class="linkbtn" data-reset>نسيت كلمة المرور؟</button>') +
         '</p>' +
       '</form>';
   }
@@ -192,6 +195,25 @@
       }
     });
 
+
+    var resetBtn = body.querySelector('[data-reset]');
+    if (resetBtn) resetBtn.addEventListener('click', function () {
+      var form2 = body.querySelector('form');
+      var email2 = (form2.email.value || '').trim();
+      var err2 = form2.querySelector('.form__err');
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email2)) {
+        err2.textContent = COPY.bad_email;
+        err2.hidden = false;
+        return;
+      }
+      err2.hidden = false;
+      err2.textContent = 'لحظة…';
+      Store.auth.reset(email2).then(function () {
+        err2.textContent = 'بعتنالك لينك استعادة على ' + email2 + '. افتح بريدك وكمّل من هناك.';
+      }).catch(function (e) {
+        err2.textContent = message(e && e.code);
+      });
+    });
     var form = body.querySelector('form');
     form.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -216,8 +238,9 @@
       btn.disabled = true;
       btn.textContent = 'لحظة…';
 
+      var optIn = !!(form.lb && form.lb.checked);
       var call = register
-        ? Store.auth.register(email, password, name, draft.avatar)
+        ? Store.auth.register(email, password, name, draft.avatar, optIn)
         : Store.auth.login(email, password);
 
       call.then(function () {
