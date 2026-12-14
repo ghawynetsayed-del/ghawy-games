@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>سودوكو مصغّر · Ghawy Games</title>
+<meta name="description" content="سودوكو ٤×٤: املأ الشبكة بأرقام ١ إلى ٤ بدون تكرار في صف أو عمود أو مربع.">
+<meta property="og:title" content="سودوكو مصغّر">
+<meta property="og:site_name" content="Ghawy Games">
+<meta property="og:description" content="سودوكو ٤×٤: املأ الشبكة بأرقام ١ إلى ٤ بدون تكرار في صف أو عمود أو مربع.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#FAF4EA">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="shell.css">
+<link rel="manifest" href="manifest.webmanifest">
+</head>
+<body>
+
+<div class="shell" data-shell-legacy data-shell-game="sudoku">
+  <header class="shell__bar">
+    <a class="shell__back" href="index.html" aria-label="رجوع إلى كل الألعاب">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+    </a>
+    <div class="shell__id">
+      <h1 class="shell__title">سودوكو مصغّر</h1>
+      <div class="shell__sub"><span class="chip" data-cat-label>تفكير</span></div>
+    </div>
+    <div class="shell__acts">
+      <button class="iconbtn2" type="button" data-share aria-label="شارك نتيجتك"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="M8 8l4-4 4 4"/><path d="M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg></button>
+      <button class="iconbtn2" type="button" data-theme-toggle aria-label="الوضع الليلي"><svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg><svg class="ico-sun" hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg></button>
+    </div>
+  </header>
+  <div class="shell__stats">
+    <div class="statcard statcard--live"><span class="statcard__k">أحجية</span><span class="statcard__v" id="score">٠</span></div>
+    <div class="statcard"><span class="statcard__k">الأفضل</span><span class="statcard__v" id="best">—</span></div>
+  </div>
+  <div class="table">
+  <main class="stage">
+<div class="gg-wrap">
+  <style>
+    .gg-wrap{padding:12px}
+    .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:min(84vw,320px);margin:0 auto}
+    .cell4{aspect-ratio:1;border-radius:14px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;color:#1E2A32;border:2px solid rgba(0,0,0,.06);cursor:pointer}
+    .cell4.is-fixed{background:#F3EDE2;color:#6B5B4B}
+    .cell4.is-sel{border-color:#C2543B;box-shadow:0 0 0 3px rgba(194,84,59,.15)}
+    .pad4{display:flex;gap:8px;justify-content:center;margin:16px auto 0;flex-wrap:wrap}
+    .pad4 button{width:56px;height:52px;border-radius:16px;border:0;background:#2F7D6B;color:#fff;font-size:20px;font-weight:800}
+  </style>
+  <div class="grid4" id="grid"></div>
+  <div class="pad4" id="pad"></div>
+</div>
+  </main>
+  </div>
+  <div class="result" id="overlay" hidden></div>
+</div>
+
+<section class="doc gameinfo" id="gameinfo">
+  <h2>عن لعبة سودوكو مصغّر</h2>
+  <p>سودوكو مصغّر نسخة صغيرة وسريعة من السودوكو: شبكة ٤×٤ مقسومة لأربعة مربعات، وكل صف وكل عمود وكل مربع لازم يحتوي الأرقام من ١ إلى ٤ مرة واحدة بدون تكرار. المس الخانة الفاضية وبعدها الرقم، والرقم الغلط مش هيتقبل. كل أحجية تخلصها بتزود نقطة وبتفتح أحجية جديدة.</p>
+  <h2>طريقة اللعب</h2>
+  <ol class="steps"><li>المس خانة فاضية عشان تختارها.</li><li>المس الرقم من الشريط اللي تحت.</li><li>ممنوع تكرار الرقم في نفس الصف أو العمود أو المربع.</li><li>كل أحجية تخلصها = نقطة، وأحجية جديدة تبدأ لوحدها.</li></ol>
+  <h2>أفضل النتائج</h2>
+  <p class="bestline">أفضل نتيجة لك على هذا الجهاز: <b id="seoBest">—</b></p>
+  <div class="lb" id="lb" hidden><h3 class="lb__h">المتصدرون</h3><ol class="lb__list" id="lbList"></ol></div>
+  <p class="bestnote">المتصدرون يظهرون للاعبين المسجّلين. <a href="index.html">كل الألعاب</a></p>
+  <h2>ألعاب مشابهة</h2>
+  <ul class="sim"><li><a href="word.html">رتّب الكلمة</a></li><li><a href="memory.html">لعبة الذاكرة</a></li><li><a href="xo.html">إكس أو</a></li></ul>
+  <nav class="sitenav" aria-label="روابط الموقع"><a href="index.html">كل الألعاب</a><a href="about.html">عن الموقع</a><a href="privacy.html">الخصوصية</a><a href="terms.html">الشروط</a><a href="contact.html">تواصل</a></nav>
+</section>
+
+<script src="common.js"></script>
+<script src="store.js"></script>
+<script src="site.js"></script>
+<script src="manifest.js"></script>
+<script src="account.js"></script>
+<script src="shell.js"></script>
+<script>
+(function () {
+
+  var ID = 'sudoku';
+  var ov = document.getElementById('overlay');
+  var scoreEl = document.getElementById('score');
+  var bestEl = document.getElementById('best');
+  var best = Store.best.get(ID) || 0;
+  var score = 0, sel = -1, cells = [], fixed = [];
+
+  Store.ready(function () {
+    var saved = Store.best.get(ID);
+    if (saved !== null && saved !== best) { best = saved; paint(); }
+  });
+  if (window.SITE) document.title = 'سودوكو مصغّر — ' + SITE.name;
+
+  function paint() {
+    scoreEl.textContent = GG.ar(score);
+    bestEl.textContent = best ? GG.ar(best) : '—';
+    var sb = document.getElementById('seoBest');
+    if (sb) sb.textContent = best ? GG.ar(best) : '—';
+  }
+
+  var BASE = [[1,2,3,4],[3,4,1,2],[2,1,4,3],[4,3,2,1]];
+  function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+
+  function solved() {
+    var rows = shuffle([0,1,2,3]), cols = shuffle([0,1,2,3]), digits = shuffle([1,2,3,4]);
+    var g = [];
+    for (var r = 0; r < 4; r++) { g.push([]); for (var c = 0; c < 4; c++) g[r].push(digits[BASE[rows[r]][cols[c]] - 1]); }
+    return g;
+  }
+
+  function newPuzzle() {
+    var g = solved(), order = shuffle([0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]);
+    cells = []; fixed = []; sel = -1;
+    for (var i = 0; i < 16; i++) {
+      var keep = order[i] < 8;
+      cells.push(keep ? g[Math.floor(i / 4)][i % 4] : 0);
+      fixed.push(keep);
+    }
+    render();
+  }
+
+  function render() {
+    var grid = document.getElementById('grid'), html = '';
+    for (var i = 0; i < 16; i++) {
+      var cls = 'cell4' + (fixed[i] ? ' is-fixed' : '') + (i === sel ? ' is-sel' : '');
+      html += '<div class="' + cls + '" data-i="' + i + '">' + (cells[i] ? GG.ar(cells[i]) : '') + '</div>';
+    }
+    grid.innerHTML = html;
+    Array.prototype.forEach.call(grid.children, function (el) {
+      el.onclick = function () { var i = +el.dataset.i; if (!fixed[i]) { sel = i; render(); } };
+    });
+  }
+
+  function valid() {
+    for (var r = 0; r < 4; r++) { var a = {}; for (var c = 0; c < 4; c++) { var v = cells[r * 4 + c]; if (!v) continue; if (a[v]) return false; a[v] = 1; } }
+    for (var c2 = 0; c2 < 4; c2++) { var b = {}; for (var r2 = 0; r2 < 4; r2++) { var v2 = cells[r2 * 4 + c2]; if (!v2) continue; if (b[v2]) return false; b[v2] = 1; } }
+    for (var br = 0; br < 4; br += 2) { for (var bc = 0; bc < 4; bc += 2) { var s = {}; for (var i = 0; i < 4; i++) { var v3 = cells[(br + Math.floor(i / 2)) * 4 + bc + (i % 2)]; if (!v3) continue; if (s[v3]) return false; s[v3] = 1; } } }
+    return true;
+  }
+
+  function place(n) {
+    if (sel < 0 || fixed[sel]) return;
+    cells[sel] = n;
+    render();
+    if (!valid()) { cells[sel] = 0; render(); return; }
+    var full = true;
+    for (var i = 0; i < 16; i++) { if (!cells[i]) { full = false; break; } }
+    if (full) {
+      score += 1;
+      if (score > best) { best = score; Store.best.set(ID, best); }
+      paint();
+      setTimeout(newPuzzle, 350);
+    }
+  }
+
+  var pad = document.getElementById('pad');
+  for (var n = 1; n <= 4; n++) {
+    (function (n) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.textContent = GG.ar(n);
+      b.onclick = function () { place(n); };
+      pad.appendChild(b);
+    })(n);
+  }
+
+  function intro() {
+    ov.hidden = false;
+    ov.innerHTML = '<div class="panel"><p class="panel__eyebrow">لعبة تفكير</p><h2>سودوكو مصغّر</h2>' +
+      '<p class="panel__text">٤×٤: كل صف وكل عمود وكل مربع فيه ١ إلى ٤ مرة واحدة. المس الخانة الفاضية وبعدين الرقم.</p>' +
+      '<p class="panel__score">أفضل نتيجة <b>' + (best ? GG.ar(best) : '—') + '</b></p>' +
+      '<div class="panel__actions"><button class="btn" id="ovBtn">ابدأ</button></div></div>';
+    document.getElementById('ovBtn').onclick = function () { ov.hidden = true; };
+  }
+
+  newPuzzle(); paint(); intro();
+
+})();
+</script>
+<script src="extras.js"></script>
+<script src="pwa.js"></script>
+</body>
+</html>
