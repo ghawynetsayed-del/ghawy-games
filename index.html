@@ -64,8 +64,8 @@
   var games = (window.GAMES || []).slice();
   var wrap = document.getElementById('games');
   var label = document.getElementById('countLabel');
-  if (label) label.textContent = AR(games.length) + ' لعبة';
-  document.getElementById('heroCount').textContent = AR(games.length) + ' لعبة · من غير حساب';
+  if (label) label.textContent = games.length + ' لعبة';
+  document.getElementById('heroCount').textContent = games.length + ' لعبة · من غير حساب';
 
   games.forEach(function (e, i) {
     var cat = CAT_LABEL[e.cat] ? e.cat : '';
