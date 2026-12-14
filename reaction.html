@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>رد فعلك · Ghawy Games</title>
+<meta name="description" content="رد فعلك: المس أول ما اللون يبقى أخضر بأسرع ما يمكن.">
+<meta property="og:title" content="رد فعلك">
+<meta property="og:site_name" content="Ghawy Games">
+<meta property="og:description" content="رد فعلك: المس أول ما اللون يبقى أخضر بأسرع ما يمكن.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#FAF4EA">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="shell.css">
+<link rel="manifest" href="manifest.webmanifest">
+</head>
+<body>
+
+<div class="shell" data-shell-legacy data-shell-game="reaction">
+  <header class="shell__bar">
+    <a class="shell__back" href="index.html" aria-label="رجوع إلى كل الألعاب">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+    </a>
+    <div class="shell__id">
+      <h1 class="shell__title">رد فعلك</h1>
+      <div class="shell__sub"><span class="chip" data-cat-label>رد فعل</span></div>
+    </div>
+    <div class="shell__acts">
+      <button class="iconbtn2" type="button" data-share aria-label="شارك نتيجتك"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="M8 8l4-4 4 4"/><path d="M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg></button>
+      <button class="iconbtn2" type="button" data-theme-toggle aria-label="الوضع الليلي"><svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg><svg class="ico-sun" hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg></button>
+    </div>
+  </header>
+  <div class="shell__stats">
+    <div class="statcard statcard--live"><span class="statcard__k">نقطة</span><span class="statcard__v" id="score">٠</span></div>
+    <div class="statcard"><span class="statcard__k">الأفضل</span><span class="statcard__v" id="best">—</span></div>
+  </div>
+  <div class="table">
+  <main class="stage">
+<div class="gg-wrap">
+  <style>
+    .gg-wrap{padding:16px;text-align:center}
+    .pad{height:230px;border-radius:24px;display:flex;align-items:center;justify-content:center;
+         font-size:24px;font-weight:800;color:#fff;background:#4B7BA8;user-select:none}
+    .pad.go{background:#2F7D6B}
+    .pad.early{background:#C2543B}
+    .hint{margin-top:12px;color:#6B5B4B;font-weight:700}
+  </style>
+  <div class="pad" id="pad">استنى الأخضر…</div>
+  <div class="hint" id="hint">المس أول ما اللون يبقى أخضر</div>
+</div>
+  </main>
+  </div>
+  <div class="result" id="overlay" hidden></div>
+</div>
+
+<section class="doc gameinfo" id="gameinfo">
+  <h2>عن لعبة رد فعلك</h2>
+  <p>رد فعلك لعبة قياس سرعة الاستجابة: مربع بيغيّر لونه للأخضر بعد وقت عشوائي، وكل ما تلمسه أسرع كل ما نقطتك تزيد. لو لمست قبل ما يبقى أخضر، الجولة بتتحسب بدري ومش بتاخد نقطة. اللعبة بلمسة واحدة ومناسبة للعب السريع.</p>
+  <h2>طريقة اللعب</h2>
+  <ol class="steps"><li>استنى لحد ما المربع يبقى أخضر.</li><li>المس بسرعة بعد ما يبقى أخضر.</li><li>اللمس البدري مش بياخد نقطة.</li><li>أسرع رد = نقطة أعلى.</li></ol>
+  <h2>أفضل النتائج</h2>
+  <p class="bestline">أفضل نتيجة لك على هذا الجهاز: <b id="seoBest">—</b></p>
+  <div class="lb" id="lb" hidden><h3 class="lb__h">المتصدرون</h3><ol class="lb__list" id="lbList"></ol></div>
+  <p class="bestnote">المتصدرون يظهرون للاعبين المسجّلين. <a href="index.html">كل الألعاب</a></p>
+  <h2>ألعاب مشابهة</h2>
+  <ul class="sim"><li><a href="sudoku.html">سودوكو مصغّر</a></li><li><a href="quickmath.html">الأرقام السريعة</a></li><li><a href="xo.html">إكس أو</a></li></ul>
+  <nav class="sitenav" aria-label="روابط الموقع"><a href="index.html">كل الألعاب</a><a href="about.html">عن الموقع</a><a href="privacy.html">الخصوصية</a><a href="terms.html">الشروط</a><a href="contact.html">تواصل</a></nav>
+</section>
+
+<script src="common.js"></script>
+<script src="store.js"></script>
+<script src="site.js"></script>
+<script src="manifest.js"></script>
+<script src="account.js"></script>
+<script src="shell.js"></script>
+<script>
+(function () {
+
+  var ID = 'reaction';
+  var ov = document.getElementById('overlay');
+  var scoreEl = document.getElementById('score');
+  var bestEl = document.getElementById('best');
+  var best = Store.best.get(ID) || 0;
+  var score = 0, t0 = 0, waiting = false, timer = null;
+
+  Store.ready(function () {
+    var saved = Store.best.get(ID);
+    if (saved !== null && saved !== best) { best = saved; paint(); }
+  });
+  if (window.SITE) document.title = 'رد فعلك — ' + SITE.name;
+
+  function paint() {
+    scoreEl.textContent = GG.ar(score);
+    bestEl.textContent = best ? GG.ar(best) : '—';
+    var sb = document.getElementById('seoBest');
+    if (sb) sb.textContent = best ? GG.ar(best) : '—';
+  }
+
+  var pad = document.getElementById('pad'), hint = document.getElementById('hint');
+
+  function arm() {
+    pad.className = 'pad';
+    pad.textContent = 'استنى الأخضر…';
+    hint.textContent = 'المس أول ما اللون يبقى أخضر';
+    waiting = false;
+    clearTimeout(timer);
+    timer = setTimeout(function () {
+      pad.className = 'pad go';
+      pad.textContent = 'المس!';
+      waiting = true;
+      t0 = Date.now();
+    }, 900 + Math.random() * 2200);
+  }
+
+  pad.addEventListener('click', function () {
+    if (waiting) {
+      var ms = Date.now() - t0;
+      var pts = Math.max(1, 60 - Math.floor(ms / 20));
+      score = pts;
+      if (score > best) { best = score; Store.best.set(ID, best); }
+      paint();
+      pad.className = 'pad';
+      pad.textContent = Math.round(ms) + ' م.ث';
+      hint.textContent = 'نقطة الجولة ' + pts + ' — المس عشان تلعب تاني';
+      waiting = false;
+      setTimeout(arm, 900);
+    } else {
+      pad.className = 'pad early';
+      pad.textContent = 'بدري!';
+      hint.textContent = 'استنى لحد ما يبقى أخضر — المس عشان تعيد';
+      clearTimeout(timer);
+      setTimeout(arm, 900);
+    }
+  });
+
+  function intro() {
+    ov.hidden = false;
+    ov.innerHTML = '<div class="panel"><p class="panel__eyebrow">لعبة رد فعل</p><h2>رد فعلك</h2>' +
+      '<p class="panel__text">استنى لحد ما المربع يبقى أخضر والمس بسرعة. النقطة على حسب سرعتك.</p>' +
+      '<p class="panel__score">أفضل نتيجة <b>' + (best ? GG.ar(best) : '—') + '</b></p>' +
+      '<div class="panel__actions"><button class="btn" id="ovBtn">ابدأ</button></div></div>';
+    document.getElementById('ovBtn').onclick = function () { ov.hidden = true; arm(); };
+  }
+
+  paint(); intro();
+
+})();
+</script>
+<script src="extras.js"></script>
+<script src="pwa.js"></script>
+</body>
+</html>
