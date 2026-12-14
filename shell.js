@@ -475,6 +475,55 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
 
+  /* Account + leaderboard entry points. Games only know their own id; the
+     account UI, Firebase and the board button are wired from here so no game
+     file has to change. */
+  (function mountAccount() {
+    var wrap = document.querySelector('[data-shell-game]');
+    if (!wrap) return;
+    var gid = wrap.getAttribute('data-shell-game');
+    if (!gid) return;
+
+    function addBtn() {
+      var bar = document.querySelector('.shell__bar');
+      if (!bar || document.getElementById('boardBtn')) return;
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'iconbtn2';
+      b.id = 'boardBtn';
+      b.setAttribute('aria-label', 'المتصدرون');
+      b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" '
+        + 'stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/>'
+        + '<path d="M8 5.5H5.6a2.4 2.4 0 0 0 2.4 4M16 5.5h2.4a2.4 2.4 0 0 1-2.4 4"/>'
+        + '<path d="M12 13v3M9.4 20h5.2l-.7-2.6H10.1z"/></svg>';
+      b.addEventListener('click', function () {
+        if (window.AccountUI) AccountUI.openBoard(gid);
+      });
+      var acts = bar.querySelector('.shell__acts');
+      if (acts) acts.insertBefore(b, acts.firstChild); else bar.appendChild(b);
+    }
+
+    function load(src, type, next) {
+      var old = document.querySelector('script[data-acct="' + src + '"]');
+      if (old) { next(); return; }
+      var s = document.createElement('script');
+      s.src = src;
+      s.setAttribute('data-acct', src);
+      if (type) s.type = type;
+      s.onload = next;
+      s.onerror = next;
+      document.body.appendChild(s);
+    }
+
+    addBtn();
+    if (window.AccountUI) return;
+    load('firebase-config.js', null, function () {
+      load('firebase-boot.js', 'module', function () {
+        load('account-ui.js', null, addBtn);
+      });
+    });
+  })();
+
   window.GGShell = {
     theme: { init: initTheme, toggle: toggleTheme, current: currentTheme },
     plays: { bump: bumpPlays, most: mostPlayed, all: playsAll },
@@ -486,3 +535,4 @@
     card: drawCard
   };
 })();
+
