@@ -125,11 +125,11 @@
   function step(dt) {
     spawnT -= dt;
     if (spawnT <= 0) {
-      spawnT = Math.max(0.34, 0.95 - score * 0.03);
+      spawnT = Math.max(0.42, 1.15 - score * 0.03);
       items.push({
         x: 24 + Math.random() * Math.max(20, W - 48),
         y: -20,
-        bomb: Math.random() < 0.22
+        bomb: score >= 3 && Math.random() < 0.18
       });
     }
     for (var i = items.length - 1; i >= 0; i--) {
