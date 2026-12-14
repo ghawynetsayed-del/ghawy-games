@@ -1,4 +1,4 @@
-/* Games manifest — 24 games (batches 1-4) */
+/* Games manifest — 30 games (batches 1-5) */
 window.CATEGORIES = [
   {
     "id": "thinking",
@@ -343,5 +343,84 @@ window.GAMES = [
     "unit": 'إجابة',
     "bestLabel": 'أكثر إجابات',
     "icon": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="3.2" fill="currentColor" stroke="none"/><circle cx="15" cy="9" r="3.2"/><circle cx="12" cy="15" r="3.2" fill="currentColor" stroke="none"/></svg>'
+  }
+,
+  {
+    "id": 'taporder',
+    "category": 'thinking',
+    "title": 'الأرقام بالترتيب',
+    "desc": 'اضغط الأرقام من ١ لـ١٦ بالترتيب قبل ما الوقت يخلص.',
+    "path": 'taporder.html',
+    "cat": 'focus',
+    "endCondition": 'time',
+    "resultSentence": 'تركيز سريع',
+    "unit": 'رقم',
+    "bestLabel": 'أكثر أرقام',
+    "icon": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><path d="M17 13.5v7M13.5 17h7"/></svg>'
+  },
+  {
+    "id": 'odd',
+    "category": 'thinking',
+    "title": 'اكتشف المختلف',
+    "desc": 'دوّر على الشكل المقلوب وسط الأشكال المتشابهة.',
+    "path": 'odd.html',
+    "cat": 'focus',
+    "endCondition": 'round',
+    "resultSentence": 'عين صايبة',
+    "unit": 'مستوى',
+    "bestLabel": 'أعلى مستوى',
+    "icon": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="4"/><circle cx="16" cy="8" r="4"/><circle cx="8" cy="16" r="4"/><path d="M16 12.5l4 7h-8z" fill="currentColor" stroke="none"/></svg>'
+  },
+  {
+    "id": 'scramble',
+    "category": 'thinking',
+    "title": 'رتّب الكلمة',
+    "desc": 'حروف مبعترة رتّبها في المربعات وشكّل الكلمة الصح.',
+    "path": 'scramble.html',
+    "cat": 'words',
+    "endCondition": 'time',
+    "resultSentence": 'كلمات مظبوطة',
+    "unit": 'كلمة',
+    "bestLabel": 'أكثر كلمات',
+    "icon": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="6" height="6" rx="1.6"/><rect x="12" y="5.5" width="6" height="6" rx="1.6" fill="currentColor" stroke="none"/><rect x="3.5" y="14" width="6" height="6" rx="1.6" fill="currentColor" stroke="none"/><path d="M12.5 15.5l5 5M17.5 15.5l-5 5"/></svg>'
+  },
+  {
+    "id": 'catch',
+    "category": 'action',
+    "title": 'اسقط الثمار',
+    "desc": 'حرّك السلة والتقط الثمار المتساقطة واحترس من القنابل.',
+    "path": 'catch.html',
+    "cat": 'speed',
+    "endCondition": 'time',
+    "resultSentence": 'إيد سريعة',
+    "unit": 'ثمرة',
+    "bestLabel": 'أكثر ثمار',
+    "icon": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14h16l-2 6H6z"/><circle cx="9" cy="7" r="2.4"/><circle cx="15" cy="6" r="2"/><path d="M9 4.6V2.4M15 4V2"/></svg>'
+  },
+  {
+    "id": 'maze',
+    "category": 'action',
+    "title": 'المتاهة',
+    "desc": 'اسحب بإصبعك ووصّل للنهاية في متاهة بتكبر كل جولة.',
+    "path": 'maze.html',
+    "cat": 'mind',
+    "endCondition": 'round',
+    "resultSentence": 'خرجت منها',
+    "unit": 'متاهة',
+    "bestLabel": 'أكثر متاهات',
+    "icon": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 3.5h17v17h-17z"/><path d="M7 7h6v6M17 7v6h-4"/><path d="M7 17h6"/></svg>'
+  },
+  {
+    "id": 'hanoi',
+    "category": 'thinking',
+    "title": 'أبراج هانوي',
+    "desc": 'انقل الأقراص للعمود التالت بقواعد اللغز الكلاسيكي.',
+    "path": 'hanoi.html',
+    "cat": 'mind',
+    "endCondition": 'round',
+    "resultSentence": 'عقل مرتب',
+    "unit": 'مستوى',
+    "bestLabel": 'أعلى مستوى',
+    "icon": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 20.5h17"/><path d="M6 16h12M8 11.5h8M10 7h4"/><path d="M12 7V3.5"/></svg>'
   }
 ];
