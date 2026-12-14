@@ -1,0 +1,133 @@
+/* ==========================================================================
+   Ghawy Games — design tokens (the one file to change the look)
+   Base stays: cream paper, terracotta, Cairo. Every colour, radius, space,
+   shadow and motion value the new components use lives here, and the night
+   theme is the same tokens re-pointed under [data-theme="night"].
+   Load after styles.css so these win; the boards keep reading the
+   same variable names they always did.
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* ---------------------------------------------------------------- paper */
+  --paper: #FAF4EA;
+  --paper-2: #F3E7D6;
+  --surface: #FFFDF8;
+  --surface-2: #FFF8EC;
+  --ink: #241B14;
+  --ink-2: #6E5C4C;
+  --ink-3: #9B8877;
+  --line: #E8DBC9;
+  --line-strong: #D9C7AE;
+
+  /* ------------------------------------------------------------- brand ink */
+  --primary: #B1462A;
+  --primary-press: #8E3720;
+  --primary-soft: #F7E4DA;
+  --accent: #C9902F;
+
+  /* ------------------------------------------------------- category colours
+     Each category sets three values: the fill, a darker ink for text and
+     strokes on paper, and a soft tint for chips and icon plates. */
+  --c-words: #D97B4E;
+  --c-mind: #54766B;
+  --c-memory: #7A6386;
+  --c-speed: #D6C65B;
+  --c-numbers: #4E7C93;
+  --c-challenge: #A64B39;
+
+  /* ------------------------------------------------------------------ type */
+  --font: Cairo, "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --fs-card-title: 18px;
+  --fs-card-desc: 13px;
+  --fs-label: 11.5px;
+  --fs-stat: 22px;
+  --fs-value-xl: 64px;
+  --fw-black: 800;
+
+  /* ----------------------------------------------------------------- shape */
+  --r-card: 20px;
+  --r-lg: 16px;
+  --r-md: 12px;
+  --r-sm: 8px;
+  --r-pill: 999px;
+  --bw: 1px;
+
+  /* --------------------------------------------------------------- spacing */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-7: 32px;
+  --sp-8: 40px;
+  --card-pad: 18px;
+
+  /* --------------------------------------------------------------- shadows */
+  --sh-card: 0 1px 1px rgba(58, 40, 24, .04), 0 2px 4px rgba(58, 40, 24, .04), 0 14px 28px -18px rgba(58, 40, 24, .28);
+  --sh-card-hover: 0 1px 1px rgba(58, 40, 24, .05), 0 4px 10px rgba(58, 40, 24, .06), 0 20px 40px -20px rgba(58, 40, 24, .34);
+  --sh-table: inset 0 1px 0 rgba(255, 255, 255, .6), 0 10px 30px -22px rgba(58, 40, 24, .45);
+  --sh-pop: 0 18px 50px -18px rgba(58, 40, 24, .38), 0 2px 6px rgba(58, 40, 24, .08);
+
+  /* ---------------------------------------------------------------- motion */
+  --t-1: 120ms;
+  --t-2: 200ms;
+  --t-3: 320ms;
+  --ease: cubic-bezier(.22, .68, .28, 1);
+  --ease-spring: cubic-bezier(.34, 1.42, .64, 1);
+
+  /* ------------------------------------------------------------------ misc */
+  --container: 1080px;
+  --ring: 0 0 0 3px color-mix(in srgb, var(--primary) 26%, transparent);
+}
+
+/* ------------------------------------------------------------------ night */
+[data-theme="night"] {
+  color-scheme: dark;
+
+  --paper: #17120E;
+  --paper-2: #1E1812;
+  --surface: #241D16;
+  --surface-2: #2B2319;
+  --ink: #F6EADA;
+  --ink-2: #C7B4A0;
+  --ink-3: #93806D;
+  --line: #362A20;
+  --line-strong: #48382B;
+
+  --primary: #E0704E;
+  --primary-press: #C25A3B;
+  --primary-soft: #3A231B;
+  --accent: #E3B45C;
+
+  --c-words: #E79164;
+  --c-mind: #7BA695;
+  --c-memory: #A38CB0;
+  --c-speed: #E0D27A;
+  --c-numbers: #74A6C0;
+  --c-challenge: #C96E5A;
+
+  --sh-card: 0 1px 0 rgba(255, 255, 255, .03), 0 16px 30px -20px rgba(0, 0, 0, .9);
+  --sh-card-hover: 0 1px 0 rgba(255, 255, 255, .04), 0 22px 44px -22px rgba(0, 0, 0, .95);
+  --sh-table: inset 0 1px 0 rgba(255, 255, 255, .05), 0 14px 34px -24px rgba(0, 0, 0, .95);
+  --sh-pop: 0 20px 60px -20px rgba(0, 0, 0, .95), 0 2px 8px rgba(0, 0, 0, .6);
+}
+
+/* ------------------------------------------------- category colour plates
+   .cat-words { --cat: ...; --cat-ink: ...; --cat-soft: ... } — a component
+   picks up its category by carrying one of these classes. */
+.cat-words   { --cat: var(--c-words);   --cat-ink: #B65F35; --cat-soft: #FBEBE1; }
+.cat-mind    { --cat: var(--c-mind);    --cat-ink: #54766B; --cat-soft: #E7EEEB; }
+.cat-memory  { --cat: var(--c-memory);  --cat-ink: #6B5578; --cat-soft: #F0EAF3; }
+.cat-speed   { --cat: var(--c-speed);   --cat-ink: #8A7520; --cat-soft: #F7F1D5; }
+.cat-numbers { --cat: var(--c-numbers); --cat-ink: #3F6A80; --cat-soft: #E7EFF3; }
+.cat-challenge { --cat: var(--c-challenge); --cat-ink: #A64B39; --cat-soft: #F8E6E1; }
+
+[data-theme="night"] .cat-words   { --cat-ink: #E79164; --cat-soft: #33221A; }
+[data-theme="night"] .cat-mind    { --cat-ink: #7BA695; --cat-soft: #1D2622; }
+[data-theme="night"] .cat-memory  { --cat-ink: #A38CB0; --cat-soft: #261F2B; }
+[data-theme="night"] .cat-speed   { --cat-ink: #E0D27A; --cat-soft: #2C2817; }
+[data-theme="night"] .cat-numbers { --cat-ink: #74A6C0; --cat-soft: #1B242A; }
+[data-theme="night"] .cat-challenge { --cat-ink: #C96E5A; --cat-soft: #2E1E19; }

@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>إكس أو · Ghawy Games</title>
+<meta name="description" content="لعبة إكس أو: ثلاثة في صف واحد. العب مع صديق على نفس الجهاز أو ضد الكمبيوتر.">
+<meta property="og:title" content="إكس أو">
+<meta property="og:site_name" content="Ghawy Games">
+<meta property="og:description" content="ثلاثة في صف واحد، مع صديق على نفس الجهاز أو ضد الكمبيوتر.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#FAF4EA">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "إكس أو", "url": "https://ghawy-games.pages.dev/xo.html", "inLanguage": "ar", "applicationCategory": "Game", "operatingSystem": "Android, iOS, Web", "description": "إكس أو بالعربي: ثلاثة في صف واحد ضد الكمبيوتر أو مع صديق على نفس الجهاز. سجّل أطول سلسلة فوز.", "isAccessibleForFree": true, "publisher": {"@type": "Organization", "name": "Ghawy Games"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "كل الألعاب", "item": "https://ghawy-games.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "إكس أو", "item": "https://ghawy-games.pages.dev/xo.html"}]}</script>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="shell.css">
+<link rel="manifest" href="manifest.webmanifest">
+</head>
+<body>
+
+<div class="shell" data-shell-legacy data-shell-game="xo">
+  <header class="shell__bar">
+    <a class="shell__back" href="index.html" aria-label="رجوع إلى كل الألعاب">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+    </a>
+    <div class="shell__id">
+      <h1 class="shell__title">إكس أو</h1>
+      <div class="shell__sub"><span class="chip" data-cat-label>ذكاء</span></div>
+    </div>
+    <div class="shell__acts">
+      <button class="iconbtn2" type="button" data-share aria-label="شارك نتيجتك"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="M8 8l4-4 4 4"/><path d="M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg></button>
+      <button class="iconbtn2" type="button" data-theme-toggle aria-label="الوضع الليلي"><svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg><svg class="ico-sun" hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg></button>
+    </div>
+  </header>
+  <div class="shell__stats">
+    <div class="statcard statcard--live"><span class="statcard__k">سلسلة</span><span class="statcard__v" id="streak">٠</span></div>
+    <div class="statcard"><span class="statcard__k">الأفضل</span><span class="statcard__v" id="best">—</span></div>
+  </div>
+  <div class="table">
+      <div class="board-xo" id="board"></div>
+      <div class="actions">
+        <button class="btn btn--ghost btn--sm" id="btnAgain">جولة جديدة</button>
+        <button class="btn btn--ghost btn--sm" id="btnMode">تغيير الوضع</button>
+      </div>
+    
+  </div>
+  <p class="shell__note" id="status">اختر وضع اللعب</p>
+  <div class="result" id="overlay" hidden></div>
+</div>
+
+<section class="doc gameinfo" id="gameinfo">
+  <h2>عن لعبة إكس أو</h2>
+  <p>إكس أو هي لعبة الصف الثلاثة التي يعرفها الجميع، لكن نسختها هنا تركّز على التحدي المتصل: أفضل نتيجة عندك ليست مباراة واحدة، بل أطول سلسلة انتصارات تحققها من غير أن تخسر. تلعب ضد الكمبيوتر بمستويات ذكاء مختلفة، أو ضد صديق على نفس الجوال بتبديل الأدوار. اللوحة ثلاثة في ثلاثة، والفوز لمن يضع ثلاثة رموز متشابهة في صف أفقي أو رأسي أو قطري. القواعد قصيرة، لكن كل جولة تكشف أخطاءك: التسرّع في بناء صف يفتح للخصم الطريق في العمود نفسه، والدفاع وحده لا يكفي للفوز. لذلك اللعبة مناسبة لدقائق الانتظار، وتصلح لتعليم الأطفال التفكير قبل الحركة. كل شيء يعمل على الشاشة الصغيرة بلمسة واحدة، وأفضل سلسلة تبقى محفوظة على جهازك.</p>
+  <h2>طريقة اللعب</h2>
+  <ol class="steps"><li>اختر الوضع: اللعب ضد الكمبيوتر أو اللعب مع صديق على نفس الجهاز.</li><li>اضغط أي مربع فارغ لتضع رمزك، ثم يأتي دور الخصم مباشرة.</li><li>الفوز لمن يصفّ ثلاثة رموز متشابهة أفقياً أو رأسياً أو قطرياً.</li><li>إذا امتلأت اللوحة بلا فائز، تُحسب الجولة تعادلاً ولا تنكسر سلسلتك.</li><li>سلسلة الفوز تزيد مع كل جولة تكسبها، وتُصفَّر إذا خسرت جولة.</li></ol>
+  <h2>أفضل النتائج</h2>
+  <p class="bestline">أفضل نتيجة لك على هذا الجهاز: <b id="seoBest">—</b></p>
+  <div class="lb" id="lb" hidden><h3 class="lb__h">المتصدرون</h3><ol class="lb__list" id="lbList"></ol></div>
+  <p class="bestnote">المتصدرون يظهرون للاعبين المسجّلين. <a href="index.html">كل الألعاب</a> · <a href="index.html">تحدي اليوم</a></p>
+  <h2>ألعاب مشابهة</h2>
+  <ul class="sim"><li><a href="connect4.html">أربعة في صف</a></li><li><a href="domino.html">الدومينو</a></li><li><a href="memory.html">لعبة الذاكرة</a></li></ul>
+  <nav class="sitenav" aria-label="روابط الموقع"><a href="index.html">كل الألعاب</a><a href="index.html">تحدي اليوم</a><a href="about.html">عن الموقع</a><a href="privacy.html">الخصوصية</a><a href="terms.html">الشروط</a><a href="contact.html">تواصل</a></nav>
+</section>
+
+
+<script src="common.js"></script>
+<script src="store.js"></script>
+<script src="site.js"></script>
+<script src="manifest.js"></script>
+<script src="account.js"></script>
+<script src="shell.js"></script>
+<script>
+(function () {
+  var ID = 'xo';
+  var LINES = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+  var board = [], mode = 'cpu', turn = 'X', done = true;
+  var streak = 0, best = Store.best.get(ID) || 0;
+
+  var boardEl = document.getElementById('board');
+  var ov = document.getElementById('overlay');
+  var statusEl = document.getElementById('status');
+  var streakEl = document.getElementById('streak');
+  var bestEl = document.getElementById('best');
+
+  /* a signed-in player may have a better score on the server than this device
+     knows: the store fills it in a moment later, so refresh once it answers */
+  Store.ready(function () {
+    var saved = Store.best.get(ID);
+    if (saved !== null && saved !== best) {
+      best = saved;
+      bestEl.textContent = best ? GG.ar(best) : '—';
+    }
+  });
+
+  if (window.SITE) document.title = 'إكس أو — ' + SITE.name;
+
+  for (var i = 0; i < 9; i++) {
+    (function (n) {
+      var b = document.createElement('button');
+      b.className = 'c';
+      b.type = 'button';
+      b.setAttribute('aria-label', 'مربع ' + GG.ar(n + 1));
+      b.addEventListener('click', function () { onCell(n); });
+      boardEl.appendChild(b);
+    })(i);
+  }
+
+  function chips() {
+    streakEl.textContent = GG.ar(streak);
+    bestEl.textContent = best ? GG.ar(best) : '—';
+  }
+
+  function render() {
+    var cells = boardEl.children;
+    for (var i = 0; i < 9; i++) {
+      cells[i].textContent = board[i] === 'X' ? 'X' : board[i] === 'O' ? 'O' : '';
+      cells[i].className = 'c' + (board[i] ? ' ' + board[i].toLowerCase() : '');
+    }
+  }
+
+  function shake(n) {
+    var el = boardEl.children[n];
+    el.classList.add('shake');
+    setTimeout(function () { el.classList.remove('shake'); }, 200);
+  }
+
+  function result(b) {
+    for (var i = 0; i < LINES.length; i++) {
+      var l = LINES[i];
+      if (b[l[0]] && b[l[0]] === b[l[1]] && b[l[1]] === b[l[2]]) return { p: b[l[0]], line: l };
+    }
+    for (var j = 0; j < 9; j++) if (!b[j]) return null;
+    return { p: 'draw', line: null };
+  }
+
+  function minimax(b, player) {
+    var w = result(b);
+    if (w) {
+      if (w.p === 'draw') return { score: 0, moves: [] };
+      return { score: w.p === 'O' ? 1 : -1, moves: [] };
+    }
+    var score = player === 'O' ? -2 : 2, moves = [];
+    for (var i = 0; i < 9; i++) {
+      if (b[i]) continue;
+      b[i] = player;
+      var r = minimax(b, player === 'O' ? 'X' : 'O');
+      b[i] = '';
+      if (player === 'O') {
+        if (r.score > score) { score = r.score; moves = [i]; }
+        else if (r.score === score) moves.push(i);
+      } else {
+        if (r.score < score) { score = r.score; moves = [i]; }
+        else if (r.score === score) moves.push(i);
+      }
+    }
+    return { score: score, moves: moves };
+  }
+
+  function cpuPlay() {
+    var empty = [];
+    for (var i = 0; i < 9; i++) if (!board[i]) empty.push(i);
+    if (!empty.length) return;
+    var pick;
+    if (Math.random() < 0.35) {
+      pick = empty[Math.floor(Math.random() * empty.length)];
+    } else {
+      var r = minimax(board.slice(), 'O');
+      var moves = r.moves.length ? r.moves : empty;
+      pick = moves[Math.floor(Math.random() * moves.length)];
+    }
+    place(pick, 'O');
+  }
+
+  function onCell(n) {
+    if (done) return;
+    if (mode === 'cpu' && turn !== 'X') { shake(n); return; }
+    if (board[n]) { shake(n); return; }
+    place(n, turn);
+  }
+
+  function place(n, player) {
+    board[n] = player;
+    render();
+    var el = boardEl.children[n];
+    el.classList.add('pop');
+    setTimeout(function () { el.classList.remove('pop'); }, 220);
+
+    var w = result(board);
+    if (w) return finish(w);
+
+    turn = player === 'X' ? 'O' : 'X';
+    updateStatus();
+    if (mode === 'cpu' && turn === 'O') setTimeout(cpuPlay, 280);
+  }
+
+  function updateStatus() {
+    if (mode === 'cpu') {
+      statusEl.textContent = turn === 'X' ? 'دورك، أنت X' : 'دور الكمبيوتر…';
+    } else {
+      statusEl.textContent = turn === 'X' ? 'دور اللاعب الأول، X' : 'دور اللاعب الثاني، O';
+    }
+  }
+
+  function finish(w) {
+    done = true;
+    var cells = boardEl.children;
+    if (w.line) w.line.forEach(function (i) { cells[i].className += ' win'; });
+
+    var eyebrow, title, text;
+    if (w.p === 'draw') {
+      eyebrow = 'تعادل';
+      title = 'لا غالب ولا مغلوب';
+      text = 'اللوحة امتلأت. جولة أخرى؟';
+      if (mode === 'cpu') streak = 0;
+      statusEl.textContent = 'تعادل';
+    } else if (w.p === 'X') {
+      eyebrow = mode === 'cpu' ? 'فوز لك' : 'فوز اللاعب الأول';
+      title = mode === 'cpu' ? 'فزت!' : 'فاز X';
+      text = 'ثلاثة في صف واحد.';
+      statusEl.textContent = title;
+      if (mode === 'cpu') {
+        streak += 1;
+        if (streak > best) { best = streak; Store.best.set(ID, best); }
+      }
+    } else {
+      eyebrow = mode === 'cpu' ? 'خسارة' : 'فوز اللاعب الثاني';
+      title = mode === 'cpu' ? 'فاز الكمبيوتر' : 'فاز O';
+      text = 'ثلاثة في صف واحد.';
+      statusEl.textContent = title;
+      if (mode === 'cpu') streak = 0;
+    }
+    chips();
+
+    ov.hidden = false;
+    ov.innerHTML =
+      '<div class="panel">' +
+        '<p class="panel__eyebrow">' + eyebrow + '</p>' +
+        '<h2>' + title + '</h2>' +
+        '<p class="panel__text">' + text + '</p>' +
+        (mode === 'cpu'
+          ? '<p class="panel__score">أطول سلسلة فوز <b>' + (best ? GG.ar(best) : '—') + '</b></p>'
+          : '') +
+        '<div class="panel__actions">' +
+          '<button class="btn" id="ovAgain">جولة أخرى</button>' +
+          '<button class="btn btn--ghost" id="ovMenu">تغيير الوضع</button>' +
+        '</div>' +
+      '</div>';
+    document.getElementById('ovAgain').onclick = function () { round(mode); };
+    document.getElementById('ovMenu').onclick = start;
+  }
+
+  function round(m) {
+    mode = m;
+    board = [];
+    for (var i = 0; i < 9; i++) board.push('');
+    turn = 'X';
+    done = false;
+    ov.hidden = true;
+    render();
+    updateStatus();
+    if (mode === 'cpu' && Math.random() < 0.5) {
+      turn = 'O';
+      updateStatus();
+      setTimeout(cpuPlay, 420);
+    }
+  }
+
+  function start() {
+    done = true;
+    ov.hidden = false;
+    ov.innerHTML =
+      '<div class="panel">' +
+        '<p class="panel__eyebrow">لعبة لوحة</p>' +
+        '<h2>إكس أو</h2>' +
+        '<p class="panel__text">ثلاثة في صف واحد. العب مع صديق على نفس الجهاز أو ضد الكمبيوتر.</p>' +
+        '<p class="panel__score">أطول سلسلة فوز <b>' + (best ? GG.ar(best) : '—') + '</b></p>' +
+        '<div class="panel__actions">' +
+          '<button class="btn" id="ovCpu">ضد الكمبيوتر</button>' +
+          '<button class="btn btn--ghost" id="ovPvp">لاعب ضد لاعب</button>' +
+        '</div>' +
+      '</div>';
+    document.getElementById('ovPvp').onclick = function () { round('pvp'); };
+    document.getElementById('ovCpu').onclick = function () { round('cpu'); };
+    statusEl.textContent = 'اختر وضع اللعب';
+  }
+
+  board = [];
+  for (var k = 0; k < 9; k++) board.push('');
+  document.getElementById('btnAgain').onclick = function () { round(mode); };
+  document.getElementById('btnMode').onclick = start;
+  chips();
+  render();
+  start();
+})();
+</script>
+<script src="extras.js"></script>
+<script src="pwa.js"></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+{
+  "name": "غاوي جيمز — ألعاب صغيرة في دقيقة",
+  "short_name": "غاوي جيمز",
+  "description": "ألعاب صغيرة تلعبها في دقيقة على جوالك. كل لعبة تحفظ أفضل نتيجة على جهازك.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FAF4EA",
+  "theme_color": "#FAF4EA",
+  "categories": [
+    "games",
+    "entertainment"
+  ],
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "٢٠٤٨",
+      "url": "./..html2048.html"
+    },
+    {
+      "name": "الثعبان",
+      "url": "./..htmlsnake.html"
+    },
+    {
+      "name": "لعبة الذاكرة",
+      "url": "./..htmlmemory.html"
+    }
+  ]
+}

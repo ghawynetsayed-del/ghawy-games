@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>لعبة الذاكرة · Ghawy Games</title>
+<meta name="description" content="لعبة الذاكرة: اقلب البطاقات وطابق كل حرفين متشابهين بأقل عدد من المحاولات.">
+<meta property="og:title" content="لعبة الذاكرة">
+<meta property="og:site_name" content="Ghawy Games">
+<meta property="og:description" content="اقلب البطاقات وطابق كل حرفين متشابهين بأقل عدد من المحاولات.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#FAF4EA">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "لعبة الذاكرة", "url": "https://ghawy-games.pages.dev/memory.html", "inLanguage": "ar", "applicationCategory": "Game", "operatingSystem": "Android, iOS, Web", "description": "لعبة الذاكرة: اقلب البطاقات وطابق كل حرفين متشابهين بأقل عدد من المحاولات. تدريب سريع للذاكرة على الجوال.", "isAccessibleForFree": true, "publisher": {"@type": "Organization", "name": "Ghawy Games"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "كل الألعاب", "item": "https://ghawy-games.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "لعبة الذاكرة", "item": "https://ghawy-games.pages.dev/memory.html"}]}</script>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="shell.css">
+<link rel="manifest" href="manifest.webmanifest">
+</head>
+<body>
+
+<div class="shell" data-shell-game="memory">
+  <header class="shell__bar">
+    <a class="shell__back" href="index.html" aria-label="رجوع إلى كل الألعاب">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+    </a>
+    <div class="shell__id">
+      <h1 class="shell__title">لعبة الذاكرة</h1>
+      <div class="shell__sub">
+        <span class="chip" data-cat-label>ذاكرة</span>
+        <span class="chip chip--quiet">٨ أزواج</span>
+      </div>
+    </div>
+    <div class="shell__acts">
+      <button class="iconbtn2" type="button" data-share data-share-own aria-label="شارك نتيجتك">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="M8 8l4-4 4 4"/><path d="M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg>
+      </button>
+      <button class="iconbtn2" type="button" data-theme-toggle aria-label="الوضع الليلي">
+        <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+        <svg class="ico-sun" hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+    </div>
+  </header>
+  <div class="shell__stats">
+    <div class="statcard statcard--live"><span class="statcard__k">محاولات</span><span class="statcard__v" id="moves">٠</span></div>
+    <div class="statcard"><span class="statcard__k">الأقل ليك</span><span class="statcard__v" id="best">—</span></div>
+  </div>
+  <div class="table">
+    <div class="board-mem" id="board"></div>
+    <div class="table__foot" id="status">المحاولة = قلبتين، والأقل هو الأفضل</div>
+  </div>
+  <div class="controls">
+    <button class="btn2 btn2--grow" id="btnNew" type="button">لعبة جديدة</button>
+  </div>
+</div>
+<div class="result" id="overlay" hidden></div>
+
+<section class="doc gameinfo" id="gameinfo">
+  <h2>عن لعبة لعبة الذاكرة</h2>
+  <p>لعبة الذاكرة تعتمد على شيء واحد: أن تتذكّر ما رأيته قبل لحظات. تبدأ اللوحة مقلوبة، وتقلب بطاقتين في كل محاولة، وإذا تطابقتا بقيتا مكشوفتين، وإذا اختلفتا عادتا مقلوبتين. المهمة أن تكشف كل الأزواج، وأفضل نتيجة تُقاس بعدد المحاولات، فالأقل هو الأفضل. القواعد لا تحتاج شرحاً، لكن الفرق بين لاعب جيد ولاعب ممتاز هو الانتباه إلى البطاقات التي ظهرت في محاولات خاطئة سابقة، وتقسيم اللوحة في ذهنك إلى مناطق بدل مطاردة كل بطاقة على حدة. اللعبة مناسبة لكل الأعمار، وتشتغل كتدريب قصير بين المهام، وتعمل بدون إنترنت وبأفضل نتيجة محفوظة على جهازك حتى تعود وتحاول كسر رقمك. ولو خسرت المحاولة فالبطاقتان تعودان مقلوبتين، فلا توجد عقوبة إلا في عدد المحاولات.</p>
+  <h2>طريقة اللعب</h2>
+  <ol class="steps"><li>اضغط بطاقة لتقلبها، ثم اضغط بطاقة ثانية.</li><li>إذا كان الحرفان متشابهين تبقى البطاقتان مكشوفتين، وإلا تعودان مقلوبتين.</li><li>المحاولة تُحسب بكل قلبتين، فالأقل هو الأفضل.</li><li>راقب البطاقات التي ظهرت في المحاولات الخاطئة واستفد منها في الجولات التالية.</li><li>تنتهي اللعبة عندما تُطابق كل الأزواج على اللوحة.</li></ol>
+  <h2>أفضل النتائج</h2>
+  <p class="bestline">أفضل نتيجة لك على هذا الجهاز: <b id="seoBest">—</b></p>
+  <div class="lb" id="lb" hidden><h3 class="lb__h">المتصدرون</h3><ol class="lb__list" id="lbList"></ol></div>
+  <p class="bestnote">المتصدرون يظهرون للاعبين المسجّلين. <a href="index.html">كل الألعاب</a> · <a href="index.html">تحدي اليوم</a></p>
+  <h2>ألعاب مشابهة</h2>
+  <ul class="sim"><li><a href="simon.html">سيمون</a></li><li><a href="mastermind.html">خمّن الرمز</a></li><li><a href="diffs.html">لعبة الاختلافات</a></li></ul>
+  <nav class="sitenav" aria-label="روابط الموقع"><a href="index.html">كل الألعاب</a><a href="index.html">تحدي اليوم</a><a href="about.html">عن الموقع</a><a href="privacy.html">الخصوصية</a><a href="terms.html">الشروط</a><a href="contact.html">تواصل</a></nav>
+</section>
+
+
+<script src="common.js"></script>
+<script src="store.js"></script>
+<script src="site.js"></script>
+<script src="manifest.js"></script>
+<script src="account.js"></script>
+<script src="shell.js"></script>
+<script>
+(function () {
+  var ID = 'memory';
+  var LETTERS = ['أ', 'ب', 'ت', 'ث', 'ج', 'ح', 'خ', 'د'];
+  var deck = [], first = null, lock = false, moves = 0, matched = 0, playing = false;
+  var best = Store.best.get(ID);
+
+  var boardEl = document.getElementById('board');
+  var ov = document.getElementById('overlay');
+  var movesEl = document.getElementById('moves');
+  var bestEl = document.getElementById('best');
+
+  /* a signed-in player may have a better score on the server than this device
+     knows: the store fills it in a moment later, so refresh once it answers */
+  Store.ready(function () {
+    var saved = Store.best.get(ID);
+    if (saved !== null && saved !== best) {
+      best = saved;
+      bestEl.textContent = best === null ? '—' : GG.ar(best);
+    }
+  });
+
+  if (window.SITE) document.title = 'لعبة الذاكرة — ' + SITE.name;
+
+  function chips() {
+    movesEl.textContent = GG.ar(moves);
+    bestEl.textContent = best === null ? '—' : GG.ar(best);
+  }
+
+  function shuffle(a) {
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  function build() {
+    deck = shuffle(LETTERS.concat(LETTERS));
+    boardEl.innerHTML = '';
+    deck.forEach(function (letter, i) {
+      var b = document.createElement('button');
+      b.className = 'card';
+      b.type = 'button';
+      b.setAttribute('aria-label', 'بطاقة ' + GG.ar(i + 1));
+      b.innerHTML = '<span class="inner"><span class="face back"></span><span class="face front">' + letter + '</span></span>';
+      b.addEventListener('click', function () { flip(b, letter); });
+      boardEl.appendChild(b);
+    });
+  }
+
+  function flip(el, letter) {
+    if (!playing || lock || el.classList.contains('flip') || el.classList.contains('done')) return;
+    el.classList.add('flip');
+
+    if (!first) { first = { el: el, letter: letter }; return; }
+
+    moves += 1;
+    chips();
+
+    if (first.letter === letter) {
+      first.el.classList.add('done');
+      el.classList.add('done');
+      first = null;
+      matched += 1;
+      if (matched === LETTERS.length) win();
+      return;
+    }
+
+    lock = true;
+    var a = first.el;
+    first = null;
+    setTimeout(function () {
+      a.classList.remove('flip');
+      el.classList.remove('flip');
+      lock = false;
+    }, 760);
+  }
+
+  /* ١ محاولة، ٢ محاولتين، ٣–١٠ محاولات، ١١ فأكثر محاولة */
+  function attempts(n) {
+    return GG.ar(n) + ' ' + GG.plural(n, 'محاولة');
+  }
+
+  function win() {
+    playing = false;
+    var record = Store.best.set(ID, moves, { lower: true });
+    if (record) best = moves;
+    chips();
+    GGShell.end({
+      id: ID, value: moves, best: best, record: record,
+      note: 'طابقت كل البطاقات في ' + attempts(moves) + '.',
+      onAgain: start
+    });
+  }
+
+  function start() {
+    if (window.GGShell) GGShell.plays.bump(ID);
+    moves = 0; matched = 0; first = null; lock = false; playing = true;
+    build();
+    chips();
+    ov.hidden = true;
+  }
+
+  function intro() {
+    playing = false;
+    GGShell.intro({
+      eyebrow: 'لعبة ذاكرة', title: 'يلا نبدأ',
+      text: 'اقلب البطاقات وطابق كل زوج حروف بأقل محاولات ممكنة.',
+      best: best, bestLabel: 'الأقل ليك', unit: 'محاولة',
+      onStart: start
+    });
+  }
+
+  build();
+  document.getElementById('btnNew').onclick = start;
+  var shareBtn = document.querySelector('[data-share]');
+  if (shareBtn) shareBtn.addEventListener('click', function () {
+    GGShell.share({
+      id: ID, title: 'لعبة الذاكرة', category: 'memory', categoryLabel: 'ذاكرة',
+      value: (best === null ? moves : best), unit: 'محاولة', label: 'أقل محاولات',
+      phrase: 'عاش يا غاوي'
+    });
+  });
+  chips();
+  intro();
+})();
+</script>
+<script src="extras.js"></script>
+<script src="pwa.js"></script>
+</body>
+</html>

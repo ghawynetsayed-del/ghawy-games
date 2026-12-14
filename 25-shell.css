@@ -1,0 +1,760 @@
+/* ==========================================================================
+   Ghawy Games — shell components
+   The printed game card, the unified game shell (bar + stats + table +
+   controls) and the celebratory result screen. Every value comes from
+   tokens.css; nothing here hard-codes a colour except the
+   tiny night patches at the bottom for boards that were painted before
+   the tokens existed.
+   ========================================================================== */
+
+/* ------------------------------------------------------------- prototype bar */
+.pnote {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2) var(--sp-3);
+  margin: 0 0 var(--sp-5);
+  padding: 10px 14px;
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+  color: var(--ink-2);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+.pnote b { color: var(--ink); font-weight: 800; }
+.pnote a { color: var(--primary); font-weight: 700; }
+
+/* --------------------------------------------------------------- the gallery */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(238px, 1fr));
+  gap: var(--sp-4);
+  margin: 0 0 var(--sp-7);
+}
+.section-label {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-2);
+  margin: var(--sp-7) 0 var(--sp-3);
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--ink-3);
+  letter-spacing: .3px;
+}
+.section-label::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+/* ============================================================ the game card
+   A printed card: hairline frame, an inner rule, a category plate for the
+   icon, and a footer that carries the state. The category colour shows in
+   the plate, the chip and the best-score figure — never the whole card. */
+.gcard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  padding: var(--card-pad);
+  border: var(--bw) solid var(--line);
+  border-radius: var(--r-card);
+  background: var(--surface);
+  box-shadow: var(--sh-card);
+  color: var(--ink);
+  text-decoration: none;
+  transition: transform var(--t-2) var(--ease), box-shadow var(--t-2) var(--ease), border-color var(--t-2) var(--ease);
+}
+.gcard::after {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 1px solid color-mix(in srgb, var(--line) 62%, transparent);
+  border-radius: calc(var(--r-card) - 6px);
+  pointer-events: none;
+}
+@media (hover: hover) {
+  .gcard:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--sh-card-hover);
+    border-color: var(--line-strong);
+  }
+  .gcard:hover .gcard__go { transform: translateX(-4px); color: var(--cat-ink); }
+}
+.gcard:active { transform: translateY(0) scale(.996); }
+.gcard:focus-visible { outline: none; box-shadow: var(--sh-card), var(--ring); }
+
+.gcard__head { display: flex; align-items: center; gap: var(--sp-3); }
+.gcard__icon {
+  width: 60px;
+  height: 60px;
+  flex: 0 0 60px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--r-lg);
+  background: var(--cat-soft);
+  color: var(--cat-ink);
+  border: 1px solid color-mix(in srgb, var(--cat) 34%, transparent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5);
+}
+.gcard__icon svg { width: 30px; height: 30px; }
+.gcard__names { min-width: 0; display: grid; gap: 4px; }
+.gcard__title {
+  font-size: var(--fs-card-title);
+  font-weight: var(--fw-black);
+  line-height: 1.25;
+  margin: 0;
+}
+.gcard__cat {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--fs-label);
+  font-weight: 800;
+  color: var(--cat-ink);
+}
+.gcard__cat::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--cat);
+}
+.gcard__desc {
+  margin: 0;
+  flex: 1;
+  font-size: var(--fs-card-desc);
+  font-weight: 400;
+  line-height: 1.7;
+  color: var(--ink-2);
+}
+.gcard__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  padding-top: var(--sp-3);
+  border-top: 1px dashed var(--line);
+  font-size: var(--fs-label);
+  font-weight: 700;
+  color: var(--ink-3);
+  min-height: 24px;
+}
+.gcard__go {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  color: var(--ink-3);
+  transition: transform var(--t-2) var(--ease), color var(--t-2) var(--ease);
+}
+.gcard__go svg { width: 18px; height: 18px; }
+
+/* ------------------------------------------------------------------ badges */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: var(--r-pill);
+  border: 1px solid transparent;
+  font-size: var(--fs-label);
+  font-weight: 800;
+  white-space: nowrap;
+}
+.badge--new {
+  background: var(--primary-soft);
+  color: var(--primary);
+  border-color: color-mix(in srgb, var(--primary) 26%, transparent);
+}
+.badge--best {
+  background: var(--cat-soft);
+  color: var(--cat-ink);
+  border-color: color-mix(in srgb, var(--cat) 34%, transparent);
+}
+.badge--most {
+  background: var(--ink);
+  color: var(--paper);
+}
+.badge--idle {
+  background: transparent;
+  color: var(--ink-3);
+  border-color: var(--line-strong);
+}
+.badge__dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: .8; }
+
+/* -------------------------------------------------------------- card states */
+.gcard--idle .gcard__icon { background: color-mix(in srgb, var(--paper-2) 70%, var(--surface)); color: var(--ink-3); border-color: var(--line); }
+.gcard--idle .gcard__cat { color: var(--ink-3); }
+.gcard--idle .gcard__cat::before { background: var(--ink-3); opacity: .5; }
+.gcard--best .gcard__icon { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5), 0 0 0 3px color-mix(in srgb, var(--cat) 16%, transparent); }
+.gcard--most .gcard__icon { border-color: color-mix(in srgb, var(--cat) 60%, transparent); }
+
+/* =============================================================== game shell
+   bar -> stats -> table -> controls. Only what sits inside the table changes
+   from one game to the next. */
+.shell {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: var(--sp-4) var(--sp-4) var(--sp-7);
+}
+.shell__bar {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding-bottom: var(--sp-4);
+}
+.shell__back {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--sh-card);
+  transition: transform var(--t-1) var(--ease), border-color var(--t-1) var(--ease);
+}
+.shell__back:active { transform: scale(.94); }
+.shell__back svg { width: 18px; height: 18px; }
+.shell__id { flex: 1; min-width: 0; }
+.shell__title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: var(--fw-black);
+  line-height: 1.2;
+  letter-spacing: -.2px;
+}
+.shell__sub { display: flex; align-items: center; gap: var(--sp-2); margin-top: 5px; }
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 22px;
+  padding: 0 10px;
+  border-radius: var(--r-pill);
+  background: var(--cat-soft);
+  color: var(--cat-ink);
+  font-size: var(--fs-label);
+  font-weight: 800;
+}
+.chip::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--cat); }
+.chip--quiet { background: transparent; color: var(--ink-3); border: 1px solid var(--line); }
+.chip--quiet::before { display: none; }
+.shell__acts { display: flex; gap: var(--sp-2); }
+.iconbtn2 {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink-2);
+  transition: transform var(--t-1) var(--ease), color var(--t-1) var(--ease), border-color var(--t-1) var(--ease);
+}
+.iconbtn2:active { transform: scale(.94); }
+.iconbtn2:hover { color: var(--ink); border-color: var(--line-strong); }
+.iconbtn2 svg { width: 18px; height: 18px; }
+
+/* ------------------------------------------------------------------- stats */
+.shell__stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(84px, 1fr));
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-3);
+}
+.statcard {
+  display: grid;
+  gap: 2px;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+}
+.statcard__k { font-size: var(--fs-label); font-weight: 700; color: var(--ink-3); }
+.statcard__v {
+  font-size: var(--fs-stat);
+  font-weight: 800;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+.statcard--live { border-color: color-mix(in srgb, var(--cat) 34%, transparent); background: var(--cat-soft); }
+.statcard--live .statcard__v { color: var(--cat-ink); }
+.statcard--live .statcard__k { color: var(--cat-ink); opacity: .8; }
+
+/* ------------------------------------------------------------------- table */
+.table {
+  position: relative;
+  padding: var(--sp-4);
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  background: var(--surface);
+  box-shadow: var(--sh-table);
+  display: grid;
+  justify-items: center;
+  gap: var(--sp-3);
+  min-height: 300px;
+  align-content: center;
+}
+.table::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid color-mix(in srgb, var(--line) 58%, transparent);
+  border-radius: calc(var(--r-card) - 7px);
+  pointer-events: none;
+}
+.table__foot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  font-size: 12px;
+  color: var(--ink-3);
+  font-weight: 600;
+  min-height: 18px;
+}
+
+/* ---------------------------------------------------------------- controls */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  margin-top: var(--sp-3);
+}
+.btn2 {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 46px;
+  padding: 0 18px;
+  border-radius: var(--r-pill);
+  border: 1px solid transparent;
+  background: var(--primary);
+  color: #FFF6EE;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .18) inset, 0 8px 18px -12px rgba(177, 70, 42, .8);
+  transition: transform var(--t-1) var(--ease), background var(--t-1) var(--ease);
+}
+.btn2:active { transform: scale(.985); background: var(--primary-press); }
+.btn2:focus-visible { outline: none; box-shadow: var(--ring); }
+.btn2--ghost {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--line-strong);
+  box-shadow: var(--sh-card);
+}
+.btn2--ghost:active { background: var(--paper-2); }
+.btn2--grow { flex: 1 1 160px; }
+.btn2 svg { width: 18px; height: 18px; }
+
+/* ============================================================ result screen */
+.result {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  padding: var(--sp-4);
+  background: color-mix(in srgb, var(--paper) 74%, transparent);
+  -webkit-backdrop-filter: blur(7px);
+  backdrop-filter: blur(7px);
+  animation: result-in var(--t-2) var(--ease);
+}
+.result[hidden] { display: none; }
+.result__card {
+  position: relative;
+  width: min(400px, 100%);
+  padding: var(--sp-6) var(--sp-5) var(--sp-5);
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  background: var(--surface);
+  box-shadow: var(--sh-pop);
+  text-align: center;
+  animation: pop-in var(--t-3) var(--ease-spring);
+  overflow: hidden;
+}
+.result__card::after {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid color-mix(in srgb, var(--line) 60%, transparent);
+  border-radius: 20px;
+  pointer-events: none;
+}
+.result__eyebrow {
+  margin: 0 0 var(--sp-2);
+  font-size: var(--fs-label);
+  font-weight: 800;
+  letter-spacing: .6px;
+  color: var(--cat-ink);
+}
+.result__phrase {
+  margin: 0 0 var(--sp-4);
+  font-size: 27px;
+  font-weight: var(--fw-black);
+  line-height: 1.2;
+  color: var(--ink);
+}
+.result__value {
+  font-size: var(--fs-value-xl);
+  font-weight: var(--fw-black);
+  line-height: 1;
+  color: var(--cat-ink);
+  font-variant-numeric: tabular-nums;
+}
+.result__unit {
+  margin-top: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+.result__note {
+  margin: var(--sp-4) auto 0;
+  max-width: 26ch;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--ink-2);
+}
+.result__acts { display: grid; gap: var(--sp-2); margin-top: var(--sp-5); }
+.result__row { display: flex; gap: var(--sp-2); }
+.result__row > * { flex: 1; }
+
+/* the little celebration: three sparks that lift once, nothing more */
+.spark {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  background: var(--cat);
+  opacity: 0;
+  animation: spark 900ms var(--ease) forwards;
+}
+.spark--2 { background: var(--primary); animation-delay: 90ms; }
+.spark--3 { background: var(--accent); animation-delay: 170ms; }
+.spark--4 { background: var(--cat-ink); animation-delay: 240ms; }
+
+@keyframes spark {
+  0% { opacity: 0; transform: translate(0, 0) scale(.6) rotate(0deg); }
+  35% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--dx, 0), var(--dy, -70px)) scale(1) rotate(120deg); }
+}
+@keyframes pop-in {
+  0% { opacity: 0; transform: translateY(14px) scale(.96); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes result-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* ============================================================== share sheet */
+.sheet2 {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: end center;
+  background: rgba(36, 27, 20, .48);
+  animation: result-in var(--t-2) var(--ease);
+}
+.sheet2[hidden] { display: none; }
+.sheet2__panel {
+  width: min(430px, 100%);
+  max-height: 92vh;
+  overflow: auto;
+  padding: var(--sp-4) var(--sp-4) calc(var(--sp-4) + env(safe-area-inset-bottom));
+  border-radius: 24px 24px 0 0;
+  background: var(--surface);
+  box-shadow: var(--sh-pop);
+  animation: sheet-up var(--t-3) var(--ease);
+}
+@keyframes sheet-up { from { transform: translateY(24px); opacity: .6; } to { transform: none; opacity: 1; } }
+.sheet2__head { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--sp-3); }
+.sheet2__title { margin: 0; font-size: 16px; font-weight: 800; }
+.sheet2__card {
+  display: block;
+  width: 100%;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  box-shadow: var(--sh-card);
+  background: var(--paper);
+}
+.sheet2__acts { display: grid; gap: var(--sp-2); margin-top: var(--sp-3); }
+.sheet2__row { display: flex; gap: var(--sp-2); }
+.sheet2__row > * { flex: 1; }
+
+/* ------------------------------------------------------------- night patches
+   Boards painted before the tokens existed, kept legible in the dark. */
+[data-theme="night"] .board-mem .card.done .front {
+  background: #23301F;
+  border-color: #36492F;
+  color: #A6C6A0;
+}
+[data-theme="night"] .board-whack .hole {
+  background: radial-gradient(circle at 50% 60%, var(--paper-2), #241C15);
+}
+[data-theme="night"] .board-whack .hole.is-up {
+  background: radial-gradient(circle at 50% 55%, #3A2A20, var(--primary-soft));
+}
+[data-theme="night"] .board-mem .back {
+  background: linear-gradient(155deg, #C25A3B, #7E3020);
+}
+
+/* ====================================================== prototype page frame */
+.proto {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: var(--sp-5) var(--sp-4) var(--sp-9);
+}
+.proto__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  margin-bottom: var(--sp-5);
+}
+.proto__brand { display: flex; align-items: baseline; gap: 10px; text-decoration: none; }
+.proto__brand b { font-size: 26px; font-weight: var(--fw-black); color: var(--primary); }
+.proto__brand span { font-size: 12px; font-weight: 700; letter-spacing: .4px; color: var(--ink-3); }
+.proto__h1 { margin: 0 0 6px; font-size: 30px; font-weight: var(--fw-black); line-height: 1.2; }
+.proto__lede { margin: 0 0 var(--sp-4); max-width: 62ch; font-size: 14px; line-height: 1.85; color: var(--ink-2); }
+
+.swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); gap: var(--sp-2); }
+.swatch {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+.swatch i { width: 22px; height: 22px; border-radius: 7px; background: var(--cat); display: block; }
+.swatch small { display: block; color: var(--ink-3); font-weight: 600; font-size: 11px; }
+
+.playlist { display: grid; gap: var(--sp-2); }
+.playlist a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 14px;
+}
+.playlist a:hover { border-color: var(--line-strong); }
+.playlist span { color: var(--ink-3); font-weight: 600; font-size: 12px; }
+
+/* ---------------------------------------------------------------- responsive */
+@media (min-width: 760px) {
+  .shell { padding-top: var(--sp-7); }
+  .shell__title { font-size: 22px; }
+  .table { min-height: 380px; padding: var(--sp-5); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gcard, .btn2, .iconbtn2, .shell__back { transition: none; }
+  .result__card, .sheet2__panel, .result { animation: none; }
+  .spark { display: none; }
+}
+
+/* ===================================================== legacy game chrome
+   The games that still build their own start and result panels use the same
+   .panel markup they always did, and their buttons are .btn. These rules
+   dress that markup in the shell's card and pill so all thirty games read as
+   one system without touching a single game engine. */
+
+.result .panel {
+  position: relative;
+  width: min(400px, 100%);
+  padding: var(--sp-6) var(--sp-5) var(--sp-5);
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  background: var(--surface);
+  box-shadow: var(--sh-pop);
+  text-align: center;
+  overflow: hidden;
+}
+.result .panel::after {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid color-mix(in srgb, var(--line) 60%, transparent);
+  border-radius: 20px;
+  pointer-events: none;
+}
+.result .panel > * { position: relative; z-index: 1; }
+.result .panel__eyebrow {
+  margin: 0 0 var(--sp-2);
+  font-size: var(--fs-label);
+  font-weight: 800;
+  letter-spacing: .6px;
+  color: var(--cat-ink);
+}
+.result .panel h2 {
+  margin: 0 0 var(--sp-2);
+  font-size: 27px;
+  font-weight: var(--fw-black);
+  line-height: 1.2;
+  color: var(--ink);
+}
+.result .panel__text {
+  margin: var(--sp-3) auto 0;
+  max-width: 26ch;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--ink-2);
+}
+.result .panel__score {
+  margin: var(--sp-4) 0 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+.result .panel__score b {
+  display: block;
+  margin-top: 8px;
+  font-size: 40px;
+  font-weight: var(--fw-black);
+  line-height: 1.05;
+  color: var(--cat-ink);
+  font-variant-numeric: tabular-nums;
+}
+.result .panel__actions {
+  display: grid;
+  gap: var(--sp-2);
+  margin-top: var(--sp-5);
+}
+.result .panel__actions .btn,
+.controls .btn,
+.actions .btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  height: auto;
+  padding: 10px 18px;
+  border-radius: var(--r-pill);
+  border: 1px solid transparent;
+  background: var(--primary);
+  color: #FFF6EE;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .18) inset, 0 8px 18px -12px rgba(177, 70, 42, .8);
+  transition: transform var(--t-1) var(--ease), background var(--t-1) var(--ease);
+}
+.result .panel__actions .btn:active,
+.controls .btn:active,
+.actions .btn:active { transform: scale(.985); background: var(--primary-press); }
+.result .panel__actions .btn--ghost,
+.controls .btn--ghost,
+.actions .btn--ghost {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--line-strong);
+  box-shadow: var(--sh-card);
+}
+.result .panel__actions .btn--ghost:active,
+.controls .btn--ghost:active,
+.actions .btn--ghost:active { background: var(--paper-2); }
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  margin-top: var(--sp-3);
+}
+.actions .btn { flex: 1 1 140px; }
+.table .play { display: flex; flex-direction: column; gap: var(--sp-3); }
+.shell__note {
+  margin: var(--sp-3) 0 0;
+  text-align: center;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--ink-3);
+}
+
+/* the old SEO share button inside the engine's panel: the shell bar owns
+   sharing now, so it never shows on a shell page */
+.shell .js-seo-share { display: none !important; }
+.result .panel__score { background: transparent; padding: 0; }
+.result .panel__actions .btn { width: 100%; }
+
+/* the games sized their boards against the old .app flex column (height:
+   100dvh, .stage flex:1). The table takes that job over here, so every board
+   still gets the height it expects instead of collapsing. */
+.table {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  min-height: min(58dvh, 520px);
+}
+.table > .stage,
+.table > .play,
+.table > .canvas-wrap,
+.table > .board-mines,
+.table > .board-2048,
+.table > .board-lights,
+.table > .dt-table,
+.table > .dt-wrap,
+.table > .arena,
+.table > .field,
+.table > [id="board"] { flex: 1 1 auto; min-height: 0; }
+.table > .actions,
+.table > .dpad,
+.table > .row { flex: 0 0 auto; }
+
+/* The 27 games that keep their own engines were laid out against the old
+   .app column: full viewport height, a stage that takes the leftover space,
+   the controls pinned under it. The shell rebuilds that column for them and
+   leaves the three converted games on their own layout. */
+.shell[data-shell-legacy] {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+.shell[data-shell-legacy] .table {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+.shell[data-shell-legacy] .shell__note { margin-bottom: var(--sp-4); }
+
+/* boards carry their own aspect-ratio, so they size from width; only the
+   wrappers around them should stretch */
+.table > .board-mines,
+.table > .board-2048,
+.table > .board-lights,
+.table > .board-simon,
+.table > .dt-table,
+.table > [id="board"] { flex: 0 1 auto; }
+
+/* stage/canvas sizing inside the legacy shell table */
+.table .stage { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
+.table .canvas-wrap { flex: 1 1 auto; min-height: 0; width: 100%; height: 100%;
+  display: flex; align-items: center; justify-content: center; }
+.table .shell__note { flex: 0 0 auto; }
+
+/* the play column must fill the stage, or DOM-rendered boards collapse to 0 */
+.table .play { flex: 1 1 auto; min-height: 0; }

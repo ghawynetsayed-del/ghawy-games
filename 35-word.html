@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>رتّب الكلمة · Ghawy Games</title>
+<meta name="description" content="رتّب الكلمة: رتّب الحروف المتفرقة لتكوين كلمة عربية صحيحة قبل انتهاء الوقت.">
+<meta property="og:title" content="رتّب الكلمة">
+<meta property="og:site_name" content="Ghawy Games">
+<meta property="og:description" content="رتّب الحروف المتفرقة لتكوين كلمات عربية في ستين ثانية.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#FAF4EA">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "رتّب الكلمة", "url": "https://ghawy-games.pages.dev/word.html", "inLanguage": "ar", "applicationCategory": "Game", "operatingSystem": "Android, iOS, Web", "description": "رتّب الكلمة: رتّب الحروف المبعثرة لتكوين كلمات عربية صحيحة في ستين ثانية. لعبة كلمات سريعة على الجوال.", "isAccessibleForFree": true, "publisher": {"@type": "Organization", "name": "Ghawy Games"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "كل الألعاب", "item": "https://ghawy-games.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "رتّب الكلمة", "item": "https://ghawy-games.pages.dev/word.html"}]}</script>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="shell.css">
+<link rel="manifest" href="manifest.webmanifest">
+</head>
+<body>
+
+<div class="shell" data-shell-game="word">
+  <header class="shell__bar">
+    <a class="shell__back" href="index.html" aria-label="رجوع إلى كل الألعاب">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+    </a>
+    <div class="shell__id">
+      <h1 class="shell__title">رتّب الكلمة</h1>
+      <div class="shell__sub">
+        <span class="chip" data-cat-label>كلمات</span>
+        <span class="chip chip--quiet">٦٠ ثانية</span>
+      </div>
+    </div>
+    <div class="shell__acts">
+      <button class="iconbtn2" type="button" data-share data-share-own aria-label="شارك نتيجتك">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="M8 8l4-4 4 4"/><path d="M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg>
+      </button>
+      <button class="iconbtn2" type="button" data-theme-toggle aria-label="الوضع الليلي">
+        <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+        <svg class="ico-sun" hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+    </div>
+  </header>
+  <div class="shell__stats">
+    <div class="statcard statcard--live"><span class="statcard__k">كلمات</span><span class="statcard__v" id="score">٠</span></div>
+    <div class="statcard"><span class="statcard__k">الوقت</span><span class="statcard__v" id="clock">٦٠</span></div>
+    <div class="statcard"><span class="statcard__k">الأفضل</span><span class="statcard__v" id="best">—</span></div>
+  </div>
+  <div class="table">
+    <div class="word-slots" id="slots"></div>
+    <div class="word-letters" id="letters"></div>
+    <div class="table__foot" id="status">اضغط الحروف بالترتيب لتكوين الكلمة</div>
+  </div>
+  <div class="controls">
+    <button class="btn2 btn2--ghost" id="btnClear" type="button">مسح</button>
+    <button class="btn2 btn2--grow" id="btnNew" type="button">جولة جديدة</button>
+  </div>
+</div>
+<div class="result" id="overlay" hidden></div>
+
+<section class="doc gameinfo" id="gameinfo">
+  <h2>عن لعبة رتّب الكلمة</h2>
+  <p>رتّب الكلمة لعبة كلمات عربية سريعة: تظهر لك حروف مبعثرة، ومهمتك أن ترتّبها في كلمات صحيحة قبل أن ينتهي الوقت. الجولة ستون ثانية، والنتيجة عدد الكلمات التي تكوّنها، فكل كلمة تضيف نقطة وتفتح لك حروفاً جديدة. اللعبة تعتمد على مفرداتك وليس على الحفظ: كلما كانت الكلمة التي تجدها أطول، زادت فرصك في الوصول إلى كلمات أخرى من الحروف نفسها. اللاعب الجيد يبدأ بالكلمات القصيرة السهلة ليضمن النقاط، ثم يبحث عن الكلمة الطويلة التي تُنهي المجموعة. تعمل بلمسة واحدة على الجوال، وبدون إنترنت، وأفضل نتيجة تُحفظ على جهازك، فتعود وتحاول تكوين كلمات أكثر في الدقيقة نفسها. مناسبة لمن يحب ألعاب الكلمات، وللتدريب على الكتابة السريعة بالعربية.</p>
+  <h2>طريقة اللعب</h2>
+  <ol class="steps"><li>اقرأ الحروف المبعثرة في أعلى الشاشة.</li><li>اضغط الحروف بالترتيب لتكوين كلمة عربية صحيحة.</li><li>كل كلمة صحيحة تضيف نقطة وتظهر حروف جديدة.</li><li>ابدأ بالكلمات القصيرة لتضمن النقاط، ثم ابحث عن الكلمة الطويلة.</li><li>الجولة ستون ثانية، والنتيجة عدد الكلمات.</li></ol>
+  <h2>أفضل النتائج</h2>
+  <p class="bestline">أفضل نتيجة لك على هذا الجهاز: <b id="seoBest">—</b></p>
+  <div class="lb" id="lb" hidden><h3 class="lb__h">المتصدرون</h3><ol class="lb__list" id="lbList"></ol></div>
+  <p class="bestnote">المتصدرون يظهرون للاعبين المسجّلين. <a href="index.html">كل الألعاب</a> · <a href="index.html">تحدي اليوم</a></p>
+  <h2>ألعاب مشابهة</h2>
+  <ul class="sim"><li><a href="diffs.html">لعبة الاختلافات</a></li><li><a href="math.html">حساب سريع</a></li><li><a href="memory.html">لعبة الذاكرة</a></li></ul>
+  <nav class="sitenav" aria-label="روابط الموقع"><a href="index.html">كل الألعاب</a><a href="index.html">تحدي اليوم</a><a href="about.html">عن الموقع</a><a href="privacy.html">الخصوصية</a><a href="terms.html">الشروط</a><a href="contact.html">تواصل</a></nav>
+</section>
+
+
+<script src="common.js"></script>
+<script src="store.js"></script>
+<script src="site.js"></script>
+<script src="manifest.js"></script>
+<script src="account.js"></script>
+<script src="shell.js"></script>
+<script>
+(function () {
+  var ID = 'word';
+  var ROUND = 60;
+  var WORDS = ['بيت','باب','قمر','شمس','نهر','سمك','جبل','ورق','ذهب','عسل','تفاح','كتاب','قلم','بحر','مطر','ثلج','نار','حصان','زهرة','شجرة','نجم','سحاب','طريق','صديق','قلب','عين','خبز','لبن','تمر','زيت','شاي','قهوة','ملح','سكر','فيل','أسد','نمر','طير','بيضة','سكين','ليمون','مفتاح','سماء','رمال','جسر','حقيبة'];
+
+  var best = Store.best.get(ID);
+  var score = 0, left = ROUND, tick = null, over = false, word = '', pool = [], picked = [], chips = [];
+
+  var slotsEl = document.getElementById('slots');
+  var lettersEl = document.getElementById('letters');
+  var ov = document.getElementById('overlay');
+  var scoreEl = document.getElementById('score');
+  var bestEl = document.getElementById('best');
+  var clockEl = document.getElementById('clock');
+  var statusEl = document.getElementById('status');
+
+  Store.ready(function () {
+    var saved = Store.best.get(ID);
+    if (saved !== null && (best === null || saved > best)) { best = saved; bestEl.textContent = GG.ar(best); }
+  });
+
+  function shuffle(list) {
+    for (var i = list.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = list[i]; list[i] = list[j]; list[j] = t;
+    }
+    return list;
+  }
+
+  function nextWord() {
+    if (!pool.length) pool = shuffle(WORDS.slice());
+    word = pool.pop();
+    picked = [];
+    chips = shuffle(word.split('').map(function (ch, i) { return { id: i, ch: ch }; }));
+    render();
+    statusEl.textContent = 'اضغط الحروف بالترتيب لتكوين الكلمة.';
+  }
+
+  function render() {
+    scoreEl.textContent = GG.ar(score);
+    bestEl.textContent = best === null ? '—' : GG.ar(best);
+    clockEl.textContent = GG.ar(Math.max(0, left));
+
+    var s = '';
+    for (var i = 0; i < word.length; i++) {
+      s += '<span class="wslot' + (picked[i] !== undefined ? ' is-full' : '') + '">' +
+        (picked[i] !== undefined ? word[picked[i]] : '') + '</span>';
+    }
+    slotsEl.innerHTML = s;
+
+    var l = '';
+    for (var k = 0; k < chips.length; k++) {
+      var used = picked.indexOf(chips[k].id) >= 0;
+      l += '<button type="button" class="wletter' + (used ? ' is-used' : '') + '" data-k="' + chips[k].id + '">' +
+        chips[k].ch + '</button>';
+    }
+    lettersEl.innerHTML = l;
+  }
+
+  function pick(k) {
+    if (over || picked.indexOf(k) >= 0) return;
+    picked.push(k);
+    render();
+    if (picked.length === word.length) check();
+  }
+
+  function letterOf(id) {
+    for (var i = 0; i < chips.length; i++) if (chips[i].id === id) return chips[i].ch;
+    return '';
+  }
+
+  function check() {
+    var built = picked.map(letterOf).join('');
+    if (built === word) {
+      score += 1;
+      if (best === null || score > best) { best = score; Store.best.set(ID, best); }
+      render();
+      statusEl.textContent = 'صحيح!';
+      setTimeout(nextWord, 420);
+    } else {
+      slotsEl.classList.add('is-wrong');
+      statusEl.textContent = 'ليست الكلمة. حاول ترتيباً آخر.';
+      setTimeout(function () {
+        slotsEl.classList.remove('is-wrong');
+        picked = [];
+        render();
+      }, 380);
+    }
+  }
+
+  function start() {
+    if (window.GGShell) GGShell.plays.bump(ID);
+    score = 0;
+    left = ROUND;
+    over = false;
+    pool = shuffle(WORDS.slice());
+    ov.hidden = true;
+    ov.innerHTML = '';
+    nextWord();
+    if (tick) clearInterval(tick);
+    tick = setInterval(function () {
+      if (over) return;
+      left -= 1;
+      render();
+      if (left <= 0) finish();
+    }, 1000);
+  }
+
+  function finish() {
+    over = true;
+    if (tick) { clearInterval(tick); tick = null; }
+    left = 0;
+    var record = (best === null || score > best);
+    if (record) { best = score; Store.best.set(ID, best); }
+    render();
+    statusEl.textContent = 'انتهى الوقت.';
+    GGShell.end({
+      id: ID, value: score, best: best, record: record,
+      note: (score >= 8 ? 'إيدك سريعة على الحروف.' : 'جولة كمان وتحسّن الرقم.'),
+      onAgain: start
+    });
+  }
+
+  lettersEl.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-k]');
+    if (b) pick(+b.getAttribute('data-k'));
+  });
+
+  document.getElementById('btnClear').addEventListener('click', function () {
+    if (over) return;
+    picked = [];
+    render();
+  });
+  document.getElementById('btnNew').addEventListener('click', start);
+
+  pool = shuffle(WORDS.slice());
+  nextWord();
+  GGShell.intro({
+    eyebrow: 'كلمات', title: 'يلا نبدأ',
+    text: 'حروف الكلمة مبعثرة. اضغطها بالترتيب الصحيح قبل ما الوقت يخلص.',
+    best: best, bestLabel: 'أكثر كلمات', unit: 'كلمة',
+    onStart: start
+  });
+  var shareBtn = document.querySelector('[data-share]');
+  if (shareBtn) shareBtn.addEventListener('click', function () {
+    GGShell.share({
+      id: ID, title: 'رتّب الكلمة', category: 'words', categoryLabel: 'كلمات',
+      value: (best === null ? score : best), unit: 'كلمة', label: 'أكثر كلمات',
+      phrase: 'عاش يا غاوي'
+    });
+  });
+})();
+</script>
+<script src="extras.js"></script>
+<script src="pwa.js"></script>
+</body>
+</html>
