@@ -92,6 +92,7 @@
     paint();
   }
   function size() { fit = GG.fitCanvas(cv, 900, 540); W = fit.w; H = fit.h; ctx = fit.ctx; }
+  var score = 0, stack = [], moving = null, dir = 1, speed = 170, baseY = 0, state = 'intro', last = 0;
 
   var HGT = 22;
   function reset() {
