@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>العدّاء · Ghawy Games</title>
+<meta name="description" content="العدّاء: انطّ فوق العوائق واجري أبعد مسافة ممكنة قبل ما تخبط.">
+<meta property="og:title" content="العدّاء">
+<meta property="og:site_name" content="Ghawy Games">
+<meta property="og:description" content="العدّاء: انطّ فوق العوائق واجري أبعد مسافة ممكنة قبل ما تخبط.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#FAF4EA">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="shell.css">
+<link rel="manifest" href="manifest.webmanifest">
+</head>
+<body>
+
+<div class="shell" data-shell-legacy data-shell-game="runner">
+  <header class="shell__bar">
+    <a class="shell__back" href="index.html" aria-label="رجوع إلى كل الألعاب">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+    </a>
+    <div class="shell__id">
+      <h1 class="shell__title">العدّاء</h1>
+      <div class="shell__sub"><span class="chip" data-cat-label>سرعة</span></div>
+    </div>
+    <div class="shell__acts">
+      <button class="iconbtn2" type="button" data-share aria-label="شارك نتيجتك"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="M8 8l4-4 4 4"/><path d="M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg></button>
+      <button class="iconbtn2" type="button" data-theme-toggle aria-label="الوضع الليلي"><svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg><svg class="ico-sun" hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg></button>
+    </div>
+  </header>
+  <div class="shell__stats">
+    <div class="statcard statcard--live"><span class="statcard__k">المسافة</span><span class="statcard__v" id="score">٠</span></div>
+    <div class="statcard"><span class="statcard__k">الأفضل</span><span class="statcard__v" id="best">—</span></div>
+  </div>
+  <div class="table">
+  <main class="stage">
+    <div class="canvas-wrap"><canvas class="cv" id="cv"></canvas></div>
+  </main>
+  </div>
+  <div class="result" id="overlay" hidden></div>
+</div>
+
+<section class="doc gameinfo" id="gameinfo">
+  <h2>عن لعبة العدّاء</h2>
+  <p>العدّاء لعبة سرعة بسيطة: شخصية بتركض لوحدها على خط واحد، وأنت شغلتك الوحيدة إنك تنطّ فوق العوائق في الوقت المناسب. كل ما تمشي أبعد السرعة بتزيد والعوائق بتيجي أسرع، فاللحظة اللي بتأخر فيها النطة بتكلفك الجولة. اللعبة بلمسة واحدة على الموبايل، وبمسافة على الكمبيوتر، ومناسبة للعب في دقيقة فراغ.</p>
+  <h2>طريقة اللعب</h2>
+  <ol class="steps"><li>المس الشاشة أو اضغط مسافة عشان تنطّ.</li><li>العائق اللي بتخبط فيه بينهي الجولة.</li><li>كل ما المسافة تزيد السرعة تزيد.</li><li>أفضل نتيجة بتتحفظ على جهازك.</li></ol>
+  <h2>أفضل النتائج</h2>
+  <p class="bestline">أفضل نتيجة لك على هذا الجهاز: <b id="seoBest">—</b></p>
+  <div class="lb" id="lb" hidden><h3 class="lb__h">المتصدرون</h3><ol class="lb__list" id="lbList"></ol></div>
+  <p class="bestnote">المتصدرون يظهرون للاعبين المسجّلين. <a href="index.html">كل الألعاب</a></p>
+  <h2>ألعاب مشابهة</h2>
+  <ul class="sim"><li><a href="snake.html">الثعبان</a></li><li><a href="bird.html">الطائر</a></li><li><a href="tetris.html">تيترس</a></li></ul>
+  <nav class="sitenav" aria-label="روابط الموقع"><a href="index.html">كل الألعاب</a><a href="about.html">عن الموقع</a><a href="privacy.html">الخصوصية</a><a href="terms.html">الشروط</a><a href="contact.html">تواصل</a></nav>
+</section>
+
+<script src="common.js"></script>
+<script src="store.js"></script>
+<script src="site.js"></script>
+<script src="manifest.js"></script>
+<script src="account.js"></script>
+<script src="shell.js"></script>
+<script>
+(function () {
+
+  var ID = '{slug}';
+  var cv = document.getElementById('cv');
+  var ov = document.getElementById('overlay');
+  var scoreEl = document.getElementById('score');
+  var bestEl = document.getElementById('best');
+  var best = Store.best.get(ID) || 0;
+  var fit = null, W = 0, H = 0, ctx = null;
+
+  Store.ready(function () {
+    var saved = Store.best.get(ID);
+    if (saved !== null && saved !== best) { best = saved; paint(); }
+  });
+
+  if (window.SITE) document.title = '{title} — ' + SITE.name;
+  var seoBest = document.getElementById('seoBest');
+  function paint() {
+    scoreEl.textContent = GG.ar(score);
+    bestEl.textContent = best ? GG.ar(best) : '—';
+    if (seoBest) seoBest.textContent = best ? GG.ar(best) : '—';
+  }
+  function save() {
+    if (score > best) { best = score; Store.best.set(ID, best); }
+    paint();
+  }
+  function size() { fit = GG.fitCanvas(cv, 900, 540); W = fit.w; H = fit.h; ctx = fit.ctx; }
+
+  var ground = 0, px = 60, py = 0, vy = 0, onGround = true;
+  var obs = [], speed = 300, gap = 0, state = 'intro', last = 0, raf = null;
+
+  function reset() {
+    score = 0; obs = []; speed = 300; gap = 0.7; vy = 0; py = 0; onGround = true; paint();
+  }
+
+  function spawn() {
+    var h = 28 + Math.random() * 34;
+    obs.push({ x: W + 30, w: 18 + Math.random() * 16, h: h });
+  }
+
+  function jump() {
+    if (state !== 'playing') return;
+    if (onGround) { vy = -680; onGround = false; }
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    ground = H - 46;
+    ctx.fillStyle = 'rgba(0,0,0,.10)';
+    ctx.fillRect(0, ground, W, 2);
+    ctx.fillStyle = '#2F7D6B';
+    var bh = 34;
+    ctx.beginPath();
+    ctx.roundRect ? ctx.roundRect(px, ground - bh + py, 30, bh, 9) : ctx.rect(px, ground - bh + py, 30, bh);
+    ctx.fill();
+    ctx.fillStyle = '#C2543B';
+    for (var i = 0; i < obs.length; i++) {
+      var o = obs[i];
+      ctx.beginPath();
+      ctx.roundRect ? ctx.roundRect(o.x, ground - o.h, o.w, o.h, 6) : ctx.rect(o.x, ground - o.h, o.w, o.h);
+      ctx.fill();
+    }
+  }
+
+  function step(dt) {
+    vy += 1900 * dt;
+    py += vy * dt;
+    if (py > 0) { py = 0; vy = 0; onGround = true; }
+    speed = 300 + Math.min(320, score * 1.6);
+    gap -= dt;
+    if (gap <= 0) { spawn(); gap = Math.max(0.55, 1.15 - score / 900); }
+    var pxr = px + 30;
+    for (var i = obs.length - 1; i >= 0; i--) {
+      var o = obs[i];
+      o.x -= speed * dt;
+      if (o.x + o.w < -20) { obs.splice(i, 1); continue; }
+      var top = ground - o.h;
+      var playerTop = ground - 34 + py;
+      if (pxr > o.x + 3 && px < o.x + o.w - 3 && playerTop + 34 > top + 3) { die(); return; }
+    }
+    score = Math.floor((score * 1) + dt * speed * 0.02);
+    paint();
+  }
+
+  function loop(t) {
+    if (!last) last = t;
+    var dt = Math.min(0.05, (t - last) / 1000);
+    last = t;
+    if (state === 'playing') step(dt);
+    draw();
+    requestAnimationFrame(loop);
+  }
+
+  function die() {
+    state = 'over';
+    save();
+    ov.hidden = false;
+    ov.innerHTML = '<div class="panel"><p class="panel__eyebrow">انتهت الجولة</p><h2>خبطت في العائق</h2>' +
+      '<p class="panel__text">المسافة بتزيد والسرعة بتزيد، خليك مركّز.</p>' +
+      '<p class="panel__score">مسافتك <b>' + GG.ar(score) + '</b> · الأفضل <b>' + GG.ar(best) + '</b></p>' +
+      '<div class="panel__actions"><button class="btn" id="ovBtn">العب مرة أخرى</button>' +
+      '<a class="btn btn--ghost" href="index.html">كل الألعاب</a></div></div>';
+    document.getElementById('ovBtn').onclick = play;
+  }
+
+  function play() { reset(); state = 'playing'; last = 0; ov.hidden = true; }
+
+  function intro() {
+    state = 'intro';
+    ov.hidden = false;
+    ov.innerHTML = '<div class="panel"><p class="panel__eyebrow">لعبة سرعة</p><h2>العدّاء</h2>' +
+      '<p class="panel__text">المس الشاشة عشان تنطّ من العوائق، وكل ما تكمل أبعد النقاط بتزيد.</p>' +
+      '<p class="panel__score">أفضل نتيجة <b>' + (best ? GG.ar(best) : '—') + '</b></p>' +
+      '<div class="panel__actions"><button class="btn" id="ovBtn">ابدأ الجري</button></div></div>';
+    document.getElementById('ovBtn').onclick = play;
+  }
+
+  function tap(e) { e.preventDefault(); jump(); }
+  cv.addEventListener('touchstart', tap, { passive: false });
+  cv.addEventListener('mousedown', tap);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === ' ' || e.key === 'ArrowUp' || e.key === 'w') { e.preventDefault(); jump(); }
+  });
+
+  GG.onResize(function () { size(); });
+  size(); reset(); intro(); requestAnimationFrame(loop);
+
+})();
+</script>
+<script src="extras.js"></script>
+<script src="pwa.js"></script>
+</body>
+</html>
