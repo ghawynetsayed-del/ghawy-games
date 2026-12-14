@@ -149,24 +149,29 @@ async function patchProfile(d) {
   await setDocFlex(ref, next);
   if (typeof d.name === 'string') { try { await updateProfile(u, { displayName: d.name }); } catch (e) {} }
 
-  var games = window.GAMES || [];
-  for (var i = 0; i < games.length; i++) {
-    var id = games[i].id;
-    var entry = doc(db, 'leaderboards', id, 'entries', u.uid);
-    if (!next.leaderboardOptIn) {
-      try { await deleteDoc(entry); } catch (e) {}
-      continue;
+  /* One read of the player's own scores instead of one read per game. */
+  var mineSnap = await getDocs(collection(db, 'users', u.uid, 'scores'));
+  var mine = {};
+  mineSnap.forEach(function (s) { mine[s.id] = s.data(); });
+
+  if (!next.leaderboardOptIn) {
+    /* turning the board off clears the rows this player already has */
+    var all = window.GAMES || [];
+    for (var i = 0; i < all.length; i++) {
+      try { await deleteDoc(doc(db, 'leaderboards', all[i].id, 'entries', u.uid)); } catch (e) {}
     }
-    var mine = await getDoc(doc(db, 'users', u.uid, 'scores', id));
-    if (!mine.exists()) continue;
-    try {
-      await setDocFlex(entry, {
-        displayName: next.displayName,
-        avatar: next.avatar,
-        best: mine.data().best,
-        updatedAt: now()
-      });
-    } catch (e) { /* one stale row is not worth failing the save */ }
+  } else {
+    for (var gid in mine) {
+      if (!Object.prototype.hasOwnProperty.call(mine, gid)) continue;
+      try {
+        await setDocFlex(doc(db, 'leaderboards', gid, 'entries', u.uid), {
+          displayName: next.displayName,
+          avatar: next.avatar,
+          best: mine[gid].best,
+          updatedAt: now()
+        });
+      } catch (e) { /* one stale row is not worth failing the save */ }
+    }
   }
   return readProfile();
 }
