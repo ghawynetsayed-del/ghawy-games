@@ -1,102 +1,19 @@
-/* ==========================================================================
-   Ghawy Games — polish layer
-   Loaded last, after styles.css / tokens.css / shell.css.
-   Only refinements: contrast, type rhythm, spacing, desktop use of space,
-   hover / focus / active feedback, motion. No structural change, so every
-   game page and board keeps working exactly as it did.
-   ========================================================================== */
-
-/* ---------------------------------------------------------------- contrast
-   The muted brown used for descriptions, category labels and footer links
-   sat around 3.3:1 on the cream paper. Darkening it clears 4.5:1 without
-   touching the warm palette. Night theme keeps its own values. */
-:root:not([data-theme="night"]) {
-  --ink-3: #7A6757;
-  --line: #E3D3BE;
-}
-
-/* ------------------------------------------------------------------- type */
-.gcard__title { font-size: 18.5px; letter-spacing: -.1px; }
-.gcard__desc { font-size: 13.5px; line-height: 1.7; }
-.gcard__cat { font-size: 12px; letter-spacing: .1px; }
-.proto__lede { font-size: 15px; line-height: 1.8; }
-.section-label { letter-spacing: .2px; }
-
-/* ---------------------------------------------------------------- spacing */
-.shell { padding-bottom: calc(var(--sp-7) + env(safe-area-inset-bottom, 0px)); }
-.gallery { gap: 16px; }
-.gcard { padding: 18px; }
-
-/* --------------------------------------------------------------- touch UI */
-.iconbtn2, .shell__back { min-width: 44px; min-height: 44px; }
-.gcard__go { min-width: 40px; min-height: 40px; }
-.gcard__go svg { width: 20px; height: 20px; }
-
-/* ------------------------------------------------------- feedback & motion */
-.gcard {
-  transition: transform var(--t-base) var(--ease),
-              box-shadow var(--t-base) var(--ease),
-              border-color var(--t-base) var(--ease);
-}
-.gcard:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--sh-card-hover, 0 10px 26px rgba(58, 40, 24, .13), 0 2px 6px rgba(58, 40, 24, .07));
-  border-color: color-mix(in srgb, var(--cat, var(--primary)) 34%, var(--line));
-}
-.gcard:active { transform: translateY(-1px) scale(.995); }
-
-.gcard:focus-visible,
-.iconbtn2:focus-visible,
-.shell__back:focus-visible,
-a:focus-visible,
-button:focus-visible {
-  outline: 3px solid color-mix(in srgb, var(--primary) 70%, transparent);
-  outline-offset: 3px;
-  border-radius: var(--r-md);
-}
-
-.gcard__go { transition: transform var(--t-base) var(--ease), color var(--t-base) var(--ease), background var(--t-base) var(--ease); }
-
-html { scroll-behavior: smooth; }
-
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .gcard, .gcard__go, .iconbtn2, .shell__back { transition: none !important; }
-  .gcard:hover { transform: none; }
-}
-
-/* ------------------------------------------------- desktop: use the space
-   On a wide screen the home column stayed at 640px with two narrow cards.
-   Home gets a wider container and a third column; game pages keep their
-   reading width so boards do not stretch. */
-@media (min-width: 1024px) {
-  .shell--home { max-width: 1000px; }
-  .shell--home .gallery { grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 20px; }
-  .shell--home .proto__h1 { font-size: 36px; }
-  .shell--home .proto__lede { max-width: 60ch; }
-}
-
-@media (min-width: 1400px) {
-  .shell--home { max-width: 1120px; }
-}
-
-/* ------------------------------------------------------------ small phones */
-@media (max-width: 400px) {
-  .shell { padding-left: 14px; padding-right: 14px; }
-  .gcard { padding: 16px; }
-  .gcard__title { font-size: 18px; }
-  .gcard__desc { font-size: 13.5px; }
-  .proto__h1 { font-size: 27px; }
-}
-
-/* ------------------------------------------------- desktop header balance
-   With the wider home column the title sat alone in the top corner. Centre
-   the title block on wide screens so it reads as the head of the grid. */
-@media (min-width: 1024px) {
-  .shell--home .proto__head { justify-content: space-between; }
-  .shell--home .proto__h1,
-  .shell--home .proto__lede { text-align: center; }
-  .shell--home .proto__lede { margin-inline: auto; }
-  .shell--home .section-label { justify-content: center; }
-  .shell--home .section-label::after { display: none; }
-}
+/* Playground identity. Shared by the home, game shells, and result dialogs. */
+:root{--pop-violet:#482191;--pop-yellow:#ffe06c;--pop-text:#221344;--pop-space:clamp(12px,2vw,26px);--pop-round:24px;--pop-duration:230ms;--pop-ease:cubic-bezier(.2,.75,.25,1);--pop-ring:#6e28c6;--pop-sky:#79cfed;--pop-mint:#8ce7ba;--pop-pink:#f6aad3;--pop-lilac:#c7b2ff;--pop-peach:#ffc185;--pop-lemon:#f8de7c}
+:root:not([data-theme=night]){--paper:#f6f2ff;--paper-2:#eae0ff;--surface:#fff;--surface-2:#faf7ff;--ink:#221344;--ink-2:#504264;--ink-3:#625172;--line:#e3d8f5;--line-strong:#cbbae7;--primary:#602bb2;--primary-press:#472081;--primary-soft:#eee4ff;--accent:#ba650b;--sage:#21654a;--sage-soft:#ddf5e7;--sh-card:0 3px 0 #e5daf7;--sh-pop:0 10px 0 #542f8b,0 24px 65px #29174744;--sh-table:0 5px 0 #e5daf7,0 15px 35px #47208112}
+:root[data-theme=night]{--paper:#180e2e;--paper-2:#291b44;--surface:#211738;--surface-2:#30214b;--ink:#f9f2ff;--ink-2:#e2d4fc;--ink-3:#c4b6dc;--line:#403057;--line-strong:#5a4675;--primary:#a879ff;--primary-press:#b993ff;--primary-soft:#392656;--pop-ring:#e3b2ff;--accent:#ffdb79;--sh-card:0 3px 0 #11071e;--sh-pop:0 9px 0 #11071e,0 22px 50px #0b0418a0;--sh-table:0 5px 0 #11071e}
+:root{--ring:0 0 0 3px var(--pop-ring);--fs-label:12px;--fs-stat:24px;--r-card:var(--pop-round)}
+.cat-words,[data-theme=night] .cat-words{--pop-plate:var(--pop-peach)}.cat-mind,[data-theme=night] .cat-mind{--pop-plate:var(--pop-mint)}.cat-memory,[data-theme=night] .cat-memory{--pop-plate:var(--pop-lilac)}.cat-speed,[data-theme=night] .cat-speed{--pop-plate:var(--pop-pink)}.cat-numbers,[data-theme=night] .cat-numbers{--pop-plate:var(--pop-sky)}.cat-challenge,[data-theme=night] .cat-challenge{--pop-plate:var(--pop-lemon)}
+:root:not([data-theme=night]) :is(.cat-words,.cat-mind,.cat-memory,.cat-speed,.cat-numbers,.cat-challenge){--cat:var(--pop-plate);--cat-soft:color-mix(in srgb,var(--pop-plate) 35%,white);--cat-ink:#4c2485}
+.color-home{max-width:1240px!important;padding:0 var(--pop-space) 26px}.color-mast{min-height:78px;gap:12px;margin:0}.color-mast__links{display:flex;gap:clamp(7px,2vw,22px);align-items:center;margin-inline-start:auto}.color-mast__links a,.color-home .home__links a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink-2);font-weight:700;text-decoration:none;font-size:13px}.color-mast__links a:hover,.color-home .home__links a:hover{text-decoration:underline}.color-mast .proto__brand b{font-size:34px}.color-mast .proto__brand span{font:800 10px/1 system-ui;letter-spacing:.12em}
+.color-hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:28px clamp(22px,4vw,57px) 26px;gap:12px;background:radial-gradient(ellipse at 15% 75%,#6635ba 0,transparent 48%),linear-gradient(110deg,#50309c,#381779 70%);color:#fff;border-radius:32px;box-shadow:0 9px 0 #dfcef9;overflow:hidden}.color-hero__tag{display:inline-flex;background:#ffffff21;color:#fff4fd;border:1px solid #ffffff2a;border-radius:99px;padding:4px 12px;font-size:12px;font-weight:800}.color-hero h1{color:#fff;font-size:clamp(43px,5.55vw,81px);line-height:1.12;margin:13px 0 15px;font-weight:800}.color-hero p{font-size:16px;line-height:1.75;color:#f2eafa;max-width:37ch;margin:0}.color-hero__cta{display:inline-flex;gap:16px;align-items:center;min-height:48px;background:var(--pop-yellow);color:var(--pop-text);padding:7px 19px;border-radius:99px;font-weight:800;margin-top:19px;text-decoration:none;box-shadow:0 4px 0 #2f1651}.color-hero__cta:hover{background:#ffea94;color:var(--pop-text)}.color-hero__cta:active{transform:translateY(2px);box-shadow:0 2px 0 #2f1651}.color-hero__art svg{display:block;width:100%;height:auto}.color-library{display:flex;justify-content:space-between;align-items:end;gap:10px;margin:39px 0 16px;scroll-margin-block-start:14px}.color-library span{font-size:13px;font-weight:800;color:var(--primary)}.color-library h2{font-size:36px;margin:0;color:var(--ink)}.color-library__count{padding:5px 12px;border-radius:99px;background:var(--primary-soft);white-space:nowrap}
+.color-home .gallery{grid-template-columns:repeat(4,minmax(0,1fr));gap:17px;margin-bottom:22px}.color-home .gcard{padding:0;gap:0;display:flex;border-radius:21px;overflow:hidden;box-shadow:var(--sh-card);border:1px solid var(--line);transition:transform var(--pop-duration) var(--pop-ease),box-shadow var(--pop-duration) var(--pop-ease),border-color var(--pop-duration) var(--pop-ease)}.color-home .gcard::after{display:none}.color-home .gcard__icon{--paint:var(--pop-plate);width:100%;height:106px;min-height:106px;margin:0;flex:none;position:relative;border:0;border-radius:0;color:#261648;background:radial-gradient(circle at 73% 18%,#fff9 0 1.5%,transparent 2%),radial-gradient(circle at 50% 50%,#fffc 0 34px,transparent 35px),linear-gradient(136deg,color-mix(in srgb,var(--paint) 62%,white),var(--paint));box-shadow:none}.color-home .gcard:nth-child(3n+2) .gcard__icon{--paint:color-mix(in srgb,var(--pop-plate) 56%,var(--pop-lilac))}.color-home .gcard:nth-child(4n) .gcard__icon{--paint:color-mix(in srgb,var(--pop-plate) 45%,var(--pop-peach))}.color-home .gcard__icon svg{width:49px;height:49px;transform:rotate(-7deg);filter:drop-shadow(2px 3px 0 #fff9)}.gcard__number{position:absolute;inset-block-start:10px;inset-inline-start:12px;background:#ffffffad;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:800}.color-home .gcard__head{padding:10px 13px 0}.color-home .gcard__names{gap:0}.color-home .gcard__title{font-size:19px;line-height:1.35}.color-home .gcard__cat{font-size:12px;color:var(--ink-3)}.color-home .gcard__cat:before{background:var(--primary);opacity:1}.color-home .gcard__desc{font-size:13px;line-height:1.63;padding:6px 13px 12px;margin:0;display:block;color:var(--ink-2)}.color-home .gcard__foot{margin:auto 11px 10px;padding-top:8px;border-color:var(--line)}.color-home .gcard__go{background:var(--primary-soft);color:var(--ink);border-radius:50%;width:27px;height:27px}.color-home .gcard__go svg{height:14px;width:14px}.color-home .badge{font-size:11px;padding-inline:6px;white-space:normal}.color-home .home__links{border-top:1px solid var(--line);margin:17px 0 0;padding-top:4px}
+body>div.shell[data-shell-game]{max-width:690px;padding-inline:clamp(10px,3vw,22px);padding-block-start:clamp(11px,2vh,22px)}.shell[data-shell-game] .shell__bar{background:var(--surface);padding:8px;border:1px solid var(--line);border-radius:17px;box-shadow:var(--sh-card);gap:8px}.shell[data-shell-game] .shell__title{line-height:1.3;font-size:clamp(18px,4.6vw,26px)}.shell__back,.iconbtn2{min-width:44px;min-height:44px;border-color:var(--line);border-radius:14px;background:var(--surface-2)}.shell[data-shell-game] .shell__acts{gap:5px}.shell__sub{margin-top:3px}.statcard{border-radius:14px;box-shadow:var(--sh-card)}.statcard__k{font-size:12px}.statcard__v{min-width:0;unicode-bidi:isolate}.shell[data-shell-game] .table{box-shadow:var(--sh-table);border-color:var(--line-strong);background:var(--surface);background-image:radial-gradient(circle at 100% 100%,var(--primary-soft),transparent 45%)}.shell[data-shell-game] .table::before{border-color:var(--line)}.shell__note{color:var(--ink-2);line-height:1.62;font-size:13px}.shell .chip{border-radius:9px}.gameinfo{line-height:1.75;color:var(--ink-2)}.gameinfo a:hover{text-decoration:underline}.cv,.board-2048,.board-mines{border-radius:12px}.board-2048{background:var(--paper-2)}.board-2048 .cell{color:#261544}.board-2048 .cell.v2{background:#f1eaff}.board-2048 .cell.v4{background:#e7d6ff}.board-2048 .cell.v8{background:#d1bbff}.board-2048 .cell.v16{background:#f6b5d5}.board-2048 .cell.v32{background:#ffbe83;color:#271543}.board-2048 .cell.v64{background:#832abe;color:#fff}.board-2048 .cell.v128{background:#6926b0;color:#fff}.board-2048 .cell.v256{background:#5c2295;color:#fff}.board-2048 .cell.v512{background:#4b228b;color:#fff}.board-2048 .cell.v1024{background:#32215e;color:#fff}.board-2048 .cell.v2048{background:#ffdc65;color:#251144}.board-2048 .cell.vbig{background:#78e3aa;color:#251144}.board-mines .cell.is-flag{color:var(--ink)}
+.actions .btn,.controls .btn,.result .btn,.result .btn2,.shell .dpad button{min-height:44px;font-weight:800}.result .btn:not(.btn--ghost),.result .btn2:not(.btn2--ghost){background:var(--pop-yellow);color:var(--pop-text);border:1px solid #ddbc4e;box-shadow:0 3px 0 #d6ad35}.shell :is(.btn,.btn2,.iconbtn2,.shell__back){transition:background var(--pop-duration) var(--pop-ease),transform var(--pop-duration) var(--pop-ease),box-shadow var(--pop-duration) var(--pop-ease)}.shell :is(.btn--ghost,.btn2--ghost,.iconbtn2,.shell__back):hover{background:var(--primary-soft);color:var(--ink)}.shell a:focus-visible,.shell button:focus-visible{outline:3px solid var(--pop-ring);outline-offset:2px}.shell .gcard:focus-visible{outline-offset:3px}
+.result{background:#1a0c3169;padding:14px;overflow:auto}.result .panel,.result .result__card{border:1px solid var(--line-strong);border-block-start:8px solid var(--pop-lilac);box-shadow:var(--sh-pop);padding:clamp(15px,4vw,25px);border-radius:24px}.result .panel::after,.result .result__card::after{border-color:transparent}.result .panel h2,.result .result__phrase{font-size:clamp(25px,6vw,34px);line-height:1.27}.result .panel__text,.result .result__note{font-size:15px;color:var(--ink-2)}.result .panel__eyebrow,.result .result__eyebrow{display:inline-block;border-radius:99px;background:var(--primary-soft);padding:4px 11px;color:var(--ink);letter-spacing:0}.result .panel__score{display:flex;flex-wrap:wrap;gap:5px 8px;justify-content:center;align-items:baseline}.result .panel__score b{display:inline;font-size:26px;margin:0;color:var(--primary)}
+@media(hover:hover){.color-home .gcard:hover{transform:translateY(-4px);box-shadow:0 6px 0 var(--line-strong),0 12px 21px #31115d20;border-color:var(--line-strong)}}.color-home .gcard:active{transform:translateY(2px)}
+@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}html{scroll-behavior:smooth}.color-home .gcard{animation:pop-arrive 320ms var(--pop-ease) both;animation-delay:calc(var(--i,0)*25ms)}@keyframes pop-arrive{from{transform:translateY(7px);opacity:.35}to{transform:translateY(0);opacity:1}}} @media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}.shell *,.shell *::before,.shell *::after{animation-duration:.01ms!important;transition:none!important}}
+@media(max-width:920px){.color-home .gallery{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){.color-mast{min-height:64px;gap:7px}.color-mast .proto__brand{gap:6px}.color-mast .proto__brand b{font-size:26px}.color-mast .proto__brand span{font-size:8px}.color-mast__links a{font-size:11px}.color-hero{grid-template-columns:1fr;gap:0;padding:18px 18px 0;border-radius:23px}.color-hero h1{font-size:clamp(36px,10vw,46px);margin:10px 0 8px}.color-hero p{font-size:14px}.color-hero__cta{margin-top:13px;min-height:44px;padding-inline:14px}.color-hero__art{width:min(100%,283px);justify-self:center;margin-block:-3px -8px}.color-library{margin:26px 0 12px}.color-library h2{font-size:26px}.color-home .gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.color-home .gcard{border-radius:15px}.color-home .gcard__icon{height:73px;min-height:73px;background-size:auto}.color-home .gcard__icon svg{height:38px;width:38px}.color-home .gcard__number{inset-block-start:6px;inset-inline-start:6px;padding-inline:5px;font-size:10px}.color-home .gcard__head{padding:6px 8px 0}.color-home .gcard__title{font-size:16px}.color-home .gcard__cat{font-size:11px}.color-home .gcard__desc{padding:5px 8px 8px;font-size:12px}.color-home .gcard__foot{margin:auto 7px 7px;gap:2px}.color-home .gcard__go{width:20px;height:20px;flex:none}.color-home .gcard__go svg{height:12px;width:12px}.color-home .badge{font-size:10px}.shell[data-shell-game] .table{padding-inline:10px}.shell[data-shell-game] .shell__bar{margin-bottom:9px}}
+@media(max-width:345px){.color-mast__links a:last-child{display:none}.result .panel__actions .btn{font-size:14px}.shell .actions .btn{flex-basis:110px}.color-home .gcard__foot .badge__dot{display:none}}
+.shell[data-shell-game] .table>.board-mines{align-self:center}.shell[data-shell-game] .shell__bar{margin-bottom:12px}.color-home .gcard.cat-numbers{--pop-plate:var(--pop-yellow)}
