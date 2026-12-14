@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الأرقام بالترتيب · Ghawy Games</title>
+<meta name="description" content="الأرقام بالترتيب: اضغط الأرقام من ١ لـ١٦ بالترتيب قبل ما الوقت يخلص.">
+<meta property="og:title" content="الأرقام بالترتيب">
+<meta property="og:site_name" content="Ghawy Games">
+<meta property="og:description" content="الأرقام بالترتيب: اضغط الأرقام من ١ لـ١٦ بالترتيب قبل ما الوقت يخلص.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#FAF4EA">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="shell.css">
+<link rel="manifest" href="manifest.webmanifest">
+</head>
+<body>
+
+<div class="shell" data-shell-legacy data-shell-game="taporder">
+  <header class="shell__bar">
+    <a class="shell__back" href="index.html" aria-label="رجوع إلى كل الألعاب">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+    </a>
+    <div class="shell__id">
+      <h1 class="shell__title">الأرقام بالترتيب</h1>
+      <div class="shell__sub"><span class="chip" data-cat-label>تركيز</span></div>
+    </div>
+    <div class="shell__acts">
+      <button class="iconbtn2" type="button" data-share aria-label="شارك نتيجتك"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="M8 8l4-4 4 4"/><path d="M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg></button>
+      <button class="iconbtn2" type="button" data-theme-toggle aria-label="الوضع الليلي"><svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg><svg class="ico-sun" hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg></button>
+    </div>
+  </header>
+  <div class="shell__stats">
+    <div class="statcard statcard--live"><span class="statcard__k">رقم</span><span class="statcard__v" id="score">٠</span></div>
+    <div class="statcard"><span class="statcard__k">الأفضل</span><span class="statcard__v" id="best">—</span></div>
+  </div>
+  <div class="table">
+  <main class="stage">
+<div class="gg-wrap">
+  <style>
+    .gg-wrap{padding:14px;text-align:center}
+    .bar{height:10px;border-radius:6px;background:#E7DFD2;overflow:hidden;margin-bottom:12px}
+    .bar i{display:block;height:100%;width:100%;background:#2F7D6B}
+    .tgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+    .tgrid button{height:60px;border-radius:16px;border:0;background:#4B7BA8;color:#fff;font-size:22px;font-weight:800}
+    .tgrid button.done{background:#EDE6DA;color:#C4B9A6}
+    .note{margin-top:12px;color:#6B5B4B;font-weight:700;min-height:22px}
+  </style>
+  <div class="bar"><i id="bar"></i></div>
+  <div class="tgrid" id="grid"></div>
+  <div class="note" id="note">اضغط الأرقام من الأصغر للأكبر</div>
+</div>
+  </main>
+  </div>
+  <div class="result" id="overlay" hidden></div>
+</div>
+
+<section class="doc gameinfo" id="gameinfo">
+  <h2>عن لعبة الأرقام بالترتيب</h2>
+  <p>الأرقام بالترتيب لعبة تركيز وسرعة: ستاشر رقم مبعترين على اللوحة، وعليك تضغطهم من الأصغر للأكبر. كل ما تخلص لوحة بيبدأ ترتيب جديد، وعندك خمسة وأربعين ثانية تجيب فيها أكبر عدد. الغلط مش بيخصم وقت، بس بيضيّع عليك لحظة.</p>
+  <h2>طريقة اللعب</h2>
+  <ol class="steps"><li>اضغط الأرقام من ١ لـ١٦ بالترتيب.</li><li>الضغط الغلط مش بيحسب.</li><li>لما تخلص اللوحة بيبدأ ترتيب جديد.</li><li>الوقت ٤٥ ثانية.</li></ol>
+  <h2>أفضل النتائج</h2>
+  <p class="bestline">أفضل نتيجة لك على هذا الجهاز: <b id="seoBest">—</b></p>
+  <div class="lb" id="lb" hidden><h3 class="lb__h">المتصدرون</h3><ol class="lb__list" id="lbList"></ol></div>
+  <p class="bestnote">المتصدرون يظهرون للاعبين المسجّلين. <a href="index.html">كل الألعاب</a></p>
+  <h2>ألعاب مشابهة</h2>
+  <ul class="sim"><li><a href="sudoku.html">سودوكو مصغّر</a></li><li><a href="digits.html">الذاكرة الرقمية</a></li><li><a href="tower.html">برج</a></li></ul>
+  <nav class="sitenav" aria-label="روابط الموقع"><a href="index.html">كل الألعاب</a><a href="about.html">عن الموقع</a><a href="privacy.html">الخصوصية</a><a href="terms.html">الشروط</a><a href="contact.html">تواصل</a></nav>
+</section>
+
+<script src="common.js"></script>
+<script src="store.js"></script>
+<script src="site.js"></script>
+<script src="manifest.js"></script>
+<script src="account.js"></script>
+<script src="shell.js"></script>
+<script>
+(function () {
+
+  var ID = 'taporder';
+  var ov = document.getElementById('overlay');
+  var scoreEl = document.getElementById('score');
+  var bestEl = document.getElementById('best');
+  var best = Store.best.get(ID) || 0;
+  var score = 0, next = 1, total = 16, left = 45, timer = null, live = false;
+
+  Store.ready(function () {
+    var s = Store.best.get(ID);
+    if (s !== null && s !== best) { best = s; paint(); }
+  });
+  if (window.SITE) document.title = 'الأرقام بالترتيب — ' + SITE.name;
+
+  function paint() {
+    scoreEl.textContent = GG.ar(score);
+    bestEl.textContent = best ? GG.ar(best) : '—';
+    var sb = document.getElementById('seoBest');
+    if (sb) sb.textContent = best ? GG.ar(best) : '—';
+  }
+  function saveBest() { if (score > best) { best = score; Store.best.set(ID, best); } }
+
+  function board() {
+    var g = document.getElementById('grid');
+    g.innerHTML = '';
+    var nums = [], i;
+    for (i = 1; i <= total; i++) nums.push(i);
+    for (i = nums.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = nums[i]; nums[i] = nums[j]; nums[j] = t;
+    }
+    next = 1;
+    nums.forEach(function (n) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = GG.ar(n);
+      b.onclick = function () { tap(n, b); };
+      g.appendChild(b);
+    });
+  }
+
+  function tap(n, b) {
+    if (!live) return;
+    if (n !== next) {
+      b.style.background = '#C2543B';
+      setTimeout(function () { b.style.background = ''; }, 200);
+      return;
+    }
+    b.className = 'done';
+    b.disabled = true;
+    next += 1;
+    score += 1;
+    saveBest();
+    paint();
+    if (next > total) {
+      document.getElementById('note').textContent = 'جولة جديدة — كمّل بسرعة';
+      board();
+    }
+  }
+
+  function tick() {
+    left -= 1;
+    document.getElementById('bar').style.width = Math.max(0, left / 45 * 100) + '%';
+    document.getElementById('note').textContent = 'باقي ' + GG.ar(left) + ' ثانية';
+    if (left <= 0) over();
+  }
+
+  function over() {
+    live = false;
+    clearInterval(timer);
+    saveBest();
+    paint();
+    ov.hidden = false;
+    ov.innerHTML = '<div class="panel"><p class="panel__eyebrow">انتهى الوقت</p><h2>خلصت الجولات</h2>' +
+      '<p class="panel__text">السرعة بتيجي بالتكرار. جرّب تخلص اللوحة كاملة قبل الوقت.</p>' +
+      '<p class="panel__score">ضغطت <b>' + GG.ar(score) + '</b> · الأفضل <b>' + GG.ar(best) + '</b></p>' +
+      '<div class="panel__actions"><button class="btn" id="ovBtn">العب مرة أخرى</button>' +
+      '<a class="btn btn--ghost" href="index.html">كل الألعاب</a></div></div>';
+    document.getElementById('ovBtn').onclick = play;
+  }
+
+  function play() {
+    score = 0; left = 45; live = true;
+    paint();
+    board();
+    document.getElementById('bar').style.width = '100%';
+    document.getElementById('note').textContent = 'باقي ' + GG.ar(left) + ' ثانية';
+    ov.hidden = true;
+    if (timer) clearInterval(timer);
+    timer = setInterval(tick, 1000);
+  }
+
+  function intro() {
+    ov.hidden = false;
+    ov.innerHTML = '<div class="panel"><p class="panel__eyebrow">لعبة تركيز</p><h2>الأرقام بالترتيب</h2>' +
+      '<p class="panel__text">ستاشر رقم مبعترين، اضغطهم من ١ لـ١٦ بالترتيب. عندك ٤٥ ثانية.</p>' +
+      '<p class="panel__score">أفضل نتيجة <b>' + (best ? GG.ar(best) : '—') + '</b></p>' +
+      '<div class="panel__actions"><button class="btn" id="ovBtn">ابدأ</button></div></div>';
+    document.getElementById('ovBtn').onclick = play;
+  }
+
+  paint(); intro();
+
+})();
+</script>
+<script src="extras.js"></script>
+<script src="pwa.js"></script>
+</body>
+</html>
