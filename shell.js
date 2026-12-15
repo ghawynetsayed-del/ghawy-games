@@ -466,12 +466,11 @@
      every game having to know a leaderboard exists. */
   function boardAfterRound() {
     var wrap = document.querySelector('[data-shell-game]');
-    var ov = document.getElementById('overlay');
-    if (!wrap || !ov || ov.__ggBoard) return;
-    ov.__ggBoard = true;
+    if (!wrap) return;
     var gid = wrap.getAttribute('data-shell-game');
     function add() {
-      if (ov.hidden || !ov.firstChild) return;
+      var ov = document.getElementById('overlay');
+      if (!ov || ov.hidden || !ov.firstChild) return;
       if (ov.querySelector('[data-board-after]')) return;
       var acts = ov.querySelector('.panel__actions') || ov.querySelector('.result__acts');
       if (!acts) return;
@@ -489,7 +488,7 @@
       acts.appendChild(b);
     }
     var mo = new MutationObserver(add);
-    mo.observe(ov, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] });
+    mo.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] });
     add();
   }
 
