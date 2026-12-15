@@ -14,6 +14,11 @@
 .home__links { display: flex; flex-wrap: wrap; gap: var(--sp-3); margin: var(--sp-6) 0 0; font-size: 13px; }
 .home__links a { color: var(--ink-3); text-decoration: none; }
 .home__links a:hover { color: var(--ink); }
+.daily { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 14px 0 0; }
+.daily__k { font-size: 12px; font-weight: 800; background: rgba(255,255,255,.18); color: #fff; border-radius: 999px; padding: 6px 10px; }
+.daily__go { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 800; color: #fff; text-decoration: none; border-bottom: 2px solid rgba(255,255,255,.5); padding-bottom: 2px; }
+.daily__go b { font-weight: 800; }
+
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 </head>
@@ -35,6 +40,10 @@
       <h1 id="homeTitle">دقيقة واحدة.<br>لعبة جديدة.</h1>
       <p>اختار لعبتك وانطلق. من ألغاز الأرقام لسرعة الثعبان، كل جولة فرصة تكسر رقمك.</p>
       <a class="color-hero__cta" href="#gamesTitle">استكشف الألعاب <span aria-hidden="true">↓</span></a>
+      <div class="daily" id="daily" hidden>
+        <span class="daily__k">لعبة اليوم</span>
+        <a class="daily__go" id="dailyLink" href="#"><b id="dailyTitle"></b> <span aria-hidden="true">←</span></a>
+      </div>
     </div>
     <div class="color-hero__art"><svg viewBox="0 0 540 420" aria-hidden="true"><defs><pattern id="dots" width="19" height="19" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="2.1" fill="#f4ecff" opacity=".26"/></pattern></defs><circle cx="286" cy="205" r="178" fill="#ad61ff"/><circle cx="286" cy="205" r="174" fill="url(#dots)"/><ellipse cx="279" cy="230" rx="244" ry="48" transform="rotate(-18 279 230)" fill="none" stroke="#c17cff" stroke-width="3"/><path d="M76 95l18-28 17 28-18 29zM474 288l18-22 17 23-17 26z" fill="#caff88" stroke="#170f44" stroke-width="3"/><path d="M412 77v53m-26-27h52" stroke="#ffe46d" stroke-width="8" stroke-linecap="round"/><g transform="translate(109 92) rotate(-10 156 107)" stroke="#24145d" stroke-width="7" stroke-linejoin="round"><path d="M52 18C16 18 5 56 3 129s35 90 65 61l32-34h112l32 34c30 29 67 12 65-61S296 18 260 18z" fill="#24145d" transform="translate(3 12)"/><path d="M52 18C16 18 5 56 3 129s35 90 65 61l32-34h112l32 34c30 29 67 12 65-61S296 18 260 18z" fill="#ffe46d"/><path d="M56 56h20v20h20v20H76v20H56V96H36V76h20z" fill="#261353" stroke="none"/><circle cx="258" cy="86" r="15" fill="#fe87be"/><circle cx="216" cy="86" r="15" fill="#98f6b9"/><path d="M124 119h16m14 0h16" stroke-width="6" stroke-linecap="round"/><rect x="118" y="45" width="65" height="20" rx="10" fill="#fff5ca" stroke-width="4"/></g><path d="M36 286l9 17 17 8-17 9-9 17-8-17-17-9 17-8z" fill="#ff9bd2"/><circle cx="459" cy="162" r="8" fill="#fff"/><circle cx="154" cy="351" r="6" fill="#ffe46d"/></svg></div>
   </section>
@@ -67,6 +76,20 @@
   var label = document.getElementById('countLabel');
   if (label) label.textContent = games.length + ' لعبة';
   document.getElementById('heroCount').textContent = games.length + ' لعبة · من غير حساب';
+
+  /* لعبة اليوم: واحدة بس كل يوم، بتتغير نص الليل وبتفضل ثابتة طول اليوم */
+  (function () {
+    var box = document.getElementById('daily');
+    if (!box || !games.length) return;
+    var now = new Date();
+    var start = new Date(now.getFullYear(), 0, 0);
+    var day = Math.floor((now - start) / 86400000);
+    var pick = games[day % games.length];
+    if (!pick) return;
+    document.getElementById('dailyTitle').textContent = pick.title;
+    document.getElementById('dailyLink').setAttribute('href', pick.path);
+    box.hidden = false;
+  })();
 
   games.forEach(function (e, i) {
     var cat = CAT_LABEL[e.cat] ? e.cat : '';
