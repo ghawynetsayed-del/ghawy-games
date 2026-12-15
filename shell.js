@@ -350,11 +350,16 @@
     return 'rgba(' + r + ',' + g + ',' + b + ',' + a + ')';
   }
 
+  function gameUrl(id) {
+    return 'https://ghawynetsayed-del.github.io/ghawy-games/' + id + '.html';
+  }
+
   function shareText(o) {
-    var url = 'https://ghawy-games.pages.dev/games/' + o.id + '/';
-    var head = 'لعبت ' + o.title + ' على Ghawy Games — ' + (o.label || 'نتيجتي') + ': ' +
-      ar(o.value) + (o.unit ? ' ' + unit(o.value, o.unit) : '');
-    return head + '\n' + (o.phrase ? o.phrase + '\n' : '') + 'جرّبها من هنا: ' + url;
+    var url = gameUrl(o.id);
+    var head = (o.label || 'نتيجتي') + ': ' + ar(o.value) + (o.unit ? ' ' + unit(o.value, o.unit) : '') +
+      ' في ' + o.title + ' على Ghawy Games.';
+    var challenge = 'تقدر تكسر رقمي؟';
+    return head + '\n' + challenge + '\n' + url;
   }
 
   function openShare(o) {
@@ -390,7 +395,7 @@
       if (ev.target.closest('[data-close]') || ev.target === sheet) sheet.hidden = true;
     });
 
-    var url = 'https://ghawy-games.pages.dev/games/' + o.id + '/';
+    var url = gameUrl(o.id);
     sheet.querySelector('#ggWa').addEventListener('click', function () {
       window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank', 'noopener');
     });
@@ -456,10 +461,43 @@
       });
     });
   }
+  /* After a round the player sees their score and, right there, the standings.
+     Games build their own result panels, so this watches the overlay instead of
+     every game having to know a leaderboard exists. */
+  function boardAfterRound() {
+    var wrap = document.querySelector('[data-shell-game]');
+    var ov = document.getElementById('overlay');
+    if (!wrap || !ov || ov.__ggBoard) return;
+    ov.__ggBoard = true;
+    var gid = wrap.getAttribute('data-shell-game');
+    function add() {
+      if (ov.hidden || !ov.firstChild) return;
+      if (ov.querySelector('[data-board-after]')) return;
+      var acts = ov.querySelector('.panel__actions') || ov.querySelector('.result__acts');
+      if (!acts) return;
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn';
+      b.setAttribute('data-board-after', '1');
+      b.style.background = '#F1ECFA';
+      b.style.color = '#24145D';
+      b.style.marginTop = '8px';
+      b.textContent = 'شوف المتصدرين';
+      b.addEventListener('click', function () {
+        if (window.AccountUI) AccountUI.openBoard(gid);
+      });
+      acts.appendChild(b);
+    }
+    var mo = new MutationObserver(add);
+    mo.observe(ov, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] });
+    add();
+  }
+
   function boot() {
     initTheme();
     if (paintShell()) {
       bindShare();
+      boardAfterRound();
       /* the shell owns sharing on these pages, so drop the old in-block button */
       dropStaleShare();
       setTimeout(dropStaleShare, 0);
