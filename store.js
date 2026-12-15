@@ -218,7 +218,9 @@
           cache.best[id] = value;
           flush();
         }
-        if (user) {
+        /* always ask the server: a guest is refused and ignored, and a player
+           whose profile is still loading still gets the score through */
+        if (true) {
           /* the server keeps the best of what it has seen; a slow network never
              blocks the game, and the next load reconciles the two */
           api('POST', '/scores', { game: id, value: value }).then(function (out) {
