@@ -47,6 +47,20 @@ async function readProfile() {
   try { await u.reload(); } catch (e) { /* offline: use what we have */ }
   var snap = await getDoc(doc(db, 'users', u.uid));
   var d = snap.exists() ? snap.data() : {};
+  if (!snap.exists() && u.emailVerified) {
+    /* the rules only allow creating the profile once the address is confirmed,
+       so a brand-new player gets theirs here the first time they come back */
+    var first = {
+      displayName: u.displayName || 'لاعب',
+      leaderboardOptIn: true,
+      createdAt: now(),
+      updatedAt: now()
+    };
+    try {
+      await setDocFlex(doc(db, 'users', u.uid), first);
+      d = first;
+    } catch (e) { /* stay without a profile; the sheet can still create one */ }
+  }
   var scores = {};
   try {
     var qs = await getDocs(collection(db, 'users', u.uid, 'scores'));
