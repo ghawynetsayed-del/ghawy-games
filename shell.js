@@ -363,6 +363,8 @@
   }
 
   function openShare(o) {
+    /* one sheet at a time: the account/board sheet must not sit under this one */
+    try { if (window.AccountUI && AccountUI.close) AccountUI.close(); } catch (e) {}
     var text = shareText(o);
     var sheet = document.getElementById('ggShareSheet');
     if (!sheet) {
