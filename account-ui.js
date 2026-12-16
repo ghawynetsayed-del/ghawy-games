@@ -273,6 +273,9 @@
   }
 
   function openBoard(gid) {
+    /* one sheet at a time: close the share sheet if it is open behind this one */
+    var ss = document.getElementById('ggShareSheet');
+    if (ss) ss.hidden = true;
     mount();
     root.setAttribute('data-open', '');
     /* the profile loads asynchronously: wait for it before deciding whether
