@@ -476,6 +476,23 @@
       if (ov.querySelector('[data-board-after]')) return;
       var acts = ov.querySelector('.panel__actions') || ov.querySelector('.result__acts');
       if (!acts) return;
+      var shareB = document.createElement('button');
+      shareB.type = 'button';
+      shareB.className = 'btn btn--ghost';
+      shareB.setAttribute('data-share-after', '1');
+      shareB.style.marginTop = '8px';
+      shareB.textContent = 'شارك نتيجتك';
+      shareB.addEventListener('click', function () {
+        var m = meta(gid), best = null;
+        try { best = (window.Store && Store.best && Store.best.get) ? Store.best.get(gid) : null; } catch (e) { best = null; }
+        openShare({
+          id: gid, title: m.title, category: m.cat, categoryLabel: m.catLabel,
+          value: (best === null || best === undefined) ? 0 : best, unit: m.unit,
+          label: m.bestLabel, phrase: m.phrase
+        });
+      });
+      acts.appendChild(shareB);
+
       var b = document.createElement('button');
       b.type = 'button';
       b.className = 'btn';
